@@ -1582,15 +1582,27 @@ function renderTravelMapFromQuote(option) {
   return Boolean(routePoints.length || bounds.length);
 }
 
+function quoteOptionId(option) {
+  return String(option?.transportTypeId ?? option?.service_type_id ?? '');
+}
+
+function quoteOptionFare(option) {
+  return Number(option?.pricePointToPoint ?? option?.fare ?? 0);
+}
+
+function quoteOptionDistance(option) {
+  return option?.distance ?? option?.distance_km ?? option?.routeDistance ?? null;
+}
+
 function renderTravelQuotes(options) {
   const quoteBox = document.getElementById('travel-quote');
   const available = (options || []).filter(option => {
-    const id = String(option.transportTypeId ?? option.service_type_id ?? '');
+    const id = quoteOptionId(option);
     const state = String(option.serviceStatus ?? option.status ?? 'AVAILABLE').toUpperCase();
     return ['1', '2'].includes(id) && state !== 'UNAVAILABLE' && state !== 'INACTIVE';
   });
   const displayOptions = available.map((option, index) => {
-    const id = String(option.transportTypeId ?? option.service_type_id ?? '');
+    const id = quoteOptionId(option);
     const premium = id === '1';
     return {
       option,
@@ -1602,7 +1614,7 @@ function renderTravelQuotes(options) {
     };
   });
   travelQuoteOptions = displayOptions.map(item => item.option);
-  quoteBox.innerHTML = displayOptions.map(item => `<label class="travel-quote-option"><input type="radio" name="travel-service" value="${crmEscape(String(item.option.transportTypeId))}"${item.selected}><span><strong>${item.icon} ${item.label}</strong><small>${item.id === '2' ? 'Cobro gestionado desde CRM' : 'Pago en efectivo'}</small><small>${crmEscape(item.option.duration || 'Tiempo no informado')} · ${crmEscape(item.option.distance ? `${item.option.distance} km` : 'Distancia no informada')}</small><small>Créditos dentro de la app</small></span><b>$ ${Number(item.option.pricePointToPoint || 0).toLocaleString('es-AR')}</b></label>`).join('');
+  quoteBox.innerHTML = displayOptions.map(item => `<label class="travel-quote-option"><input type="radio" name="travel-service" value="${crmEscape(quoteOptionId(item.option))}"${item.selected}><span><strong>${item.icon} ${item.label}</strong><small>${item.id === '2' ? 'Cobro gestionado desde CRM' : 'Pago en efectivo'}</small><small>${crmEscape(item.option.duration || 'Tiempo no informado')} · ${crmEscape(quoteOptionDistance(item.option) != null ? `${quoteOptionDistance(item.option)} km` : 'Distancia no informada')}</small><small>Créditos dentro de la app</small></span><b>$ ${quoteOptionFare(item.option).toLocaleString('es-AR')}</b></label>`).join('');
   quoteBox.hidden = !available.length;
   return available;
 }
@@ -1634,8 +1646,8 @@ async function createTravelFromForm(event) {
   }
 
   const payload = {
-    origen: origin,
-    destino: destination,
+    origin: origin,
+    destination: destination,
     origin_latitude: geocodePoints.origin?.[0] ?? null,
     origin_longitude: geocodePoints.origin?.[1] ?? null,
     destination_latitude: geocodePoints.destination?.[0] ?? null,
