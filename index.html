@@ -90,6 +90,12 @@
               <label for="travel-destination">Destino <b>*</b></label>
               <div class="travel-location-field"><i class="travel-marker travel-marker--destination"></i><input id="travel-destination" name="destination" type="text" required autocomplete="off" placeholder="Dirección de destino"><div id="travel-destination-suggestions" class="travel-suggestions" role="listbox" hidden></div></div>
             </div>
+            <div class="travel-field">
+              <label for="travel-passenger">Pasajero <b>*</b></label>
+              <select id="travel-passenger" name="passenger" required>
+                <option value="">Seleccioná un pasajero</option>
+              </select>
+            </div>
             <label class="travel-schedule-toggle"><input id="travel-programmed" name="programmed" type="checkbox"> Programar viaje</label>
             <div id="travel-schedule-fields" class="travel-schedule-fields" hidden>
               <label for="travel-date">Fecha</label><input id="travel-date" name="date" type="date">
@@ -103,6 +109,7 @@
             </div>
           </form>
           <div class="travel-map-panel" aria-label="Mapa OpenStreetMap"><div id="travel-map"></div><small>OpenStreetMap · Las direcciones se ubican en el mapa para verificar el recorrido.</small></div>
+        </div>
       </section>
 
       <section id="crm-dashboard" class="panel-view" hidden aria-label="Operaciones">

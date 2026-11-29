@@ -405,7 +405,7 @@ function renderOperationalMap(items, targetId = 'operational-map') {
     requestAnimationFrame(() => requestAnimationFrame(() => operationalMap?.invalidateSize()));
   }
   operationalMarkerGroup.clearLayers();
-  const points = items.filter(item => item.locationEligible === true && isLiveMapLocation(item)).map(item => ({ item, lat: Number(item.lastPlace?.latitude), lng: Number(item.lastPlace?.longitude) })).filter(point => Number.isFinite(point.lat) && Number.isFinite(point.lng));
+  const points = items.filter(item => isLiveMapLocation(item)).map(item => ({ item, lat: Number(item.lastPlace?.latitude), lng: Number(item.lastPlace?.longitude) })).filter(point => Number.isFinite(point.lat) && Number.isFinite(point.lng));
   const uniquePoints = new Map();
   points.forEach(point => {
     const identity = String(point.item.driverId ?? point.item.driver_id ?? point.item.driver?.id ?? point.item.vehicleId ?? point.item.vehicle_id ?? point.item.vehicle?.id ?? `${point.lat.toFixed(6)}:${point.lng.toFixed(6)}`);
@@ -1480,6 +1480,24 @@ function toggleTravelSchedule() {
   document.getElementById('travel-time').required = enabled;
 }
 
+async function loadTravelPassengers() {
+  const select = document.getElementById('travel-passenger');
+  if (!select || select.dataset.loaded === 'true') return;
+  try {
+    const data = await apiCrm('passengers?page=1&size=200&q=', {});
+    const items = Array.isArray(data.items) ? data.items : [];
+    select.innerHTML = '<option value="">Seleccioná un pasajero</option>' + items.map(item => {
+      const name = [item.firstName || item.first_name, item.lastName || item.last_name].filter(Boolean).join(' ') || item.name || 'Pasajero sin nombre';
+      const identity = item.whatsapp_user || item.whatsappUser || item.phone || item.phoneNumber || item.cellphone || item.id;
+      return `<option value="${crmEscape(String(identity || ''))}" data-name="${crmEscape(name)}" data-phone="${crmEscape(String(item.phone || item.phoneNumber || item.cellphone || identity || ''))}">${crmEscape(name)} · ${crmEscape(String(identity || 'sin WhatsApp'))}</option>`;
+    }).join('');
+    select.dataset.loaded = 'true';
+  } catch (error) {
+    const status = document.getElementById('travel-form-status');
+    if (status) status.textContent = 'No se pudieron cargar los pasajeros del CRM.';
+  }
+}
+
 function showTravelForm() {
   hideTravelHistory();
   const lockScreen = document.getElementById('lock-screen');
@@ -1504,6 +1522,7 @@ function showTravelForm() {
   document.getElementById('composer').hidden = true;
   crmVisible = false;
   scheduleTravelMapInit();
+  void loadTravelPassengers();
   form.elements.origin.focus();
 }
 
@@ -1523,6 +1542,8 @@ function closeVehiclePhoto() {
 
 let travelQuote = null;
 let travelQuoteOptions = [];
+let travelPassenger = null;
+let createdTravelTrackingToken = null;
 const PANEL_WHATSAPP_USER = '5492915650870';
 
 function decodeGooglePolyline(encoded) {
@@ -1562,14 +1583,15 @@ function travelMapPoint(value) {
 
 function renderTravelMapFromQuote(option) {
   travelRouteRequest += 1;
-  let routeMap = null;
+  let routeMap = option?.routeMap || option?.route_map || option?.geometry || option?.route || null;
   if (typeof routeMap === 'string') {
-    try { routeMap = JSON.parse(routeMap); } catch (_) { routeMap = null; }
+    try { routeMap = JSON.parse(routeMap); } catch (_) {}
   }
-  const route = null;
-  const encoded = null;
+  const route = Array.isArray(routeMap) ? routeMap : routeMap?.coordinates || routeMap?.points || null;
+  const encoded = typeof (option?.polyline || option?.encoded_polyline || routeMap) === 'string'
+    ? (option?.polyline || option?.encoded_polyline || routeMap) : null;
   if (!window.L) return false;
-  const points = encoded ? decodeGooglePolyline(encoded) : [];
+  const points = encoded ? decodeGooglePolyline(encoded) : (Array.isArray(route) ? route.map(point => Array.isArray(point) ? [Number(point[1]), Number(point[0])] : travelMapPoint(point)).filter(point => point.every(Number.isFinite)) : []);
   initTravelMap();
   if (!travelMap) return false;
   travelMapMarkers.forEach(marker => marker.remove());
@@ -1577,7 +1599,7 @@ function renderTravelMapFromQuote(option) {
   travelRoute?.remove();
   const origin = travelMapPoint(travelLocations?.origin);
   const destination = travelMapPoint(travelLocations?.destination);
-  const routePoints = origin && destination ? [origin, destination] : points;
+  const routePoints = points.length > 1 ? points : (origin && destination ? [origin, destination] : points);
   if (routePoints.length) travelRoute = L.polyline(routePoints, { color: '#55b9a9', weight: 5, opacity: 0.9 }).addTo(travelMap);
   const bounds = routePoints.slice();
   [[origin, 'Origen'], [destination, 'Destino']].forEach(([point, label]) => {
@@ -1649,6 +1671,19 @@ async function createTravelFromForm(event) {
   const date = form.elements.date.value;
   const time = form.elements.time.value;
   if (!origin || !destination) return;
+  const passengerSelect = document.getElementById('travel-passenger');
+  const passengerOption = passengerSelect?.selectedOptions?.[0];
+  const passengerIdentity = passengerSelect?.value?.trim();
+  if (!passengerIdentity) {
+    status.textContent = 'Seleccioná un pasajero del CRM.';
+    return;
+  }
+  travelPassenger = {
+    whatsapp_user: passengerIdentity,
+    name: passengerOption?.dataset.name || passengerOption?.textContent || 'Pasajero web',
+    phone: passengerOption?.dataset.phone || passengerIdentity,
+  };
+  const scheduledAt = programmed ? `${date}T${time}:00-03:00` : null;
   const missingFields = [
     ['origin', origin],
     ['destination', destination],
@@ -1679,17 +1714,23 @@ async function createTravelFromForm(event) {
     origin_longitude: geocodePoints.origin?.[1] ?? null,
     destination_latitude: geocodePoints.destination?.[0] ?? null,
     destination_longitude: geocodePoints.destination?.[1] ?? null,
-    passenger: PANEL_WHATSAPP_USER || 'Pasajero web',
+    passenger: travelPassenger.name,
+    whatsapp_user: travelPassenger.whatsapp_user,
+    whatsapp_phone: travelPassenger.phone,
     fare: quoteOptionFare(travelQuoteOptions.find(option => String(quoteOptionId(option)) === String(document.querySelector('input[name="travel-service"]:checked')?.value))) || null,
     service_type_id: Number(document.querySelector('input[name="travel-service"]:checked')?.value) || null,
     activity_type: 'real',
+    quote_id: travelQuote?.quote_id || null,
+    conversation_id: travelQuote?.conversation_id || null,
+    scheduled_at: scheduledAt,
   };
   const confirming = Boolean(travelQuote
     && travelQuote.origin === origin
     && travelQuote.destination === destination
     && travelQuote.programmed === programmed
     && travelQuote.date === date
-    && travelQuote.time === time);
+    && travelQuote.time === time
+    && travelQuote.passenger_identity === travelPassenger.whatsapp_user);
   status.textContent = confirming ? 'Registrando viaje...' : 'Cotizando viaje...';
   submit.disabled = true;
   try {
@@ -1710,12 +1751,13 @@ async function createTravelFromForm(event) {
       }
       travelQuote = {
         quote_id: data.quote_id,
-        conversation_id: payload.conversation_id,
+        conversation_id: data.conversation_id || data.system__conversation_id || null,
         origin,
         destination,
         programmed,
         date,
         time,
+        passenger_identity: travelPassenger.whatsapp_user,
       };
       travelLocations = data.locations || null;
       travelRouteRequest += 1;
@@ -1736,6 +1778,7 @@ async function createTravelFromForm(event) {
       return;
     }
 
+    createdTravelTrackingToken = data.tracking_token || null;
     status.textContent = result || 'Viaje creado correctamente.';
     const tripCreated = /(Viaje (pedido|registrado|ya registrado|creado correctamente)|Pedido recibido)/i.test(result);
     cancelButton.hidden = !tripCreated;
@@ -1744,6 +1787,10 @@ async function createTravelFromForm(event) {
     quoteBox.textContent = '';
     submit.textContent = 'Cotizar viaje';
     travelQuote = null;
+    travelPassenger = null;
+    geocodePoints = { origin: null, destination: null };
+    travelLocations = null;
+    document.getElementById('travel-passenger').value = '';
   } catch (error) {
     status.textContent = error.message || 'No se pudo procesar el viaje.';
   } finally {
@@ -1756,10 +1803,11 @@ async function cancelCreatedTravel() {
   cancelButton.disabled = true;
   status.textContent = 'Cancelando viaje...';
   try {
-    const response = await fetch(HASH_CLOUD_URL + '/elevenlabs/cancel', {
+    if (!createdTravelTrackingToken) throw new Error('No hay un viaje creado para cancelar.');
+    const response = await fetch(HASH_CLOUD_URL + '/mobility/tracking/' + encodeURIComponent(createdTravelTrackingToken) + '/cancel', {
       method: 'POST',
       headers: { 'Authorization': 'Bearer ' + getToken(), 'Content-Type': 'application/json' },
-      body: JSON.stringify({ whatsapp_user: PANEL_WHATSAPP_USER, reason: 'Cancelación solicitada desde el panel' }),
+      body: JSON.stringify({ reason: 'Cancelación solicitada desde la Central Livre' }),
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.detail || 'No se pudo cancelar el viaje.');
@@ -3505,11 +3553,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('travel-create-form').addEventListener('submit', createTravelFromForm);
   document.getElementById('travel-cancel-button').addEventListener('click', cancelCreatedTravel);
   document.getElementById('travel-programmed').addEventListener('change', toggleTravelSchedule);
-  document.getElementById('travel-origin').addEventListener('input', () => refreshTravelMap('origin'));
-  document.getElementById('travel-origin').addEventListener('input', event => loadTravelSuggestions('origin', event.target.value));
+  document.getElementById('travel-origin').addEventListener('input', event => { geocodePoints.origin = null; refreshTravelMap('origin'); loadTravelSuggestions('origin', event.target.value); });
   document.getElementById('travel-origin').addEventListener('change', () => applyTravelSuggestion('origin'));
-  document.getElementById('travel-destination').addEventListener('input', () => refreshTravelMap('destination'));
-  document.getElementById('travel-destination').addEventListener('input', event => loadTravelSuggestions('destination', event.target.value));
+  document.getElementById('travel-destination').addEventListener('input', event => { geocodePoints.destination = null; refreshTravelMap('destination'); loadTravelSuggestions('destination', event.target.value); });
   document.getElementById('travel-destination').addEventListener('change', () => applyTravelSuggestion('destination'));
   document.getElementById('vehicle-photo-close').addEventListener('click', closeVehiclePhoto);
   document.getElementById('vehicle-photo-modal').addEventListener('click', event => {
