@@ -1273,6 +1273,8 @@ let geocodeRequests = {};
 let geocodePoints = {};
 let travelSuggestions = {};
 let travelLocations = null;
+let travelSuggestionTimers = {};
+let travelSuggestionRequests = {};
 let travelMapResizeObserver = null;
 let travelTileLayer = null;
 let travelTileFallbackUsed = false;
@@ -1369,26 +1371,40 @@ async function geocodeTravelAddress(field, value) {
 
 async function loadTravelSuggestions(field, value) {
   const text = value.trim();
-  if (text.length < 3) return;
-  try {
-    const response = await fetch(HASH_CLOUD_URL + '/mobility/geocode/suggestions?address=' + encodeURIComponent(text), {
-      headers: { Authorization: 'Bearer ' + getToken(), Accept: 'application/json' },
-      cache: 'no-store',
-    });
-    if (!response.ok) return;
-    const data = await response.json();
-    const list = document.getElementById(`travel-${field}-suggestions`);
-    if (!list) return;
+  const requestId = (travelSuggestionRequests[field] || 0) + 1;
+  travelSuggestionRequests[field] = requestId;
+  clearTimeout(travelSuggestionTimers[field]);
+  const list = document.getElementById(`travel-${field}-suggestions`);
+  if (!list) return;
+  if (text.length < 3) {
+    travelSuggestions[field] = [];
     list.replaceChildren();
-    travelSuggestions[field] = data.suggestions || [];
-    travelSuggestions[field].forEach((item) => {
-      const option = document.createElement('option');
-      option.value = item.formatted_address;
-      option.dataset.latitude = item.latitude;
-      option.dataset.longitude = item.longitude;
-      list.appendChild(option);
-    });
-  } catch (_) {}
+    return;
+  }
+  travelSuggestionTimers[field] = setTimeout(async () => {
+    try {
+      const response = await fetch(HASH_CLOUD_URL + '/mobility/geocode/suggestions?address=' + encodeURIComponent(text), {
+        headers: { Authorization: 'Bearer ' + getToken(), Accept: 'application/json' },
+        cache: 'no-store',
+      });
+      if (requestId !== travelSuggestionRequests[field] || !response.ok) return;
+      const data = await response.json();
+      if (requestId !== travelSuggestionRequests[field]) return;
+      travelSuggestions[field] = Array.isArray(data.suggestions) ? data.suggestions : [];
+      list.replaceChildren(...travelSuggestions[field].map(item => {
+        const option = document.createElement('option');
+        option.value = item.formatted_address || '';
+        option.dataset.latitude = item.latitude;
+        option.dataset.longitude = item.longitude;
+        return option;
+      }));
+    } catch (_) {
+      if (requestId === travelSuggestionRequests[field]) {
+        travelSuggestions[field] = [];
+        list.replaceChildren();
+      }
+    }
+  }, 300);
 }
 
 function applyTravelSuggestion(field) {
@@ -1417,6 +1433,8 @@ function refreshTravelMap() {
   geocodeTimers = {};
   geocodeRequests = {};
   geocodePoints = {};
+  travelSuggestionTimers = {};
+  travelSuggestionRequests = {};
   clearTravelMapGraphics();
   travelMap.setView([-38.7183, -62.2663], 12);
   const fields = [
