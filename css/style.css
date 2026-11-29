@@ -2613,10 +2613,10 @@ html[data-theme="dark"] body, html[data-theme="dark"] .main-content { background
 .travel-subheading { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; color: #4f5b62; font-size: .85rem; }
 .travel-subheading span { color: #55b9a9; font-size: 1.2rem; }
 .travel-location-field { padding-left: 0; }
-.travel-suggestions { position: absolute; z-index: 1000; top: calc(100% + 4px); left: 0; right: 0; max-height: 220px; overflow-y: auto; padding: 0; border: 1px solid #cfd6da; border-radius: 4px; background: #fff; box-shadow: 0 3px 9px rgba(0,0,0,.16); }
-.travel-suggestion-option { display: flex; align-items: center; width: 100%; height: auto !important; min-height: 32px !important; margin: 0; padding: 7px 10px; border: 0; border-bottom: 1px solid #edf0f1; background: #fff; color: #59646c; text-align: left; font: inherit; font-size: .68rem; line-height: 1.25; cursor: pointer; }
-.travel-suggestion-option:last-child { border-bottom: 0; }
-.travel-suggestion-option:hover, .travel-suggestion-option:focus { background: #f2f8f7; color: #3f7771; outline: 0; }
+.travel-location-field .travel-suggestions { position: absolute; z-index: 1000; top: calc(100% + 4px); left: 0; right: 0; width: auto; max-height: 220px; overflow-y: auto; padding: 0; border: 1px solid #cfd6da; border-radius: 4px; background: #fff; box-shadow: 0 3px 9px rgba(0,0,0,.16); }
+.travel-location-field .travel-suggestion-option { display: flex; align-items: center; width: 100%; height: auto !important; min-height: 32px !important; margin: 0; padding: 7px 10px; border: 0; border-bottom: 1px solid #edf0f1; border-radius: 0; background: #fff; color: #59646c; text-align: left; font: inherit; font-size: .68rem; line-height: 1.25; cursor: pointer; }
+.travel-location-field .travel-suggestion-option:last-child { border-bottom: 0; }
+.travel-location-field .travel-suggestion-option:hover, .travel-location-field .travel-suggestion-option:focus { background: #f2f8f7; color: #3f7771; outline: 0; }
 .travel-marker { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #55b9a9; }
 .travel-marker--destination { background: #b04b97; }
 .travel-options { display: flex; flex-wrap: wrap; gap: 12px; padding: 3px 8px 3px 14px; color: #7f898f; font-size: .68rem; }
