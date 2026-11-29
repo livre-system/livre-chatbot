@@ -1442,8 +1442,6 @@ function refreshTravelMap() {
   clearTimeout(geocodeTimers.origin);
   clearTimeout(geocodeTimers.destination);
   geocodeTimers = {};
-  geocodeRequests = {};
-  geocodePoints = {};
   travelSuggestionTimers = {};
   travelSuggestionRequests = {};
   clearTravelMapGraphics();
@@ -1613,8 +1611,12 @@ async function createTravelFromForm(event) {
   const quoteBox = document.getElementById('travel-quote');
   const cancelButton = document.getElementById('travel-cancel-button');
   const submit = form.querySelector('button[type="submit"]');
-  const origin = form.elements.origin.value.trim();
-  const destination = form.elements.destination.value.trim();
+  const origin = normalizeTravelAddress(form.elements.origin.value);
+  const destination = normalizeTravelAddress(form.elements.destination.value);
+  const originSuggestion = findTravelSuggestion('origin', origin);
+  const destinationSuggestion = findTravelSuggestion('destination', destination);
+  if (originSuggestion) applyTravelSuggestion('origin');
+  if (destinationSuggestion) applyTravelSuggestion('destination');
   const programmed = form.elements.programmed.checked;
   const date = form.elements.date.value;
   const time = form.elements.time.value;
