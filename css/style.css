@@ -2613,10 +2613,10 @@ html[data-theme="dark"] body, html[data-theme="dark"] .main-content { background
 .travel-subheading { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; color: #4f5b62; font-size: .85rem; }
 .travel-subheading span { color: #55b9a9; font-size: 1.2rem; }
 .travel-location-field { padding-left: 0; }
-.travel-suggestions { position: absolute; z-index: 1000; top: calc(100% + 4px); left: 14px; right: 0; max-height: 220px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--black); box-shadow: 0 10px 24px rgba(0,0,0,.35); }
-.travel-suggestion-option { display: block; width: 100%; padding: 10px 12px; border: 0; border-bottom: 1px solid var(--border); background: transparent; color: var(--text); text-align: left; font: inherit; font-size: .72rem; line-height: 1.3; cursor: pointer; }
+.travel-suggestions { position: absolute; z-index: 1000; top: calc(100% + 5px); left: 0; right: 0; max-height: 220px; overflow-y: auto; border: 1px solid #d5dadd; border-radius: 6px; background: #fff; box-shadow: 0 5px 14px rgba(0,0,0,.18); }
+.travel-suggestion-option { display: block; width: 100%; min-height: 0 !important; padding: 9px 12px; border: 0; border-bottom: 1px solid #e7eaec; background: #fff; color: #59646c; text-align: left; font: inherit; font-size: .72rem; line-height: 1.3; cursor: pointer; }
 .travel-suggestion-option:last-child { border-bottom: 0; }
-.travel-suggestion-option:hover, .travel-suggestion-option:focus { background: var(--lime-dim); outline: 0; }
+.travel-suggestion-option:hover, .travel-suggestion-option:focus { background: #eef8f5; color: #3f7771; outline: 0; }
 .travel-marker { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #55b9a9; }
 .travel-marker--destination { background: #b04b97; }
 .travel-options { display: flex; flex-wrap: wrap; gap: 12px; padding: 3px 8px 3px 14px; color: #7f898f; font-size: .68rem; }
