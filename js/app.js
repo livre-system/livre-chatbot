@@ -1636,6 +1636,18 @@ async function createTravelFromForm(event) {
   const date = form.elements.date.value;
   const time = form.elements.time.value;
   if (!origin || !destination) return;
+  const missingFields = [
+    ['origin', origin],
+    ['destination', destination],
+  ].filter(([field]) => !geocodePoints[field]);
+  if (missingFields.length) {
+    status.textContent = 'Validando direcciones...';
+    await Promise.all(missingFields.map(async ([field, value]) => {
+      const point = await geocodeTravelAddress(field, value);
+      if (point) geocodePoints[field] = point;
+      else applyTravelSuggestion(field);
+    }));
+  }
   if (!geocodePoints.origin || !geocodePoints.destination) {
     status.textContent = 'No se pudo validar una dirección exacta. Revisá el número de puerta.';
     return;
