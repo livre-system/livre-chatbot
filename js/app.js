@@ -1428,7 +1428,7 @@ function applyTravelSuggestion(field) {
   return true;
 }
 
-function refreshTravelMap() {
+function refreshTravelMap(field = null) {
   travelQuote = null;
   travelQuoteOptions = [];
   const quoteBox = document.getElementById("travel-quote");
@@ -1439,26 +1439,24 @@ function refreshTravelMap() {
   if (!travelMap) return;
   travelLocations = null;
   travelRouteRequest += 1;
-  clearTimeout(geocodeTimers.origin);
-  clearTimeout(geocodeTimers.destination);
-  geocodeTimers = {};
-  travelSuggestionTimers = {};
-  travelSuggestionRequests = {};
+  if (field) {
+    clearTimeout(geocodeTimers[field]);
+    delete geocodeTimers[field];
+    geocodeRequests[field] = (geocodeRequests[field] || 0) + 1;
+    delete geocodePoints[field];
+  }
   clearTravelMapGraphics();
-  travelMap.setView([-38.7183, -62.2663], 12);
-  const fields = [
-    ['origin', document.getElementById('travel-origin')?.value || ''],
-    ['destination', document.getElementById('travel-destination')?.value || ''],
-  ];
-  fields.forEach(([field, value]) => {
-    if (!value.trim()) return;
-    geocodeTimers[field] = setTimeout(async () => {
-      const point = await geocodeTravelAddress(field, value);
-      if (point) geocodePoints[field] = point;
-      else if (!applyTravelSuggestion(field)) delete geocodePoints[field];
-      renderTravelAddressPoints([geocodePoints.origin, geocodePoints.destination]);
-    }, 450);
-  });
+  const points = [geocodePoints.origin, geocodePoints.destination].filter(Boolean);
+  if (points.length) renderTravelAddressPoints(points);
+  if (!field) return;
+  const value = document.getElementById(`travel-${field}`)?.value || '';
+  if (!value.trim()) return;
+  geocodeTimers[field] = setTimeout(async () => {
+    const point = await geocodeTravelAddress(field, value);
+    if (point) geocodePoints[field] = point;
+    else if (!applyTravelSuggestion(field)) delete geocodePoints[field];
+    renderTravelAddressPoints([geocodePoints.origin, geocodePoints.destination]);
+  }, 450);
 }
 
 function toggleTravelSchedule() {
@@ -3467,10 +3465,10 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('travel-create-form').addEventListener('submit', createTravelFromForm);
   document.getElementById('travel-cancel-button').addEventListener('click', cancelCreatedTravel);
   document.getElementById('travel-programmed').addEventListener('change', toggleTravelSchedule);
-  document.getElementById('travel-origin').addEventListener('input', refreshTravelMap);
+  document.getElementById('travel-origin').addEventListener('input', () => refreshTravelMap('origin'));
   document.getElementById('travel-origin').addEventListener('input', event => loadTravelSuggestions('origin', event.target.value));
   document.getElementById('travel-origin').addEventListener('change', () => applyTravelSuggestion('origin'));
-  document.getElementById('travel-destination').addEventListener('input', refreshTravelMap);
+  document.getElementById('travel-destination').addEventListener('input', () => refreshTravelMap('destination'));
   document.getElementById('travel-destination').addEventListener('input', event => loadTravelSuggestions('destination', event.target.value));
   document.getElementById('travel-destination').addEventListener('change', () => applyTravelSuggestion('destination'));
   document.getElementById('vehicle-photo-close').addEventListener('click', closeVehiclePhoto);
