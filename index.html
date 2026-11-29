@@ -461,7 +461,12 @@
 <script src="js/app.js?v=dashboard-location-suggest-20261129-10"></script>
   <script>
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+      window.addEventListener('load', async () => {
+        try {
+          const registration = await navigator.serviceWorker.register('sw.js?v=livre-shell-v11', { updateViaCache: 'none' });
+          await registration.update();
+        } catch (_) {}
+      });
     }
   </script>
   <script>
