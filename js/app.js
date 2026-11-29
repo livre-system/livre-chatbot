@@ -1584,9 +1584,13 @@ function renderTravelMapFromQuote(option) {
 
 function renderTravelQuotes(options) {
   const quoteBox = document.getElementById('travel-quote');
-  const available = (options || []).filter(option => ['1', '2'].includes(String(option.transportTypeId)) && String(option.serviceStatus || '').toUpperCase() === 'AVAILABLE');
+  const available = (options || []).filter(option => {
+    const id = String(option.transportTypeId ?? option.service_type_id ?? '');
+    const state = String(option.serviceStatus ?? option.status ?? 'AVAILABLE').toUpperCase();
+    return ['1', '2'].includes(id) && state !== 'UNAVAILABLE' && state !== 'INACTIVE';
+  });
   const displayOptions = available.map((option, index) => {
-    const id = String(option.transportTypeId || '');
+    const id = String(option.transportTypeId ?? option.service_type_id ?? '');
     const premium = id === '1';
     return {
       option,
