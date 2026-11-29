@@ -1378,7 +1378,7 @@ async function loadTravelSuggestions(field, value) {
   if (!list) return;
   if (text.length < 3) {
     travelSuggestions[field] = [];
-    list.replaceChildren();
+    list.hidden = true;
     return;
   }
   travelSuggestionTimers[field] = setTimeout(async () => {
@@ -1391,17 +1391,30 @@ async function loadTravelSuggestions(field, value) {
       const data = await response.json();
       if (requestId !== travelSuggestionRequests[field]) return;
       travelSuggestions[field] = Array.isArray(data.suggestions) ? data.suggestions : [];
-      list.replaceChildren(...travelSuggestions[field].map(item => {
-        const option = document.createElement('option');
-        option.value = item.formatted_address || '';
-        option.dataset.latitude = item.latitude;
-        option.dataset.longitude = item.longitude;
+      list.replaceChildren(...travelSuggestions[field].map((item, index) => {
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.className = 'travel-suggestion-option';
+        option.setAttribute('role', 'option');
+        option.textContent = item.formatted_address || '';
+        option.dataset.index = String(index);
+        option.addEventListener('mousedown', event => event.preventDefault());
+        option.addEventListener('click', () => {
+          const input = document.getElementById(`travel-${field}`);
+          input.value = item.formatted_address || '';
+          geocodeRequests[field] = (geocodeRequests[field] || 0) + 1;
+          geocodePoints[field] = [Number(item.latitude), Number(item.longitude)];
+          list.hidden = true;
+          renderTravelAddressPoints([geocodePoints.origin, geocodePoints.destination]);
+        });
         return option;
       }));
+      list.hidden = !travelSuggestions[field].length;
     } catch (_) {
       if (requestId === travelSuggestionRequests[field]) {
         travelSuggestions[field] = [];
         list.replaceChildren();
+        list.hidden = true;
       }
     }
   }, 300);
