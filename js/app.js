@@ -1439,20 +1439,24 @@ function refreshTravelMap(field = null) {
   if (!travelMap) return;
   travelLocations = null;
   travelRouteRequest += 1;
-  if (field) {
-    clearTimeout(geocodeTimers[field]);
-    delete geocodeTimers[field];
-    geocodeRequests[field] = (geocodeRequests[field] || 0) + 1;
+  if (!field) return;
+  clearTimeout(geocodeTimers[field]);
+  geocodeRequests[field] = (geocodeRequests[field] || 0) + 1;
+  const value = document.getElementById(`travel-${field}`)?.value || '';
+  if (!value.trim()) {
     delete geocodePoints[field];
   }
   clearTravelMapGraphics();
   const points = [geocodePoints.origin, geocodePoints.destination].filter(Boolean);
   if (points.length) renderTravelAddressPoints(points);
-  if (!field) return;
-  const value = document.getElementById(`travel-${field}`)?.value || '';
   if (!value.trim()) return;
+  const requestId = geocodeRequests[field];
   geocodeTimers[field] = setTimeout(async () => {
-    const point = await geocodeTravelAddress(field, value);
+    const currentValue = normalizeTravelAddress(document.getElementById(`travel-${field}`)?.value || '');
+  const requestValue = normalizeTravelAddress(value);
+  if (requestValue !== currentValue) return;
+  const point = await geocodeTravelAddress(field, requestValue);
+    if (requestId !== geocodeRequests[field]) return;
     if (point) geocodePoints[field] = point;
     else if (!applyTravelSuggestion(field)) delete geocodePoints[field];
     renderTravelAddressPoints([geocodePoints.origin, geocodePoints.destination]);
