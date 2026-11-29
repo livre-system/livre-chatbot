@@ -1679,13 +1679,9 @@ async function createTravelFromForm(event) {
     origin_longitude: geocodePoints.origin?.[1] ?? null,
     destination_latitude: geocodePoints.destination?.[0] ?? null,
     destination_longitude: geocodePoints.destination?.[1] ?? null,
-    whatsapp_user: PANEL_WHATSAPP_USER,
-    date_programmed: programmed ? `${date}T${time}:00` : null,
-    service_type_id: document.querySelector('input[name="travel-service"]:checked')?.value || null,
-    fare: travelQuoteOptions.find(option => String(option.transportTypeId) === String(document.querySelector('input[name="travel-service"]:checked')?.value))?.pricePointToPoint || null,
-    quote_id: travelQuote?.quote_id || null,
-    conversation_id: travelQuote?.conversation_id || ('panel_' + (crypto.randomUUID ? crypto.randomUUID() : Date.now())),
-    source: 'panel',
+    passenger: PANEL_WHATSAPP_USER || 'Pasajero web',
+    fare: quoteOptionFare(travelQuoteOptions.find(option => String(quoteOptionId(option)) === String(document.querySelector('input[name="travel-service"]:checked')?.value))) || null,
+    service_type_id: Number(document.querySelector('input[name="travel-service"]:checked')?.value) || null,
     activity_type: 'real',
   };
   const confirming = Boolean(travelQuote
@@ -1697,7 +1693,7 @@ async function createTravelFromForm(event) {
   status.textContent = confirming ? 'Registrando viaje...' : 'Cotizando viaje...';
   submit.disabled = true;
   try {
-    const endpoint = confirming ? '/elevenlabs/trip' : '/mobility/quote';
+    const endpoint = confirming ? '/mobility/requests' : '/mobility/quote';
     const response = await fetch(HASH_CLOUD_URL + endpoint, {
       method: 'POST',
       headers: { 'Authorization': 'Bearer ' + getToken(), 'Content-Type': 'application/json' },
@@ -1705,7 +1701,7 @@ async function createTravelFromForm(event) {
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.detail || 'No se pudo procesar el viaje.');
-    const result = data.result || '';
+    const result = data.result || data.message || '';
 
     if (!confirming) {
       const options = Array.isArray(data.options) ? data.options : [];
@@ -1741,7 +1737,7 @@ async function createTravelFromForm(event) {
     }
 
     status.textContent = result || 'Viaje creado correctamente.';
-    const tripCreated = /Viaje (pedido|registrado|ya registrado|creado correctamente)/i.test(result);
+    const tripCreated = /(Viaje (pedido|registrado|ya registrado|creado correctamente)|Pedido recibido)/i.test(result);
     cancelButton.hidden = !tripCreated;
     form.reset();
     quoteBox.hidden = true;
