@@ -1648,6 +1648,8 @@ async function createTravelFromForm(event) {
   const payload = {
     origin: origin,
     destination: destination,
+    origen: origin,
+    destino: destination,
     origin_latitude: geocodePoints.origin?.[0] ?? null,
     origin_longitude: geocodePoints.origin?.[1] ?? null,
     destination_latitude: geocodePoints.destination?.[0] ?? null,
@@ -1670,7 +1672,7 @@ async function createTravelFromForm(event) {
   status.textContent = confirming ? 'Registrando viaje...' : 'Cotizando viaje...';
   submit.disabled = true;
   try {
-    const endpoint = confirming ? '/elevenlabs/trip' : '/elevenlabs/quote';
+    const endpoint = confirming ? '/elevenlabs/trip' : '/mobility/quote';
     const response = await fetch(HASH_CLOUD_URL + endpoint, {
       method: 'POST',
       headers: { 'Authorization': 'Bearer ' + getToken(), 'Content-Type': 'application/json' },
