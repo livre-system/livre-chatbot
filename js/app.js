@@ -1351,7 +1351,7 @@ async function renderTravelAddressPoints(points) {
 }
 
 async function geocodeTravelAddress(field, value) {
-  const address = value.trim();
+  const address = normalizeTravelAddress(value);
   if (!address) return null;
   const requestId = (geocodeRequests[field] || 0) + 1;
   geocodeRequests[field] = requestId;
@@ -1370,7 +1370,7 @@ async function geocodeTravelAddress(field, value) {
 }
 
 async function loadTravelSuggestions(field, value) {
-  const text = value.trim();
+  const text = normalizeTravelAddress(value);
   const requestId = (travelSuggestionRequests[field] || 0) + 1;
   travelSuggestionRequests[field] = requestId;
   clearTimeout(travelSuggestionTimers[field]);
@@ -1407,12 +1407,23 @@ async function loadTravelSuggestions(field, value) {
   }, 300);
 }
 
+function normalizeTravelAddress(value) {
+  return String(value || '').trim().replace(/\s+/g, ' ');
+}
+
+function findTravelSuggestion(field, value) {
+  const normalized = normalizeTravelAddress(value).toLocaleLowerCase('es-AR');
+  return (travelSuggestions[field] || []).find(item =>
+    normalizeTravelAddress(item.formatted_address).toLocaleLowerCase('es-AR') === normalized
+  );
+}
+
 function applyTravelSuggestion(field) {
   const input = document.getElementById(`travel-${field}`);
-  const list = document.getElementById(`travel-${field}-suggestions`);
-  const option = [...(list?.options || [])].find(item => item.value === input?.value);
-  if (!option) return false;
-  geocodePoints[field] = [Number(option.dataset.latitude), Number(option.dataset.longitude)];
+  const item = findTravelSuggestion(field, input?.value || '');
+  if (!item || !Number.isFinite(Number(item.latitude)) || !Number.isFinite(Number(item.longitude))) return false;
+  geocodeRequests[field] = (geocodeRequests[field] || 0) + 1;
+  geocodePoints[field] = [Number(item.latitude), Number(item.longitude)];
   renderTravelAddressPoints([geocodePoints.origin, geocodePoints.destination]);
   return true;
 }
