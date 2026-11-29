@@ -1719,7 +1719,7 @@ async function createTravelFromForm(event) {
     whatsapp_phone: travelPassenger.phone,
     fare: quoteOptionFare(travelQuoteOptions.find(option => String(quoteOptionId(option)) === String(document.querySelector('input[name="travel-service"]:checked')?.value))) || null,
     service_type_id: Number(document.querySelector('input[name="travel-service"]:checked')?.value) || null,
-    activity_type: 'real',
+    activity_type: document.getElementById('travel-test-mode')?.checked ? 'test' : 'real',
     quote_id: travelQuote?.quote_id || null,
     conversation_id: travelQuote?.conversation_id || null,
     scheduled_at: scheduledAt,
