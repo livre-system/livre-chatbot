@@ -3266,14 +3266,53 @@ function renderTravelHistory(items, summary = {}, commissionRule = '') {
   const available = new Set(items.flatMap(item => Object.keys(item || {})));
   const columns = TRAVEL_HISTORY_COLUMNS.filter(([key]) => available.has(key));
   const table = document.createElement('table');
-  table.innerHTML = `<thead><tr>${columns.map(([, label]) => `<th>${crmEscape(label)}</th>`).join('')}</tr></thead>`;
+  const hasTripIds = items.some(item => item?.id !== null && item?.id !== undefined);
+  table.innerHTML = `<thead><tr>${columns.map(([, label]) => `<th>${crmEscape(label)}</th>`).join('')}${hasTripIds ? '<th>Diagnóstico</th>' : ''}</tr></thead>`;
   const tbody = document.createElement('tbody');
   items.forEach(item => {
     const tr = document.createElement('tr');
     columns.forEach(([key]) => { const td = document.createElement('td'); td.textContent = formatHistoryValue(item[key], key); tr.appendChild(td); });
+    if (hasTripIds) {
+      const td = document.createElement('td');
+      td.innerHTML = `<button type="button" class="timeline-open-button" data-timeline-trip="${crmEscape(item.id)}">Ver línea</button>`;
+      tr.appendChild(td);
+    }
     tbody.appendChild(tr);
   });
   table.appendChild(tbody); root.appendChild(table);
+  root.querySelectorAll('[data-timeline-trip]').forEach(button => button.addEventListener('click', () => showTripTimeline(button.dataset.timelineTrip)));
+}
+
+async function showTripTimeline(tripId) {
+  const modal = document.getElementById('trip-timeline-modal');
+  const status = document.getElementById('trip-timeline-status');
+  const content = document.getElementById('trip-timeline-content');
+  modal.hidden = false;
+  status.textContent = `Cargando línea del viaje #${tripId}...`;
+  content.replaceChildren();
+  try {
+    const result = await apiCrm(`trips/${encodeURIComponent(tripId)}/timeline`);
+    const trip = result.trip || {};
+    document.getElementById('trip-timeline-title').textContent = `Línea del viaje #${trip.id}`;
+    const summary = document.createElement('p');
+    summary.className = 'trip-timeline-summary';
+    summary.textContent = `${trip.origin || '—'} → ${trip.destination || '—'} · Estado: ${trip.status || '—'}`;
+    content.appendChild(summary);
+    const list = document.createElement('ol');
+    list.className = 'trip-timeline-list';
+    (result.events || []).forEach(event => {
+      const item = document.createElement('li');
+      const transition = event.previous_status && event.new_status ? `${event.previous_status} → ${event.new_status}` : (event.new_status || event.event_type || 'Evento');
+      item.innerHTML = `<strong>${crmEscape(transition)}</strong><span>${crmEscape(event.actor_role || 'sistema')} · ${crmEscape(formatHistoryValue(event.created_at, 'created_at'))}</span>`;
+      list.appendChild(item);
+    });
+    if (!list.children.length) list.innerHTML = '<li><strong>Sin eventos registrados</strong></li>';
+    content.appendChild(list);
+    status.textContent = `${result.events?.length || 0} eventos registrados.`;
+  } catch (error) {
+    status.textContent = 'No se pudo cargar la línea operativa del viaje.';
+    console.error(error);
+  }
 }
 function showTravelHistory() {
   setChatWorkspaceVisible(false);
@@ -3493,6 +3532,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.getElementById('crm-back').addEventListener('click', showChat);
   document.getElementById('travel-history-btn').addEventListener('click', showTravelHistory);
+  document.getElementById('trip-timeline-close').addEventListener('click', () => { document.getElementById('trip-timeline-modal').hidden = true; });
   document.getElementById('history-apply').addEventListener('click', loadTravelHistory);
   document.getElementById('history-refresh').addEventListener('click', loadTravelHistory);
   ['history-date-from', 'history-date-to'].forEach(id => document.getElementById(id).addEventListener('change', updateTravelHistoryDateConstraints));

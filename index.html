@@ -212,6 +212,15 @@
         <div id="travel-history-table" class="travel-history-table"></div>
       </section>
 
+      <div id="trip-timeline-modal" class="trip-timeline-modal" hidden role="dialog" aria-modal="true" aria-labelledby="trip-timeline-title">
+        <div class="trip-timeline-modal__box">
+          <button type="button" id="trip-timeline-close" class="trip-timeline-modal__close" aria-label="Cerrar">✕</button>
+          <h2 id="trip-timeline-title">Línea del viaje</h2>
+          <p id="trip-timeline-status" aria-live="polite"></p>
+          <div id="trip-timeline-content"></div>
+        </div>
+      </div>
+
   <div id="neural-modal" hidden role="dialog" aria-modal="true">
     <div id="neural-modal-box">
       <button type="button" id="neural-close">✕</button>

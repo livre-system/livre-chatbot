@@ -4208,3 +4208,14 @@ html[data-theme="dark"] {
   .base-handie-form input { flex: 1; min-width: 0; padding: 11px; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--surface); color: inherit; }
   .base-handie-form button { padding: 0 16px; border-radius: 10px; background: #e8003d; color: white; }
   @media (max-width: 700px) { .base-handie-windows { right: 12px; bottom: 12px; left: 12px; align-items: stretch; } .base-driver-bubble { width: auto; } .base-driver-window { right: 12px; bottom: 150px; } }
+
+
+.trip-timeline-modal { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px; background: rgb(0 0 0 / 42%); }
+.trip-timeline-modal[hidden] { display: none; }
+.trip-timeline-modal__box { position: relative; width: min(680px, 100%); max-height: min(760px, 90vh); overflow: auto; padding: 28px; border: 1px solid var(--border); border-radius: 20px; background: var(--card); box-shadow: 0 24px 80px rgb(0 0 0 / 24%); }
+.trip-timeline-modal__close { position: absolute; top: 14px; right: 16px; border: 0; background: transparent; color: var(--foreground); font-size: 20px; cursor: pointer; }
+.timeline-open-button { border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; color: var(--foreground); background: transparent; cursor: pointer; }
+.trip-timeline-summary { padding: 12px 14px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.trip-timeline-list { display: grid; gap: 10px; padding-left: 22px; }
+.trip-timeline-list li { padding: 10px 12px; border-left: 2px solid var(--accent); }
+.trip-timeline-list span { display: block; margin-top: 4px; color: var(--muted-foreground); font-size: .88rem; }
