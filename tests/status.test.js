@@ -50,7 +50,7 @@ describe('CRM operational status contract', () => {
 
   it('renders valid last-known positions and labels stale GPS separately', () => {
     assert.match(app, /function isLiveMapLocation\(item\)/);
-    assert.match(app, /items\.filter\(isLiveMapLocation\)\.map/);
+    assert.match(app, /items\.filter\(item => isLiveMapLocation\(item\)\)\.map/);
     assert.match(app, /const list = rawList\.filter\(isLiveMapLocation\)/);
     assert.match(app, /Number\.isFinite\(latitude\)/);
     assert.match(app, /Última ubicación conocida/);
