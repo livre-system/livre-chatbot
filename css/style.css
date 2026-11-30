@@ -2437,6 +2437,9 @@ body:not(.chat-mode-active) #chat-history { display: none !important; }
 #crm-refresh, #crm-back { border: 1px solid var(--border); background: transparent; color: var(--text); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
 .crm-cards { display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr)); gap: 12px; margin-bottom: 24px; }
 #operational-view { display: grid; gap: 18px; min-width: 0; width: 100%; }
+#operational-view > .operational-section, #operational-view > .operational-kpis { position:relative; }
+#operational-view > .operational-section { border-radius:20px; box-shadow:0 14px 38px rgba(15,25,35,.10); }
+#operational-view > .operational-section::before { content:""; position:absolute; inset:0 auto 0 0; width:4px; border-radius:20px 0 0 20px; background:var(--lime); opacity:.8; }
 #operational-view[hidden] { display: none !important; }
 .map-view { display: grid; gap: 14px; }
 .map-view[hidden] { display: none !important; }
