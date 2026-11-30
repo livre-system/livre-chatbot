@@ -1498,7 +1498,7 @@ async function loadTravelPassengers() {
   try {
     const data = await apiCrm('passengers?page=1&size=200&q=', {});
     const items = Array.isArray(data.items) ? data.items : [];
-    select.innerHTML = '<option value="">Seleccioná un pasajero</option>' + items.map(item => {
+    select.innerHTML = '<option value="">Viaje de prueba / pasajero web</option>' + items.map(item => {
       const name = [item.firstName || item.first_name, item.lastName || item.last_name].filter(Boolean).join(' ') || item.name || 'Pasajero sin nombre';
       const identity = item.whatsapp_user || item.whatsappUser || item.phone || item.phoneNumber || item.cellphone || item.id;
       return `<option value="${crmEscape(String(identity || ''))}" data-name="${crmEscape(name)}" data-phone="${crmEscape(String(item.phone || item.phoneNumber || item.cellphone || identity || ''))}">${crmEscape(name)} · ${crmEscape(String(identity || 'sin WhatsApp'))}</option>`;
@@ -1685,15 +1685,11 @@ async function createTravelFromForm(event) {
   if (!origin || !destination) return;
   const passengerSelect = document.getElementById('travel-passenger');
   const passengerOption = passengerSelect?.selectedOptions?.[0];
-  const passengerIdentity = passengerSelect?.value?.trim();
-  if (!passengerIdentity) {
-    status.textContent = 'Seleccioná un pasajero del CRM.';
-    return;
-  }
+  const passengerIdentity = passengerSelect?.value?.trim() || 'web-test';
   travelPassenger = {
     whatsapp_user: passengerIdentity,
-    name: passengerOption?.dataset.name || passengerOption?.textContent || 'Pasajero web',
-    phone: passengerOption?.dataset.phone || passengerIdentity,
+    name: passengerOption?.dataset.name || 'Pasajero web',
+    phone: passengerOption?.dataset.phone || '',
   };
   const scheduledAt = programmed ? `${date}T${time}:00-03:00` : null;
   const missingFields = [
