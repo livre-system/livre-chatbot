@@ -2432,6 +2432,7 @@ body:not(.chat-mode-active) #chat-history { display: none !important; }
 .crm-dashboard-header p { font-size: .86rem; line-height: 1.5; }
 .crm-cards { gap: 14px; }
 .crm-card, .operational-kpi { box-shadow: 0 8px 28px rgba(16,24,32,.08); }
+.crm-card, .operational-kpi { border-radius:16px; border:1px solid var(--border); }
 .vehicle-new-button, .travel-submit { border-radius: 14px; font-weight: 800; }
 #crm-refresh, #crm-back { border: 1px solid var(--border); background: transparent; color: var(--text); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
 .crm-cards { display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr)); gap: 12px; margin-bottom: 24px; }
