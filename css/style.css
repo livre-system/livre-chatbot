@@ -4250,3 +4250,22 @@ html[data-theme="dark"] {
 .trip-timeline-list { display: grid; gap: 10px; padding-left: 22px; }
 .trip-timeline-list li { padding: 10px 12px; border-left: 2px solid var(--accent); }
 .trip-timeline-list span { display: block; margin-top: 4px; color: var(--muted-foreground); font-size: .88rem; }
+
+/* Livre Cockpit vNext: jerarquía operativa visible */
+#main-header { background: linear-gradient(110deg, #fff 0%, #fff 68%, #eaf8f8 100%); border-bottom: 0; box-shadow: 0 8px 24px rgba(16,24,32,.06); padding: 18px 28px; }
+#active-front-name { font-size: clamp(1.25rem, 2vw, 1.65rem); letter-spacing: -.045em; }
+#active-front-description { color: #64737d; margin-left: 14px; font-size: .82rem; }
+#operational-view { max-width: 1480px; margin: 0 auto !important; padding: 24px 28px 48px !important; }
+#operational-view::before { content: 'CENTRO DE CONTROL  /  EN VIVO'; display: block; width: fit-content; margin: 0 0 14px; padding: 6px 10px; border-radius: 999px; color: #087f83; background: #e4f8f3; font-size: .68rem; font-weight: 800; letter-spacing: .14em; }
+.operational-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 14px !important; }
+.operational-kpi, .operational-card, .crm-card { border-radius: 20px !important; border: 1px solid #dce8e8 !important; box-shadow: 0 12px 28px rgba(16,24,32,.07) !important; }
+.operational-kpi { min-height: 112px; padding: 20px !important; background: linear-gradient(145deg,#fff,#f4fbfb) !important; }
+.operational-kpi strong { font-size: clamp(1.7rem, 3vw, 2.4rem) !important; letter-spacing: -.06em; }
+.operational-section { border-radius: 22px !important; border: 1px solid #dce8e8 !important; box-shadow: 0 14px 34px rgba(16,24,32,.06) !important; background: #fff !important; }
+.operational-section-header { padding: 20px 22px 12px !important; }
+.operational-section-header h3 { font-size: 1.05rem; letter-spacing: -.03em; }
+.operational-map-section { border-top: 4px solid #087f83 !important; }
+.operational-map { min-height: 390px !important; border-radius: 16px; margin: 0 16px 16px; overflow: hidden; }
+.operational-drivers-section { border-top: 4px solid #e8003d !important; }
+@media (min-width: 980px) { #operational-view { display: grid; grid-template-columns: minmax(0, .9fr) minmax(420px, 1.1fr); gap: 18px; } #operational-view::before { grid-column: 1 / -1; } .operational-kpis { grid-column: 1 / -1; } .operational-drivers-section, .operational-map-section { min-width: 0; } }
+@media (max-width: 760px) { #main-header { padding: 14px 16px; } #active-front-description { display: none; } #operational-view { padding: 18px 12px 32px !important; } .operational-kpis { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 10px !important; } .operational-kpi { min-height: 96px; padding: 14px !important; } .operational-map { min-height: 300px !important; margin: 0 10px 10px; } }
