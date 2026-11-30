@@ -2761,8 +2761,24 @@ html[data-theme="dark"] body, html[data-theme="dark"] .main-content { background
 #vehicle-photo-large { display: block; max-width: 100%; max-height: 85vh; object-fit: contain; }
 #vehicle-photo-close { position: absolute; top: -34px; right: 0; color: #fff; background: transparent; border: 0; font-size: 22px; cursor: pointer; }
 
-/* ---------- Mobile / PWA ---------- */
-@media (max-width: 760px) {
+/* Mobile resource cards: preserve the table on desktop, use readable cards on phones. */
+@media (max-width: 640px) {
+  .driver-management-table, .vehicle-management-table { border:0; background:transparent; box-shadow:none; overflow:visible; }
+  .driver-table-scroll, .vehicle-table-scroll { overflow:visible; }
+  .driver-management-table table, .vehicle-management-table table { min-width:0; width:100%; display:block; }
+  .driver-management-table thead, .vehicle-management-table thead { display:none; }
+  .driver-management-table tbody, .vehicle-management-table tbody { display:grid; gap:10px; }
+  .driver-management-table tr, .vehicle-management-table tr { display:grid; gap:5px; padding:13px; border:1px solid var(--border); border-radius:14px; background:var(--surface-1); box-shadow:0 4px 14px rgba(0,0,0,.08); }
+  .driver-management-table td, .vehicle-management-table td { display:flex; justify-content:space-between; gap:12px; padding:3px 0; border:0; white-space:normal; text-align:right; }
+  .driver-management-table td::before, .vehicle-management-table td::before { content:attr(data-label); flex:0 0 42%; color:var(--text-dim); font-size:.68rem; font-weight:700; text-align:left; text-transform:uppercase; }
+  .driver-management-table td:last-child, .vehicle-management-table td:last-child { justify-content:flex-end; padding-top:8px; }
+  .driver-management-table td:last-child::before, .vehicle-management-table td:last-child::before { display:none; }
+}
+
+@media (max-width: 360px) {
+  .header-actions #logoutPassenger { max-width:44px; overflow:hidden; white-space:nowrap; font-size:0; }
+  .header-actions #logoutPassenger::first-letter { font-size:1rem; }
+}
   html, body { min-width: 0; overflow-x: hidden; }
   body { padding-bottom: env(safe-area-inset-bottom); }
   #app { min-height: 100dvh; height: auto; }
