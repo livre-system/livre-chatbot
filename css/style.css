@@ -3966,7 +3966,8 @@ html[data-theme="dark"] #composer .input-wrapper {
     padding: calc(8px + env(safe-area-inset-top)) 10px 8px;
     gap: 4px;
   }
-  #active-front-name { flex: 1; min-width: 0; max-width: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #active-front-name { flex: 1; min-width: 0; max-width: none; width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #active-front-description { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   #crm-dashboard {
     flex: 1 1 auto;
     width: 100%;
