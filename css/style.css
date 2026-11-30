@@ -2583,6 +2583,8 @@ html[data-theme="dark"] body, html[data-theme="dark"] .main-content { background
 }
 
 @media (max-width: 640px) {
+  .travel-status-tabs { max-width:100%; overflow-x:auto; scrollbar-width:thin; }
+  .travel-status-tabs > * { flex:0 0 auto; }
   .travel-management-view, #travel-management-view { width:100%; min-width:0; max-width:100%; overflow-x:hidden; }
   .travel-status-tabs { max-width:100%; overflow-x:auto; }
   .travel-table-scroll, .driver-table-scroll, .vehicle-table-scroll, .crm-table-scroll { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
