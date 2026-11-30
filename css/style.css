@@ -2792,7 +2792,11 @@ html[data-theme="dark"] body, html[data-theme="dark"] .main-content { background
   .operational-kpis { grid-template-columns: 1fr 1fr; gap: 8px; }
   .operational-kpi { min-width: 0; padding: 12px 10px; }
   .operational-kpi--wide { grid-column: span 2; }
-  .distribution-charts, .crm-cards { grid-template-columns: 1fr; }
+  .travel-distribution { width:100%; max-width:100%; overflow:hidden; }
+  .distribution-charts { width:100%; max-width:100%; grid-template-columns:1fr; }
+  .distribution-chart { min-width:0; width:100%; box-sizing:border-box; overflow:hidden; }
+  .chart-grid { width:100%; max-width:100%; overflow:hidden; }
+  .distribution-bars { max-width:100%; overflow-x:auto; }
   .modal-box, #settings-modal-box, #crypto-modal-box, #new-front-modal-box { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); margin: 12px; padding: 18px 14px; overflow-y: auto; }
   .settings-row { align-items: flex-start; flex-direction: column; gap: 8px; }
   .settings-row button, .settings-row a { width: 100%; min-height: 42px; }
