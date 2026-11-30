@@ -3,7 +3,19 @@
  * Fuente de verdad: HASH Cloud → Google Sheets del usuario.
  */
 
-const HASH_CLOUD_URL = 'https://livre-cloud-production.up.railway.app';
+const DEFAULT_HASH_CLOUD_URL = 'https://livre-cloud-production.up.railway.app';
+function validatedCloudUrl(value) {
+  if (!value) return DEFAULT_HASH_CLOUD_URL;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || !url.hostname || url.username || url.password || url.hash)
+      return DEFAULT_HASH_CLOUD_URL;
+    return url.href.replace(/\/$/, '');
+  } catch (_) {
+    return DEFAULT_HASH_CLOUD_URL;
+  }
+}
+const HASH_CLOUD_URL = validatedCloudUrl(new URLSearchParams(location.search).get('api'));
 
 async function apiCrm(path, options = {}) {
   const token = getToken();
