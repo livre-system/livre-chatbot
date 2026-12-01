@@ -718,8 +718,18 @@ async function openOwnerModal(ownerId = null) {
   document.getElementById('new-owner-submit').textContent = ownerId ? 'Guardar cambios' : 'Crear propietario';
   if (ownerId) {
     const p = await apiCrm(`vehicle-owners/${encodeURIComponent(ownerId)}`);
-    const set = (id, value) => { document.getElementById(id).value = value || ''; };
-    set('new-owner-first-name', p.firstName); set('new-owner-last-name', p.lastName); set('new-owner-id-number', p.cuitNumberTitular || p.idNumber); set('new-owner-email', p.contactEmail); set('new-owner-phone', p.contactPhone); set('new-owner-city', p.city); set('new-owner-province', p.province); set('new-owner-street', p.streetName); set('new-owner-street-number', p.streetNumber); set('new-owner-notes', p.notes);
+    const normalized = p.raw_payload || p.rawPayload || p;
+    const set = (id, value) => { document.getElementById(id).value = value ?? ''; };
+    set('new-owner-first-name', p.firstName ?? p.first_name ?? normalized.firstName ?? normalized.first_name);
+    set('new-owner-last-name', p.lastName ?? p.last_name ?? normalized.lastName ?? normalized.last_name);
+    set('new-owner-id-number', p.identification ?? p.cuitNumberTitular ?? p.idNumber ?? normalized.cuitNumberTitular ?? normalized.idNumber);
+    set('new-owner-email', p.email ?? p.contactEmail ?? normalized.contactEmail);
+    set('new-owner-phone', p.phone ?? p.contactPhone ?? normalized.contactPhone);
+    set('new-owner-city', p.city ?? normalized.city);
+    set('new-owner-province', p.province ?? normalized.province);
+    set('new-owner-street', p.street ?? p.streetName ?? normalized.streetName);
+    set('new-owner-street-number', p.street_number ?? p.streetNumber ?? normalized.streetNumber);
+    set('new-owner-notes', p.notes ?? normalized.notes);
   }
   document.getElementById('new-owner-modal').removeAttribute('hidden');
   document.getElementById('new-owner-first-name').focus();
