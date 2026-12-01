@@ -2197,6 +2197,37 @@ async function uploadTextAsMemory(text) {
   return await res.json();
 }
 
+async function prepareLiviAction(reply) {
+  const marker = reply.match(/LIVI_ACTION_PROPOSAL\s+(\{[\s\S]*?\})(?:\s*$|\n)/);
+  if (!marker) return reply;
+  try {
+    const proposal = JSON.parse(marker[1]);
+    const res = await fetch(HASH_CLOUD_URL + '/chat/actions/preview', { method: 'POST', headers: { 'Authorization': 'Bearer ' + getToken(), 'Content-Type': 'application/json' }, body: JSON.stringify({ action_type: proposal.action_type, payload: proposal.payload, chat_id: activeChatId || null }) });
+    if (!res.ok) throw new Error('No se pudo preparar la acción');
+    const prepared = await res.json();
+    localStorage.setItem('livi_pending_action', JSON.stringify({ proposal: prepared.action_id, chat_id: activeChatId, summary: prepared.summary }));
+    return reply.replace(marker[0], `\n\n**Confirmación requerida**\n${prepared.summary}\n\nEscribí **confirmo** para ejecutarlo o **cancelar** para descartarlo.`);
+  } catch (error) {
+    return reply.replace(marker[0], `\n\nNo pude preparar la acción: ${error.message}`);
+  }
+}
+
+async function confirmPendingLiviAction() {
+  const raw = localStorage.getItem('livi_pending_action');
+  if (!raw) return null;
+  const pending = JSON.parse(raw);
+  const res = await fetch(HASH_CLOUD_URL + '/chat/actions/confirm', { method: 'POST', headers: { 'Authorization': 'Bearer ' + getToken(), 'Content-Type': 'application/json' }, body: JSON.stringify({ proposal: pending.proposal, chat_id: pending.chat_id || null }) });
+  const data = await res.json();
+  localStorage.removeItem('livi_pending_action');
+  if (!res.ok) throw new Error(data.detail || 'No se pudo ejecutar la acción');
+  return `Acción ejecutada correctamente. Viaje #${data.trip.trip_id || data.trip.id} creado y enviado a los conductores.`;
+}
+
+function updatePendingLiviMessage(text) {
+  const pending = [...messages].reverse().find(message => message.loading);
+  if (pending) { pending.message = text; pending.loading = false; renderMessages(); }
+}
+
 async function saveMessage(texto, attachedFile) {
   if (isSending) return;
   // Mostrar mensaje del usuario de inmediato
@@ -2224,6 +2255,17 @@ async function saveMessage(texto, attachedFile) {
 
   isSending = true;
   try {
+    const pending = localStorage.getItem('livi_pending_action');
+    if (pending && /^(confirmo|confirmar|sí|si|acepto|ejecuta|cancelar|cancelo|no)$/i.test(texto.trim())) {
+      if (/^(cancelar|cancelo|no)$/i.test(texto.trim())) {
+        localStorage.removeItem('livi_pending_action');
+        updatePendingLiviMessage('Acción cancelada. No se modificó ningún dato.');
+      } else {
+        const result = await confirmPendingLiviAction();
+        updatePendingLiviMessage(result || 'Acción ejecutada.');
+      }
+      return;
+    }
     // Construir historial para el back (sin el tempMsg)
     const contextMessages = messages
       .filter(m => !m.loading && m.message && m.message.trim())
@@ -2243,13 +2285,14 @@ async function saveMessage(texto, attachedFile) {
     const reply = await askHash(contextMessages, (partial) => {
       updateTempMessage(partial, false);
     });
+    const visibleReply = await prepareLiviAction(reply);
 
     const tempIndex = messages.findIndex(m => m.id === tempMsg.id);
     if (tempIndex < 0) return;
-    messages[tempIndex].message = reply;
+    messages[tempIndex].message = visibleReply;
     messages[tempIndex].loading = false;
     // Si la respuesta es vacía (ej: límite alcanzado), quitamos la burbuja
-    if (!reply) {
+    if (!visibleReply) {
       messages = messages.filter(m => m.id !== tempMsg.id);
       renderMessages();
       return;
