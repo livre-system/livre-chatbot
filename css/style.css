@@ -2644,7 +2644,8 @@ html[data-theme="dark"] body, html[data-theme="dark"] .main-content { background
 #travel-map { width: 100%; height: 382px; }
 #travel-form-status { min-height: 1.3em; margin: 3px 0 0; color: #4da9a3; font-size: .75rem; }
 .travel-submit { margin-top: 0; padding: 7px 13px; border: 0; border-radius: 16px; color: #fff; background: #55b9a9; cursor: pointer; font-size: .68rem; }
-.travel-form-actions { display: flex; justify-content: flex-end; align-items: center; gap: 9px; padding-top: 2px; }
+.travel-form-actions { display: flex; justify-content: stretch; align-items: center; gap: 9px; padding-top: 2px; }
+.travel-form-actions .travel-submit { flex: 1 1 0; min-width: 0; text-align: center; }
 .travel-cancel-submit { background: #b04b97; }
 .travel-map-panel { position: relative; min-height: 382px; overflow: hidden; border: 1px solid #d5dadd; background: #e5f0e9; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 .travel-map-panel iframe { display: block; width: 100%; height: 382px; border: 0; }
