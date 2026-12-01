@@ -109,6 +109,13 @@ body {
   z-index: 999;
 }
 
+#lock-screen input::-webkit-outer-spin-button,
+#lock-screen input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+#lock-screen input[type="number"] { appearance: textfield; }
+
 #lock-screen[hidden] {
   display: none;
 }
