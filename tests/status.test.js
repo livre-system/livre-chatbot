@@ -102,9 +102,11 @@ describe('CRM operational status contract', () => {
     assert.match(index, /Los viajes ya creados conservan su importe/);
   });
 
-  it('routes trip price questions through the verified operational endpoint', () => {
+  it('routes quote, identity and history questions through the verified operational endpoint', () => {
     assert.match(app, /cu[aá]nto|cuanto/);
     assert.match(app, /cotiza|cotizar|tarifa/);
+    assert.match(app, /qu[ié]en|quien/);
+    assert.match(app, /historial|viajes? hizo|hizo viajes?/);
     assert.match(app, /\/chat\/verified\?query=/);
   });
 });
