@@ -2198,7 +2198,7 @@ async function uploadTextAsMemory(text) {
 }
 
 async function prepareLiviAction(reply) {
-  const marker = reply.match(/LIVI_ACTION_PROPOSAL\s+(\{[\s\S]*?\})(?:\s*$|\n)/);
+  const marker = reply.match(/LIVI_ACTION_PROPOSAL\s+(\{[^\n]*\})/);
   if (!marker) return reply;
   try {
     const proposal = JSON.parse(marker[1]);
