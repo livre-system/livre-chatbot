@@ -690,15 +690,24 @@ async function loadVehicleOwners() {
 
 function renderVehicleOwners(data) {
   const root = document.getElementById('owner-management-table');
-  const rows = (data.items || []).map(item => { const p = item.raw_payload || {}; const name = p.titularDescription || [p.firstName, p.lastName].filter(Boolean).join(' ') || '—'; return `<tr><td data-label="Código">${crmEscape(item.id)}</td><td data-label="Nombre">${crmEscape(name)}</td><td data-label="DNI/CUIT">${crmEscape(p.cuitNumberTitular || p.idNumber || '—')}</td><td data-label="Teléfono">${crmEscape(p.contactPhone || '—')}</td><td data-label="Email">${crmEscape(p.contactEmail || '—')}</td><td data-label="Ciudad">${crmEscape(p.city || '—')}</td><td data-label="Acciones"><button type="button" class="vehicle-action" data-owner-edit="${crmEscape(item.id)}">✎</button></td></tr>`; }).join('');
+  const rows = (data.items || []).map(item => { const p = item.raw_payload || {}; const name = p.titularDescription || [p.firstName, p.lastName].filter(Boolean).join(' ') || '—';    return `<tr><td data-label="Código">${crmEscape(item.id)}</td><td data-label="Nombre">${crmEscape(name)}</td><td data-label="DNI/CUIT">${crmEscape(p.cuitNumberTitular || p.idNumber || '—')}</td><td data-label="Teléfono">${crmEscape(p.contactPhone || '—')}</td><td data-label="Email">${crmEscape(p.contactEmail || '—')}</td><td data-label="Ciudad">${crmEscape(p.city || '—')}</td><td data-label="Acciones"><button type="button" class="vehicle-action" data-owner-edit="${crmEscape(item.id)}" aria-label="Editar propietario" title="Editar propietario">✏️</button><button type="button" class="vehicle-action vehicle-action-danger" data-owner-delete="${crmEscape(item.id)}" aria-label="Eliminar propietario" title="Eliminar propietario">🗑️</button></td></tr>`; }).join('');
   const total = Number(data.total) || 0;
   const totalPages = Math.max(1, Math.ceil(total / ownerPageSize));
   root.innerHTML = `<div class="vehicle-table-scroll"><table><thead><tr><th>Código</th><th>Nombre</th><th>DNI/CUIT</th><th>Teléfono</th><th>Email</th><th>Ciudad</th><th>Acciones</th></tr></thead><tbody>${rows || '<tr><td colspan="7">No hay propietarios registrados.</td></tr>'}</tbody></table></div><div class="vehicle-table-footer"><span>Total: ${total}</span><span>Página ${ownerPage} de ${totalPages}</span><button type="button" data-owner-page="${ownerPage - 1}" ${ownerPage <= 1 ? 'disabled' : ''}>Anterior</button><button type="button" data-owner-page="${ownerPage + 1}" ${ownerPage >= totalPages ? 'disabled' : ''}>Siguiente</button></div>`;
   root.querySelectorAll('[data-owner-edit]').forEach(button => button.addEventListener('click', () => openOwnerModal(button.dataset.ownerEdit)));
+  root.querySelectorAll('[data-owner-delete]').forEach(button => button.addEventListener('click', () => deleteVehicleOwner(button.dataset.ownerDelete)));
   root.querySelectorAll('[data-owner-page]').forEach(button => button.addEventListener('click', () => {
     ownerPage = Number(button.dataset.ownerPage);
     loadVehicleOwners();
   }));
+}
+
+async function deleteVehicleOwner(ownerId) {
+  if (!window.confirm('¿Eliminar este propietario? Esta acción no se puede deshacer.')) return;
+  fetch(`${HASH_CLOUD_URL}/crm/vehicle-owners/${encodeURIComponent(ownerId)}`, { method: 'DELETE', headers: { Authorization: 'Bearer ' + getToken() } })
+    .then(async response => { const data = await response.json().catch(() => ({})); if (!response.ok) throw new Error(data.detail || 'No se pudo eliminar el propietario.'); return data; })
+    .then(() => { document.getElementById('crm-status').textContent = 'Propietario eliminado correctamente.'; loadVehicleOwners(); })
+    .catch(error => { document.getElementById('crm-status').textContent = error.message; });
 }
 
 async function openOwnerModal(ownerId = null) {

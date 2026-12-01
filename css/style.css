@@ -3327,6 +3327,8 @@ html[data-theme="dark"] .driver-primary-action { background: var(--lime); color:
   border-color: var(--lime) !important;
   background: var(--lime) !important;
 }
+.vehicle-action-danger { color: #e8003d !important; border-color: rgba(232,0,61,.3) !important; }
+.vehicle-action-danger:hover { color: #fff !important; border-color: #e8003d !important; background: #e8003d !important; }
 
 .driver-table-footer button,
 .vehicle-table-footer button {
