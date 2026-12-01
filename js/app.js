@@ -637,7 +637,7 @@ function renderVehicleManagement(data) {
       p.vehicleOwner?.name || p.vehicleOwner?.fullName || p.vehicleOwner?.description || (p.ownerId ? `Propietario ${p.ownerId}` : '—');
     const active = p.active ?? p.isActive ?? p.enabled;
     const activeClass = active === false ? 'vehicle-inactive' : 'vehicle-active';
-    return `<tr><td data-label="Código">${crmEscape(item.id)}</td><td data-label="Dominio"><span class="vehicle-domain-cell">${photo && /^https?:\/\//i.test(photo) ? `<img src="${crmEscape(photo)}" alt="Vehículo" loading="lazy">` : '<span class="vehicle-image-empty">—</span>'}${crmEscape(card.domain || p.domain || p.plate || p.licensePlate || '—')}</span></td><td data-label="Marca">${crmEscape(card.mark || p.brand || p.make || '—')}</td><td data-label="Modelo">${crmEscape(card.model || p.model || '—')}</td><td data-label="Tipo">${crmEscape(card.transportType?.name || card.typeTraslated || p.type || p.vehicleType || 'Livre Taxi')}</td><td data-label="Propietario" class="vehicle-owner">${crmEscape(owner)}</td><td data-label="Activo"><span class="vehicle-active-dot ${activeClass}">●</span></td><td data-label="Acciones"><button type="button" class="vehicle-action" aria-label="Ver vehículo">◉</button><button type="button" class="vehicle-action" aria-label="Editar vehículo">✎</button></td></tr>`;
+    return `<tr><td data-label="Código">${crmEscape(item.id)}</td><td data-label="Dominio"><span class="vehicle-domain-cell">${photo && /^https?:\/\//i.test(photo) ? `<img src="${crmEscape(photo)}" alt="Vehículo" loading="lazy">` : '<span class="vehicle-image-empty">—</span>'}${crmEscape(card.domain || p.domain || p.plate || p.licensePlate || '—')}</span></td><td data-label="Marca">${crmEscape(card.mark || p.brand || p.make || '—')}</td><td data-label="Modelo">${crmEscape(card.model || p.model || '—')}</td><td data-label="Tipo">${crmEscape(card.transportType?.name || card.typeTraslated || p.type || p.vehicleType || 'Livre Taxi')}</td><td data-label="Propietario" class="vehicle-owner">${crmEscape(owner)}</td><td data-label="Activo"><span class="vehicle-active-dot ${activeClass}">●</span></td><td data-label="Acciones"><button type="button" class="vehicle-action" data-vehicle-detail="${crmEscape(item.id)}" aria-label="Ver vehículo" title="Ver vehículo">◉</button><button type="button" class="vehicle-action" data-vehicle-edit="${crmEscape(item.id)}" aria-label="Editar vehículo" title="Editar vehículo">✏️</button><button type="button" class="vehicle-action vehicle-action-danger" data-vehicle-delete="${crmEscape(item.id)}" aria-label="Eliminar vehículo" title="Eliminar vehículo">🗑️</button></td></tr>`;
   }).join('');
   const total = Number(data.total) || 0;
   const size = Number(data.size) || crmPageSize;
@@ -648,11 +648,13 @@ function renderVehicleManagement(data) {
     crmOffset = (Number(button.dataset.vehiclePage) - 1) * crmPageSize;
     loadCrmData();
   }));
-  table.querySelector('[data-vehicle-size]').addEventListener('change', event => {
+  table.querySelectorAll('[data-vehicle-size]').forEach(select => select.addEventListener('change', event => {
     crmPageSize = Number(event.target.value) || 20;
     crmOffset = 0;
     loadCrmData();
-  });
+  }));
+  table.querySelectorAll('[data-vehicle-edit]').forEach(button => button.addEventListener('click', () => openVehicleModal(button.dataset.vehicleEdit)));
+  table.querySelectorAll('[data-vehicle-delete]').forEach(button => button.addEventListener('click', () => deleteManagedVehicle(button.dataset.vehicleDelete)));
 }
 
 let ownerEditingId = null;
@@ -885,6 +887,32 @@ async function createManagedVehicle() {
     document.getElementById('crm-status').textContent = 'Vehículo creado correctamente.';
     loadCrmData();
   } catch (error) { status.textContent = error.message; } finally { submit.disabled = false; }
+}
+
+async function openVehicleModal(vehicleId) {
+  const data = await apiCrm(`vehicles/${encodeURIComponent(vehicleId)}`);
+  const p = data.raw_payload || data.rawPayload || data;
+  const card = p.identificationCard || p;
+  const set = (id, value) => { const node = document.getElementById(id); if (node) node.value = value ?? ''; };
+  set('new-vehicle-domain', card.domain ?? p.plate);
+  set('new-vehicle-brand', card.mark ?? p.brand);
+  set('new-vehicle-model', card.model ?? p.model);
+  set('new-vehicle-year', card.yearOfVehicle ?? p.year);
+  set('new-vehicle-color', card.color ?? p.color);
+  set('new-vehicle-type', card.vehicleTypeId ?? p.vehicle_type);
+  set('new-vehicle-chassis', card.chassis ?? p.chassis);
+  set('new-vehicle-motor', card.motor ?? p.motor);
+  document.getElementById('new-vehicle-modal').dataset.editingId = vehicleId;
+  document.getElementById('new-vehicle-modal').removeAttribute('hidden');
+}
+
+async function deleteManagedVehicle(vehicleId) {
+  if (!window.confirm('¿Eliminar este vehículo? Esta acción no se puede deshacer.')) return;
+  const response = await fetch(`${HASH_CLOUD_URL}/crm/vehicles/${encodeURIComponent(vehicleId)}`, { method: 'DELETE', headers: { Authorization: 'Bearer ' + getToken() } });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.detail || 'No se pudo eliminar el vehículo.');
+  document.getElementById('crm-status').textContent = 'Vehículo eliminado correctamente.';
+  loadCrmData();
 }
 
 function renderTravelDistribution(distribution = {}) {
