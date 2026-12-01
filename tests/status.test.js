@@ -101,4 +101,10 @@ describe('CRM operational status contract', () => {
     assert.match(app, /premium_price_per_km/);
     assert.match(index, /Los viajes ya creados conservan su importe/);
   });
+
+  it('routes trip price questions through the verified operational endpoint', () => {
+    assert.match(app, /cu[aá]nto|cuanto/);
+    assert.match(app, /cotiza|cotizar|tarifa/);
+    assert.match(app, /\/chat\/verified\?query=/);
+  });
 });
