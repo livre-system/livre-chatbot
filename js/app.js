@@ -401,12 +401,10 @@ function renderOperationalMap(items, targetId = 'operational-map') {
     if (operationalMap) operationalMap.remove();
     operationalMap = L.map(node).setView([-38.7183, -62.2663], 12);
     operationalMapContainerId = targetId;
-    const base = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    const base = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 19,
-      attribution: '© OpenStreetMap contributors',
-      subdomains: 'abc',
+      attribution: '© Esri, HERE, Garmin, © OpenStreetMap contributors',
     }).addTo(operationalMap);
-    base.on('tileerror', () => base.setUrl('https://tile.openstreetmap.de/{z}/{x}/{y}.png'));
     operationalMarkerGroup = typeof L.markerClusterGroup === 'function'
       ? L.markerClusterGroup({
         showCoverageOnHover: false,
