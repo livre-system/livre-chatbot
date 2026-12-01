@@ -1321,16 +1321,12 @@ function initTravelMap() {
   if (!container || !window.L) return;
   if (!travelMap) {
     travelMap = L.map(container).setView([-38.7183, -62.2663], 12);
-    travelTileLayer = L.tileLayer('https://{s}.tile.openstreetmap.de/{z}/{x}/{y}.png', {
+    travelTileLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 19,
       maxNativeZoom: 19,
       detectRetina: true,
-      attribution: '&copy; OpenStreetMap contributors',
+      attribution: '© Esri, HERE, Garmin, © OpenStreetMap contributors',
     }).addTo(travelMap);
-    travelTileLayer.on('tileerror', () => {
-      if (!travelMap) return;
-      travelTileLayer.setUrl('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png');
-    });
   }
   requestAnimationFrame(() => requestAnimationFrame(() => travelMap?.invalidateSize()));
   if (!travelMapResizeObserver && window.ResizeObserver) {
