@@ -1505,17 +1505,34 @@ function toggleTravelSchedule() {
 async function loadTravelPassengers() {
   const select = document.getElementById('travel-passenger');
   const input = document.getElementById('travel-passenger-search');
+  const datalist = document.getElementById('travel-passenger-options');
   if (!select || select.dataset.loaded === 'true') return;
   try {
     const data = await apiCrm('passengers?page=1&size=100&q=', {});
     const items = Array.isArray(data.items) ? data.items : [];
-    select.innerHTML = '<option value="">Viaje de prueba / pasajero web</option>' + items.map(item => {
-      const name = [item.firstName || item.first_name, item.lastName || item.last_name].filter(Boolean).join(' ') || item.name || 'Pasajero sin nombre';
-      const identity = item.whatsapp_user || item.whatsappUser || item.phone || item.phoneNumber || item.cellphone || item.id;
-      return `<option value="${crmEscape(String(identity || ''))}" data-name="${crmEscape(name)}" data-phone="${crmEscape(String(item.phone || item.phoneNumber || item.cellphone || identity || ''))}">${crmEscape(name)} · ${crmEscape(String(identity || 'sin WhatsApp'))}</option>`;
-    }).join('');
+    const normalized = items.map(item => {
+      const payload = item.raw_payload && typeof item.raw_payload === 'object' ? item.raw_payload : item;
+      const first = payload.firstName || payload.first_name || '';
+      const last = payload.lastName || payload.last_name || '';
+      const name = [first, last].filter(value => value && value !== '-').join(' ').trim() || payload.name || `Cliente #${item.id}`;
+      const identity = payload.whatsappUser || payload.whatsapp_user || payload.phone || payload.phoneNumber || payload.cellphone || item.id;
+      const phone = payload.phone || payload.phoneNumber || payload.cellphone || identity || '';
+      return { name, identity: String(identity), phone: String(phone) };
+    });
+    select.innerHTML = '<option value="">Seleccioná un cliente de la base de datos</option>' + normalized.map(item => `<option value="${crmEscape(item.identity)}" data-name="${crmEscape(item.name)}" data-phone="${crmEscape(item.phone)}">${crmEscape(item.name)} · ${crmEscape(item.identity)}</option>`).join('');
+    if (datalist) datalist.innerHTML = normalized.map(item => `<option value="${crmEscape(item.name)}" label="${crmEscape(item.identity)}"></option>`).join('');
     select.dataset.loaded = 'true';
-    if (input) { input.disabled = false; input.placeholder = 'Buscar cliente por nombre o apellido'; input.addEventListener('input', () => { const q = input.value.trim().toLocaleLowerCase(); const matches = [...select.options].filter(option => !q || option.textContent.toLocaleLowerCase().includes(q)); select.value = matches[0]?.value || ''; [...select.options].forEach(option => { option.hidden = Boolean(q) && !option.textContent.toLocaleLowerCase().includes(q); }); select.dispatchEvent(new Event('change', { bubbles: true })); }); }
+    if (input) {
+      input.disabled = false;
+      input.placeholder = 'Escribí para buscar un cliente';
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLocaleLowerCase();
+        const match = normalized.find(item => item.name.toLocaleLowerCase() === q) || normalized.find(item => item.name.toLocaleLowerCase().includes(q));
+        select.value = match?.identity || '';
+        [...select.options].forEach(option => { option.hidden = Boolean(q) && !option.textContent.toLocaleLowerCase().includes(q); });
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    }
   } catch (error) {
     const status = document.getElementById('travel-form-status');
     if (status) status.textContent = error.message === 'CRM 401: Token requerido' ? 'Iniciá sesión para cargar los clientes del CRM.' : 'No se pudieron cargar los pasajeros del CRM.';
