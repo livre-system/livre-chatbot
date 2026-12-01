@@ -93,9 +93,9 @@
             </div>
             <div class="travel-field">
               <label for="travel-passenger-search">Pasajero <small>(opcional)</small></label>
-              <input id="travel-passenger-search" type="search" placeholder="Cargando clientes…" disabled autocomplete="off">
-              <select id="travel-passenger" name="passenger">
-                <option value="">Viaje de prueba / pasajero web</option>
+              <input id="travel-passenger-search" type="search" placeholder="Buscar cliente por nombre o apellido" autocomplete="off">
+              <select id="travel-passenger" name="passenger" aria-label="Cliente almacenado">
+                <option value="">Seleccioná un cliente de la base de datos</option>
               </select>
             </div>
             <label class="travel-schedule-toggle"><input id="travel-programmed" name="programmed" type="checkbox"> Programar viaje</label>
