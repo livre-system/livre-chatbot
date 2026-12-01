@@ -1509,7 +1509,7 @@ async function loadTravelPassengers() {
       return `<option value="${crmEscape(String(identity || ''))}" data-name="${crmEscape(name)}" data-phone="${crmEscape(String(item.phone || item.phoneNumber || item.cellphone || identity || ''))}">${crmEscape(name)} · ${crmEscape(String(identity || 'sin WhatsApp'))}</option>`;
     }).join('');
     select.dataset.loaded = 'true';
-    if (input) { input.disabled = false; input.placeholder = 'Buscar cliente por nombre o apellido'; input.addEventListener('input', () => { const q = input.value.trim().toLocaleLowerCase(); [...select.options].forEach(option => { option.hidden = Boolean(q) && !option.textContent.toLocaleLowerCase().includes(q); }); }); }
+    if (input) { input.disabled = false; input.placeholder = 'Buscar cliente por nombre o apellido'; input.addEventListener('input', () => { const q = input.value.trim().toLocaleLowerCase(); const matches = [...select.options].filter(option => !q || option.textContent.toLocaleLowerCase().includes(q)); select.value = matches[0]?.value || ''; [...select.options].forEach(option => { option.hidden = Boolean(q) && !option.textContent.toLocaleLowerCase().includes(q); }); select.dispatchEvent(new Event('change', { bubbles: true })); }); }
   } catch (error) {
     const status = document.getElementById('travel-form-status');
     if (status) status.textContent = error.message === 'CRM 401: Token requerido' ? 'Iniciá sesión para cargar los clientes del CRM.' : 'No se pudieron cargar los pasajeros del CRM.';
