@@ -425,6 +425,10 @@ function renderOperationalMap(items, targetId = 'operational-map') {
     if (!previous || new Date(point.item.lastSee || 0) > new Date(previous.item.lastSee || 0)) uniquePoints.set(identity, point);
   });
   const visiblePoints = [...uniquePoints.values()];
+  const coordinateGroups = new Map();
+  visiblePoints.forEach(point => { const key = `${point.lat.toFixed(5)}:${point.lng.toFixed(5)}`; if (!coordinateGroups.has(key)) coordinateGroups.set(key, []); coordinateGroups.get(key).push(point); });
+  const spreadPoints = [];
+  coordinateGroups.forEach(group => { if (group.length === 1) { spreadPoints.push(group[0]); return; } const radius = Math.min(0.0035, 0.00045 + group.length * 0.00008); group.forEach((point,index) => { const angle = (index / group.length) * Math.PI * 2; spreadPoints.push({...point,lat:point.lat + Math.sin(angle) * radius,lng:point.lng + Math.cos(angle) * radius}); }); });
 function passengerVehicleIcon(item = {}) {
   const status = String(item.operationalStatus || '').toLowerCase();
   const color = status === 'out_of_service' ? '#e8003d' : status === 'unavailable' ? '#8f98a3' : '#087f83';
@@ -432,7 +436,7 @@ function passengerVehicleIcon(item = {}) {
   return L.divIcon({ className: 'operational-vehicle-marker', html: svg, iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -22] });
 }
 
-  visiblePoints.forEach(({ item, lat, lng }) => {
+  spreadPoints.forEach(({ item, lat, lng }) => {
     const gpsLabel = item.sessionActive === true ? 'GPS activo' : 'Última ubicación conocida';
     L.marker([lat, lng], { icon: passengerVehicleIcon(item) }).bindPopup(`<strong>${crmEscape(item.driverName || [item.firstName, item.lastName].filter(Boolean).join(' ') || 'Conductor')}</strong><br>${crmEscape(item.vehicle?.plate || item.vehicle?.domain || 'Sin vehículo')}<br><strong>${crmEscape(operationalStateLabel(item))}</strong><br><strong>${gpsLabel}</strong><br><small>Último dato (Argentina): ${crmEscape(item.lastSee ? formatArgentinaDate(item.lastSee) : '—')}</small>`).addTo(operationalMarkerGroup);
   });
