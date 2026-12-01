@@ -895,7 +895,8 @@ function renderTravelManagement(data, summary) {
     const action = canCancel ? `<button type="button" class="travel-cancel-row" data-travel-cancel="${crmEscape(travelId)}">Cancelar</button>` : '—';
     const serviceType = p.service_type_id === 2 || String(p.service_type_id) === '2' ? 'Ahorro' : p.service_type_id === 1 || String(p.service_type_id) === '1' ? 'Premium' : p.service_type_name || p.serviceType || p.type || p.travelType || '—';
     const travelDate = p.scheduled_at || p.scheduledAt || p.travelDate || p.creationDate;
-    return `<tr><td>${crmEscape(serviceType)}</td><td>${crmEscape(p.origin || p.from || '—')}</td><td>${crmEscape(p.destination || p.to || '—')}</td><td>${action}</td><td>${crmEscape(driver)}</td><td>${crmEscape(passenger)}</td><td>${crmEscape(travelId)}</td><td>${crmEscape(travelDate ? formatArgentinaDate(travelDate) : '—')}</td><td><span class="travel-state">${crmEscape(readableState)}</span></td></tr>`;
+    const scheduledBanner = p.status === 'scheduled' && travelDate ? `<div class="scheduled-trip-banner"><strong>PROGRAMADO</strong><span>${crmEscape(formatArgentinaDate(travelDate))}</span><small>La búsqueda de chofer comienza con anticipación</small></div>` : '';
+    return `<tr class="${p.status === 'scheduled' ? 'scheduled-trip-row' : ''}"><td>${crmEscape(serviceType)}${scheduledBanner}</td><td>${crmEscape(p.origin || p.from || '—')}</td><td>${crmEscape(p.destination || p.to || '—')}</td><td>${action}</td><td>${crmEscape(driver)}</td><td>${crmEscape(passenger)}</td><td>${crmEscape(travelId)}</td><td>${crmEscape(travelDate ? formatArgentinaDate(travelDate) : '—')}</td><td><span class="travel-state">${crmEscape(readableState)}</span></td></tr>`;
   }).join('');
   const size = Number(data.size) || travelPageSize;
   const page = Number(data.page) || 1;
