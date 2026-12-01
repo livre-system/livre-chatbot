@@ -1521,6 +1521,7 @@ async function loadTravelPassengers() {
     select.innerHTML = '<option value="">Seleccioná un cliente de la base de datos</option>' + normalized.map(item => `<option value="${crmEscape(item.identity)}" data-name="${crmEscape(item.name)}" data-phone="${crmEscape(item.phone)}">${crmEscape(item.name)}</option>`).join('');
     select.style.display = 'none';
     if (datalist) datalist.innerHTML = normalized.map(item => `<option value="${crmEscape(item.name)}"></option>`).join('');
+    if (input) input.setAttribute('autocomplete', 'off');
     select.dataset.loaded = 'true';
     if (input) {
       input.disabled = false;
