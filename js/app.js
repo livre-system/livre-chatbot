@@ -610,7 +610,7 @@ function renderVehicleManagement(data) {
     const photo = crmPhotoUrl(p.photo || p.image || p.images);
     const card = p.identificationCard || {};
     const owner = p.ownerTitularDescription || p.ownerName || p.owner || p.proprietor ||
-      p.vehicleOwner?.name || p.vehicleOwner?.fullName || p.vehicleOwner?.description || '—';
+      p.vehicleOwner?.name || p.vehicleOwner?.fullName || p.vehicleOwner?.description || (p.ownerId ? `Propietario ${p.ownerId}` : '—');
     const active = p.active ?? p.isActive ?? p.enabled;
     const activeClass = active === false ? 'vehicle-inactive' : 'vehicle-active';
     return `<tr><td data-label="Código">${crmEscape(item.id)}</td><td data-label="Dominio"><span class="vehicle-domain-cell">${photo && /^https?:\/\//i.test(photo) ? `<img src="${crmEscape(photo)}" alt="Vehículo" loading="lazy">` : '<span class="vehicle-image-empty">—</span>'}${crmEscape(card.domain || p.domain || p.plate || p.licensePlate || '—')}</span></td><td data-label="Marca">${crmEscape(card.mark || p.brand || p.make || '—')}</td><td data-label="Modelo">${crmEscape(card.model || p.model || '—')}</td><td data-label="Tipo">${crmEscape(card.transportType?.name || card.typeTraslated || p.type || p.vehicleType || 'Livre Taxi')}</td><td data-label="Propietario" class="vehicle-owner">${crmEscape(owner)}</td><td data-label="Activo"><span class="vehicle-active-dot ${activeClass}">●</span></td><td data-label="Acciones"><button type="button" class="vehicle-action" aria-label="Ver vehículo">◉</button><button type="button" class="vehicle-action" aria-label="Editar vehículo">✎</button></td></tr>`;
