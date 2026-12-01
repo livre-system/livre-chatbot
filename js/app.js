@@ -1505,7 +1505,7 @@ async function loadTravelPassengers() {
   const input = document.getElementById('travel-passenger-search');
   if (!select || select.dataset.loaded === 'true') return;
   try {
-    const data = await apiCrm('passengers?page=1&size=200&q=', {});
+    const data = await apiCrm('passengers?page=1&size=100&q=', {});
     const items = Array.isArray(data.items) ? data.items : [];
     select.innerHTML = '<option value="">Viaje de prueba / pasajero web</option>' + items.map(item => {
       const name = [item.firstName || item.first_name, item.lastName || item.last_name].filter(Boolean).join(' ') || item.name || 'Pasajero sin nombre';
