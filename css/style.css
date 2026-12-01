@@ -3159,9 +3159,10 @@ button:not(:disabled):hover { transform: translateY(-1px); }
 :root { --ui-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 body, button, input, select, textarea { font-family: var(--ui-font); }
 #sidebar, #sidebar button, #sidebar a, #operational-view, #operational-view button, #operational-view input, #operational-view select, #operational-view table {
-  font-family: var(--ui-font) !important;
+  font-family: var(--font-body) !important;
 }
-#sidebar .main-nav-item, #sidebar .front-item { font-size: .72rem; font-weight: 800; letter-spacing: .02em; }
+#operational-view { letter-spacing: .005em; }
+#operational-view button, #operational-view input, #operational-view select { font-weight: 600; }
 .panel-view { padding: 28px 32px 40px; }
 .travel-page-heading, .crm-heading, .operational-heading { margin-bottom: 24px; }
 .travel-page-heading h2, .crm-heading h2, .operational-heading h2 { margin: 0 0 8px; line-height: 1.2; }
