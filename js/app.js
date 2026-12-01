@@ -1102,6 +1102,8 @@ function showTariff() {
   document.getElementById('crm-subtitle').textContent = 'Configuración administrable de Premium y Ahorro.';
   ['crm-cards', 'travel-management-view', 'driver-management-view', 'vehicle-management-view', 'owner-management-view', 'agency-commissions-view', 'tariff-view', 'operational-view', 'map-view', 'crm-toolbar', 'crm-table-wrap'].forEach(id => { const node = document.getElementById(id) || document.querySelector('.' + id); if (node) node.hidden = true; });
   document.getElementById('tariff-view').hidden = false;
+  document.getElementById('travel-management-view').hidden = true;
+  document.getElementById('passenger-chat-view').hidden = true;
   document.getElementById('message-list').hidden = true;
   document.getElementById('composer').hidden = true;
   document.getElementById('travel-form-view').hidden = true;
