@@ -1364,7 +1364,7 @@ async function renderTravelAddressPoints(points) {
       const geometry = data.routes?.[0]?.geometry?.coordinates;
       if (requestId !== travelRouteRequest || !Array.isArray(geometry) || geometry.length < 2) return;
       travelRoute = L.polyline(geometry.map(([longitude, latitude]) => [latitude, longitude]), {
-        color: '#55b9a9', weight: 5, opacity: 0.9,
+        color: '#e9003f', weight: 8, opacity: 0.95, lineCap: 'round', lineJoin: 'round', className: 'travel-route-line',
       }).addTo(travelMap);
     } catch (_) {
       // Keep the verified address markers visible if routing is unavailable.
@@ -1660,7 +1660,7 @@ function renderTravelMapFromQuote(option) {
   const origin = travelMapPoint(travelLocations?.origin);
   const destination = travelMapPoint(travelLocations?.destination);
   const routePoints = points.length > 1 ? points : (origin && destination ? [origin, destination] : points);
-  if (routePoints.length) travelRoute = L.polyline(routePoints, { color: '#55b9a9', weight: 5, opacity: 0.9 }).addTo(travelMap);
+  if (routePoints.length) travelRoute = L.polyline(routePoints, { color: '#e9003f', weight: 8, opacity: 0.95, lineCap: 'round', lineJoin: 'round', className: 'travel-route-line' }).addTo(travelMap);
   const bounds = routePoints.slice();
   [[origin, 'Origen'], [destination, 'Destino']].forEach(([point, label]) => {
     if (!point) return;
