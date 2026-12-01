@@ -2958,31 +2958,34 @@ button, input, select, textarea { font-family: inherit; }
 /* Navegación: panel compacto, con estado activo tipo producto SaaS */
 #sidebar {
   width: 244px;
-  padding: 24px 14px 18px;
-  border-right: 1px solid var(--border);
-  background: #fbfcfe;
+  padding: 28px 16px 22px;
+  border-right: 2px solid #303640;
+  background: linear-gradient(180deg, #171a20 0%, #101217 100%);
+  box-shadow: 10px 0 30px rgba(0,0,0,.22);
 }
-#app-title { justify-content: flex-start; padding: 0 12px; margin-bottom: 30px; }
-#app-logo { height: 48px; }
+#app-title { justify-content: flex-start; padding: 0 14px; margin-bottom: 36px; }
+#app-logo { height: 56px; }
 #main-navigation { gap: 5px; margin-bottom: 22px; }
 .main-nav-item, .front-item { border-radius: 12px; }
 .main-nav-item {
-  padding: 12px 13px;
-  color: #536171;
-  font-size: .82rem;
-  font-weight: 600;
+  min-height: 48px;
+  padding: 13px 14px;
+  color: #e7ebf2;
+  font-size: .94rem;
+  font-weight: 700;
+  letter-spacing: .01em;
 }
-.main-nav-item:hover { background: #f1f4f8; color: var(--text); }
-.main-nav-item--active { background: var(--surface-tint); color: var(--lime); box-shadow: inset 3px 0 var(--lime); }
+.main-nav-item:hover { background: #252a33; color: #fff; }
+.main-nav-item--active { background: linear-gradient(90deg, rgba(232,0,61,.3), rgba(232,0,61,.08)); color: #ff4a78; box-shadow: inset 4px 0 #e8003d, 0 6px 18px rgba(0,0,0,.2); }
 .front-list { gap: 4px; }
 .front-item {
-  padding: 10px 12px;
-  color: #536171;
-  font-size: .82rem;
-  font-weight: 500;
+  padding: 12px 14px;
+  color: #cbd2dc;
+  font-size: .9rem;
+  font-weight: 600;
 }
-.front-item:hover { background: #f1f4f8; color: var(--text); }
-.front-item--active { background: #fff0f4; color: #b50030; font-weight: 600; }
+.front-item:hover { background: #252a33; color: #fff; }
+.front-item--active { background: #2b2028; color: #ff4a78; font-weight: 700; }
 .front-item--active::before { box-shadow: 0 0 0 4px rgba(232,0,61,.10); }
 .front-item::before { width: 7px; height: 7px; }
 
