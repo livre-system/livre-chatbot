@@ -1986,7 +1986,7 @@ async function askHash(messages, onChunk) {
   const token = getToken();
   const last = messages[messages.length - 1];
   const query = String(last?.content || '');
-  if (/ultim|cliente|chofer|conductor|veh[ií]culo|datos de la empresa|podes crear|pod[eé]s crear/i.test(query)) {
+  if (/ultim|cliente|chofer|conductor|veh[ií]culo|modelo|fabio|perez|hoy|datos de la empresa|podes crear|pod[eé]s crear/i.test(query)) {
     const verified = await fetch(HASH_CLOUD_URL + '/chat/verified?query=' + encodeURIComponent(query), { headers: { 'Authorization': 'Bearer ' + token } });
     if (verified.ok) {
       const result = await verified.json();
