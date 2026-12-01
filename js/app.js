@@ -445,7 +445,8 @@ function passengerVehicleIcon(item = {}) {
 function isLiveMapLocation(item) {
   const latitude = Number(item?.lastPlace?.latitude);
   const longitude = Number(item?.lastPlace?.longitude);
-  return Number.isFinite(latitude)
+  return item?.locationFresh === true
+    && Number.isFinite(latitude)
     && Number.isFinite(longitude)
     && latitude >= -90 && latitude <= 90
     && longitude >= -180 && longitude <= 180;
