@@ -2978,7 +2978,7 @@ button, input, select, textarea { font-family: inherit; }
   min-height: 48px;
   padding: 13px 14px;
   color: #e7ebf2;
-  font-size: .66rem;
+  font-size: .78rem;
   font-weight: 400;
   letter-spacing: .035em;
   text-transform: uppercase;
@@ -2989,7 +2989,7 @@ button, input, select, textarea { font-family: inherit; }
 .front-item {
   padding: 12px 14px;
   color: #cbd2dc;
-  font-size: .66rem;
+  font-size: .78rem;
   font-weight: 400;
   letter-spacing: .035em;
   text-transform: uppercase;
