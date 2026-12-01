@@ -4162,8 +4162,12 @@ html[data-theme="dark"] {
   .vehicle-management-table table,
   .travel-management-table table,
   .travel-history-table table { font-size: .82rem; }
-  .agency-commissions-toolbar { grid-template-columns: 1fr; }
-  .agency-commissions-toolbar button { width: 100%; }
+  .agency-commissions-toolbar { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: end; }
+  .agency-commissions-toolbar label { min-width: 0; }
+  .agency-commissions-toolbar button { width: 100%; min-width: 0; white-space: nowrap; }
+  #agency-commissions-apply { grid-column: span 2; }
+  #agency-commissions-settle { grid-column: span 2; }
+
 }
 @media (max-width: 420px) {
   .crm-dashboard-header h2, .travel-page-heading h2 { font-size: 1.18rem; }
