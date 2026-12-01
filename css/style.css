@@ -3321,6 +3321,8 @@ html[data-theme="dark"] .driver-primary-action { background: var(--lime); color:
   cursor: pointer;
 }
 
+.driver-action-danger { color: #e8003d !important; border-color: rgba(232,0,61,.3) !important; }
+.driver-action-danger:hover { color: #fff !important; border-color: #e8003d !important; background: #e8003d !important; }
 .driver-action:hover,
 .vehicle-action:hover {
   color: #fff !important;

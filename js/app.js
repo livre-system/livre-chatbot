@@ -560,7 +560,7 @@ function renderDriverManagement(data) {
     const details = Array.isArray(item.vehicleDetails) ? item.vehicleDetails : [];
     const models = details.map(vehicle => vehicle.model).filter(Boolean).join(', ') || p.vehicleModel || p.vehicleType || '—';
     const plates = details.map(vehicle => vehicle.plate).filter(Boolean).join(', ') || (Array.isArray(item.vehicles) && item.vehicles.length ? item.vehicles.join(', ') : (item.vehicle?.plate || '—'));
-    return `<tr><td data-label="Nombre">${crmEscape(name)}</td><td data-label="Vehículo"><strong>${crmEscape(models)}</strong></td><td data-label="Dominio">${crmEscape(plates)}</td><td data-label="Teléfono"><span class="driver-phone"><b>🇦🇷</b>${crmEscape(phone)}</span></td><td data-label="Email">${crmEscape(email)}</td><td data-label="Acciones"><button type="button" class="driver-action" data-driver-detail="${crmEscape(id)}" aria-label="Ver chofer">◉</button><button type="button" class="driver-action" data-driver-edit="${crmEscape(id)}" aria-label="Editar chofer">✎</button></td><td data-label="Código">${crmEscape(id)}</td></tr>`;
+    return `<tr><td data-label="Nombre">${crmEscape(name)}</td><td data-label="Vehículo"><strong>${crmEscape(models)}</strong></td><td data-label="Dominio">${crmEscape(plates)}</td><td data-label="Teléfono"><span class="driver-phone"><b>🇦🇷</b>${crmEscape(phone)}</span></td><td data-label="Email">${crmEscape(email)}</td><td data-label="Acciones"><button type="button" class="driver-action" data-driver-detail="${crmEscape(id)}" aria-label="Ver chofer" title="Ver chofer">◉</button><button type="button" class="driver-action" data-driver-edit="${crmEscape(id)}" aria-label="Editar chofer" title="Editar chofer">✏️</button><button type="button" class="driver-action driver-action-danger" data-driver-delete="${crmEscape(id)}" aria-label="Eliminar chofer" title="Eliminar chofer">🗑️</button></td><td data-label="Código">${crmEscape(id)}</td></tr>`;
   }).join('');
   const size = Number(data.size) || crmPageSize;
   const page = Number(data.page) || Math.floor(crmOffset / size) + 1;
@@ -577,9 +577,8 @@ function renderDriverManagement(data) {
     loadCrmData();
   });
   table.querySelectorAll('[data-driver-detail]').forEach(button => button.addEventListener('click', () => loadDriverDetail(button.dataset.driverDetail)));
-  table.querySelectorAll('[data-driver-edit]').forEach(button => button.addEventListener('click', () => {
-    document.getElementById('crm-status').textContent = 'Editar chofer: Livre Cloud no expone una petición de edición en el contrato capturado; no se envió ningún cambio.';
-  }));
+  table.querySelectorAll('[data-driver-edit]').forEach(button => button.addEventListener('click', () => openDriverModal(button.dataset.driverEdit)));
+  table.querySelectorAll('[data-driver-delete]').forEach(button => button.addEventListener('click', () => deleteManagedDriver(button.dataset.driverDelete)));
   table.querySelectorAll('[data-driver-filter]').forEach(input => {
     const key = input.dataset.driverFilter;
     input.value = driverFilters[key] || '';
@@ -592,6 +591,31 @@ function renderDriverManagement(data) {
       }, 300);
     });
   });
+}
+
+async function openDriverModal(driverId) {
+  const detail = await apiCrm(`drivers/${encodeURIComponent(driverId)}/detail`);
+  const payload = detail.raw_payload || detail.rawPayload || detail;
+  const set = (id, value) => { const node = document.getElementById(id); if (node) node.value = value ?? ''; };
+  set('new-driver-first-name', detail.firstName ?? payload.firstName);
+  set('new-driver-last-name', detail.lastName ?? payload.lastName);
+  set('new-driver-email', detail.driverUserEmail ?? detail.email ?? payload.driverUserEmail);
+  set('new-driver-phone', detail.phoneNumber ?? detail.phone ?? payload.phoneNumber);
+  set('new-driver-dni', detail.dni ?? payload.dni);
+  set('new-driver-city', detail.city ?? payload.city);
+  document.getElementById('new-driver-title').textContent = 'Editar chofer';
+  document.getElementById('new-driver-submit').textContent = 'Guardar cambios';
+  document.getElementById('new-driver-modal').dataset.editingId = driverId;
+  document.getElementById('new-driver-modal').removeAttribute('hidden');
+}
+
+async function deleteManagedDriver(driverId) {
+  if (!window.confirm('¿Eliminar este chofer? Esta acción no se puede deshacer.')) return;
+  const response = await fetch(`${HASH_CLOUD_URL}/crm/drivers/${encodeURIComponent(driverId)}`, { method: 'DELETE', headers: { Authorization: 'Bearer ' + getToken() } });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.detail || 'No se pudo eliminar el chofer.');
+  document.getElementById('crm-status').textContent = 'Chofer eliminado correctamente.';
+  loadCrmData();
 }
 
 async function loadDriverDetail(driverId) {
