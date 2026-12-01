@@ -1318,18 +1318,15 @@ function initTravelMap() {
   if (!container || !window.L) return;
   if (!travelMap) {
     travelMap = L.map(container).setView([-38.7183, -62.2663], 12);
-    travelTileLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    travelTileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      attribution: '&copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
-    }).addTo(travelMap);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 19,
-      pane: 'overlayPane',
+      maxNativeZoom: 19,
+      detectRetina: true,
+      attribution: '&copy; OpenStreetMap contributors',
     }).addTo(travelMap);
     travelTileLayer.on('tileerror', () => {
-      if (travelTileFallbackUsed || !travelMap) return;
-      travelTileFallbackUsed = true;
-      travelTileLayer.setUrl('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}');
+      if (!travelMap) return;
+      travelTileLayer.setUrl('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png');
     });
   }
   requestAnimationFrame(() => requestAnimationFrame(() => travelMap?.invalidateSize()));
