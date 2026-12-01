@@ -1515,12 +1515,14 @@ async function loadTravelPassengers() {
       const payload = item.raw_payload && typeof item.raw_payload === 'object' ? item.raw_payload : item;
       const first = payload.firstName || payload.first_name || '';
       const last = payload.lastName || payload.last_name || '';
-      const name = [first, last].filter(value => value && value !== '-').join(' ').trim() || payload.name || `Cliente #${item.id}`;
+      const rawName = [first, last].filter(value => value && value !== '-').join(' ').trim() || payload.name || `Cliente #${item.id}`;
+      const name = rawName.replace(/\s+/g, ' ').trim();
       const identity = payload.whatsappUser || payload.whatsapp_user || payload.phone || payload.phoneNumber || payload.cellphone || item.id;
       const phone = payload.phone || payload.phoneNumber || payload.cellphone || identity || '';
       return { name, identity: String(identity), phone: String(phone) };
     });
-    select.innerHTML = '<option value="">Seleccioná un cliente de la base de datos</option>' + normalized.map(item => `<option value="${crmEscape(item.identity)}" data-name="${crmEscape(item.name)}" data-phone="${crmEscape(item.phone)}">${crmEscape(item.name)} · ${crmEscape(item.identity)}</option>`).join('');
+    select.innerHTML = '<option value="">Seleccioná un cliente de la base de datos</option>' + normalized.map(item => `<option value="${crmEscape(item.identity)}" data-name="${crmEscape(item.name)}" data-phone="${crmEscape(item.phone)}">${crmEscape(item.name)}</option>`).join('');
+    select.style.display = 'none';
     if (datalist) datalist.innerHTML = normalized.map(item => `<option value="${crmEscape(item.name)}" label="${crmEscape(item.identity)}"></option>`).join('');
     select.dataset.loaded = 'true';
     if (input) {
