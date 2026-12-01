@@ -1321,7 +1321,7 @@ function initTravelMap() {
   if (!container || !window.L) return;
   if (!travelMap) {
     travelMap = L.map(container).setView([-38.7183, -62.2663], 12);
-    travelTileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    travelTileLayer = L.tileLayer('https://{s}.tile.openstreetmap.de/{z}/{x}/{y}.png', {
       maxZoom: 19,
       maxNativeZoom: 19,
       detectRetina: true,
@@ -1329,7 +1329,7 @@ function initTravelMap() {
     }).addTo(travelMap);
     travelTileLayer.on('tileerror', () => {
       if (!travelMap) return;
-      travelTileLayer.setUrl('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png');
+      travelTileLayer.setUrl('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png');
     });
   }
   requestAnimationFrame(() => requestAnimationFrame(() => travelMap?.invalidateSize()));
@@ -1523,18 +1523,33 @@ async function loadTravelPassengers() {
     });
     select.innerHTML = '<option value="">Seleccioná un cliente de la base de datos</option>' + normalized.map(item => `<option value="${crmEscape(item.identity)}" data-name="${crmEscape(item.name)}" data-phone="${crmEscape(item.phone)}">${crmEscape(item.name)}</option>`).join('');
     select.style.display = 'none';
-    if (datalist) datalist.innerHTML = normalized.map(item => `<option value="${crmEscape(item.name)}"></option>`).join('');
+    if (datalist) datalist.innerHTML = '';
     if (input) input.setAttribute('autocomplete', 'off');
     select.dataset.loaded = 'true';
     if (input) {
       input.disabled = false;
       input.placeholder = 'Escribí para buscar un cliente';
+      const results = document.getElementById('travel-passenger-results');
+      if (!results) {
+        const node = document.createElement('div');
+        node.id = 'travel-passenger-results';
+        node.className = 'travel-passenger-results';
+        input.insertAdjacentElement('afterend', node);
+      }
       input.addEventListener('input', () => {
         const q = input.value.trim().toLocaleLowerCase();
-        const match = normalized.find(item => item.name.toLocaleLowerCase() === q) || normalized.find(item => item.name.toLocaleLowerCase().includes(q));
-        select.value = match?.identity || '';
-        [...select.options].forEach(option => { option.hidden = Boolean(q) && !option.textContent.toLocaleLowerCase().includes(q); });
-        select.dispatchEvent(new Event('change', { bubbles: true }));
+        const matches = q ? normalized.filter(item => item.name.toLocaleLowerCase().includes(q)).slice(0, 8) : [];
+        const resultsNode = document.getElementById('travel-passenger-results');
+        resultsNode.innerHTML = matches.map(item => `<button type="button" class="travel-passenger-result" data-identity="${crmEscape(item.identity)}"><span>${crmEscape(item.name)}</span></button>`).join('');
+        resultsNode.hidden = !matches.length;
+        resultsNode.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
+          const item = normalized.find(candidate => candidate.identity === button.dataset.identity);
+          if (!item) return;
+          input.value = item.name;
+          select.value = item.identity;
+          resultsNode.hidden = true;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+        }));
       });
     }
   } catch (error) {
