@@ -1174,6 +1174,7 @@ function showAgencyCommissions() {
   document.getElementById('crm-subtitle').textContent = 'Liquidaciones consultadas desde Livre Cloud.';
   ['crm-cards', 'travel-management-view', 'driver-management-view', 'vehicle-management-view', 'owner-management-view', 'agency-commissions-view', 'tariff-view', 'operational-view', 'map-view', 'crm-toolbar', 'crm-table-wrap'].forEach(id => { const node = document.getElementById(id) || document.querySelector('.' + id); if (node) node.hidden = true; });
   document.getElementById('agency-commissions-view').hidden = false;
+  document.getElementById('passenger-chat-view').hidden = true;
   document.getElementById('message-list').hidden = true;
   document.getElementById('composer').hidden = true;
   document.getElementById('travel-form-view').hidden = true;
@@ -1228,6 +1229,7 @@ function showCrm(resource) {
   document.getElementById('vehicle-management-view').hidden = crmMode !== 'resource' || resource !== 'vehicles';
   document.getElementById('owner-management-view').hidden = true;
   document.getElementById('agency-commissions-view').hidden = true;
+  document.getElementById('passenger-chat-view').hidden = true;
   document.getElementById('tariff-view').hidden = true;
   document.getElementById('operational-view').hidden = crmMode !== 'control';
   document.getElementById('map-view').hidden = true;
@@ -1260,6 +1262,7 @@ function showVehicleOwnerManagement() {
   document.getElementById('vehicle-management-view').hidden = true;
   document.getElementById('owner-management-view').hidden = false;
   document.getElementById('agency-commissions-view').hidden = true;
+  document.getElementById('passenger-chat-view').hidden = true;
   document.getElementById('tariff-view').hidden = true;
   document.getElementById('operational-view').hidden = true;
   document.querySelector('.crm-toolbar').hidden = true;
@@ -3564,7 +3567,7 @@ function showPassengerChat() {
   document.getElementById('travel-history-view').hidden = true;
   document.getElementById('crm-dashboard').hidden = false;
   document.getElementById('crm-cards').hidden = true;
-  ['driver-management-view', 'vehicle-management-view', 'owner-management-view', 'agency-commissions-view', 'tariff-view', 'travel-management-view', 'operational-view', 'map-view', 'base-handie-view'].forEach(id => { const node = document.getElementById(id); if (node) node.hidden = true; });
+  ['driver-management-view', 'vehicle-management-view', 'owner-management-view', 'agency-commissions-view', 'tariff-view', 'travel-management-view', 'operational-view', 'map-view', 'base-handie-view', 'passenger-chat-view'].forEach(id => { const node = document.getElementById(id); if (node) node.hidden = true; });
   document.getElementById('passenger-chat-view').hidden = false;
   document.getElementById('active-front-name').textContent = 'Pasajeros';
   document.getElementById('active-front-description').textContent = 'Conversaciones de pasajeros';
@@ -3601,6 +3604,7 @@ function showBaseHandie() {
   document.getElementById('vehicle-management-view').hidden = true;
   document.getElementById('owner-management-view').hidden = true;
   document.getElementById('agency-commissions-view').hidden = true;
+  document.getElementById('passenger-chat-view').hidden = true;
   document.getElementById('tariff-view').hidden = true;
   document.getElementById('travel-management-view').hidden = true;
   document.getElementById('operational-view').hidden = true;
