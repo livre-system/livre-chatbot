@@ -4310,6 +4310,8 @@ html[data-theme="dark"] {
 #main-header { background: linear-gradient(110deg, #fff 0%, #fff 68%, #eaf8f8 100%); border-bottom: 0; box-shadow: 0 8px 24px rgba(16,24,32,.06); padding: 18px 28px; }
 #active-front-name { font-size: clamp(1.25rem, 2vw, 1.65rem); letter-spacing: -.045em; }
 #active-front-description { color: #64737d; margin-left: 14px; font-size: .82rem; }
+#operational-view, #operational-view * { font-family: "Inter", system-ui, sans-serif !important; }
+#operational-view .operational-kpi span, #operational-view .operational-section-header h3, #operational-view .operational-section-header p { font-family: "Inter", system-ui, sans-serif !important; }
 #operational-view { max-width: 1480px; margin: 0 auto !important; padding: 24px 28px 48px !important; }
 #operational-view, #operational-view button, #operational-view input, #operational-view select { font-size: 1rem; }
 #operational-view::before { content: 'CENTRO DE CONTROL  /  EN VIVO'; display: block; width: fit-content; margin: 0 0 14px; padding: 6px 10px; border-radius: 999px; color: #087f83; background: #e4f8f3; font-size: .68rem; font-weight: 800; letter-spacing: .14em; }
