@@ -4322,21 +4322,21 @@ html[data-theme="dark"] {
 #active-front-description { color: #64737d; margin-left: 14px; font-size: .82rem; }
 #operational-view, #operational-view * { font-family: "Inter", system-ui, sans-serif !important; }
 #operational-view .operational-kpi span, #operational-view .operational-section-header h3, #operational-view .operational-section-header p { font-family: "Inter", system-ui, sans-serif !important; }
-#operational-view { max-width: 1480px; margin: 0 auto !important; padding: 16px 28px 40px !important; }
+#operational-view { max-width: 1480px; margin: 0 auto !important; padding: 6px 28px 28px !important; }
 #operational-view, #operational-view button, #operational-view input, #operational-view select { font-size: 1rem; }
-#operational-view::before { content: 'CENTRO DE CONTROL  /  EN VIVO'; display: block; width: fit-content; margin: 0 0 14px; padding: 6px 10px; border-radius: 999px; color: #087f83; background: #e4f8f3; font-size: .68rem; font-weight: 800; letter-spacing: .14em; }
-.operational-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 14px !important; }
+#operational-view::before { content: 'CENTRO DE CONTROL  /  EN VIVO'; display: block; width: fit-content; margin: 0 0 8px; padding: 5px 9px; border-radius: 999px; color: #087f83; background: #e4f8f3; font-size: .68rem; font-weight: 800; letter-spacing: .14em; }
+.operational-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 10px !important; }
 .operational-kpi, .operational-card, .crm-card { border-radius: 20px !important; border: 1px solid #dce8e8 !important; box-shadow: 0 12px 28px rgba(16,24,32,.07) !important; }
-.operational-kpi { min-height: 124px; padding: 22px !important; background: linear-gradient(145deg,#fff,#f4fbfb) !important; }
+.operational-kpi { min-height: 104px; padding: 16px !important; background: linear-gradient(145deg,#fff,#f4fbfb) !important; }
 .operational-kpi span { font-size: .9rem !important; }
 .operational-kpi small { font-size: .78rem !important; }
 .operational-kpi strong { font-size: clamp(1.7rem, 3vw, 2.4rem) !important; letter-spacing: -.06em; }
 .operational-section { border-radius: 22px !important; border: 1px solid #dce8e8 !important; box-shadow: 0 14px 34px rgba(16,24,32,.06) !important; background: #fff !important; }
-.operational-section-header { padding: 20px 22px 12px !important; }
+.operational-section-header { padding: 14px 18px 8px !important; }
 .operational-section-header h3 { font-size: 1.05rem; letter-spacing: -.03em; }
 .operational-section-header p, .operational-section table, .operational-section .empty-state { font-size: .9rem; color: #aeb7c4; }
 .operational-map-section { border-top: 4px solid #087f83 !important; }
-.operational-map { min-height: 390px !important; border-radius: 16px; margin: 0 16px 16px; overflow: hidden; }
+.operational-map { min-height: 340px !important; border-radius: 16px; margin: 0 12px 12px; overflow: hidden; }
 .operational-drivers-section { border-top: 4px solid #e8003d !important; }
 @media (min-width: 980px) { #operational-view { display: grid; grid-template-columns: minmax(0, .9fr) minmax(420px, 1.1fr); gap: 18px; } #operational-view::before { grid-column: 1 / -1; } .operational-kpis { grid-column: 1 / -1; } .operational-drivers-section, .operational-map-section { min-width: 0; } }
 @media (max-width: 760px) { #app > #main { width: 100% !important; } #main-header { padding: 14px 16px; } #active-front-description { display: none; } #operational-view { padding: 18px 12px 32px !important; } .operational-kpis { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 10px !important; } .operational-kpi { min-height: 96px; padding: 14px !important; } .operational-map-section { display: block !important; } .operational-map { min-height: 300px !important; height: clamp(300px,52dvh,390px); margin: 0 10px 10px; } }
