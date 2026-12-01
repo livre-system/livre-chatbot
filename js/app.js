@@ -1982,6 +1982,13 @@ async function apiDeleteChat(chatId) {
   if (!res.ok) throw new Error('Error ' + res.status);
 }
 
+async function apiDeleteAllChats() {
+  const token = getToken();
+  const res = await fetch(HASH_CLOUD_URL + '/chat/all', { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + token } });
+  if (!res.ok) throw new Error('Error ' + res.status);
+  return await res.json();
+}
+
 async function askHash(messages, onChunk) {
   const token = getToken();
   const last = messages[messages.length - 1];
@@ -2976,6 +2983,30 @@ function initApp() {
     } catch (err) {
       setSyncStatus('error', 'No se pudo crear la conversación. Intentá de nuevo.');
       console.error('openNewChat error:', err);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  document.getElementById('chat-delete-all-button').addEventListener('click', async (event) => {
+    if (!confirm('¿Eliminar todas las conversaciones de LIVI? Esta acción no se puede deshacer.')) return;
+    const button = event.currentTarget;
+    button.disabled = true;
+    try {
+      await apiDeleteAllChats();
+      FRONTS = [];
+      messages = [];
+      activeChatId = null;
+      activeFrontId = null;
+      localStorage.removeItem('hash_active_chat');
+      Object.keys(chatCache).forEach(key => delete chatCache[key]);
+      renderFrontList();
+      renderHeader();
+      renderMessages();
+      setSyncStatus('success', 'Conversaciones eliminadas.');
+    } catch (err) {
+      setSyncStatus('error', 'No se pudieron eliminar las conversaciones.');
+      console.error('deleteAllChats error:', err);
     } finally {
       button.disabled = false;
     }
