@@ -3552,6 +3552,7 @@ html[data-theme="dark"] #sidebar .front-item--active {
   background: var(--surface-2) !important;
   color: var(--lime) !important;
 }
+html[data-theme="dark"] #sidebar .front-item--active { color: #fff !important; }
 html[data-theme="dark"] #settings-modal-box,
 html[data-theme="dark"] #settings-modal-box .settings-category,
 html[data-theme="dark"] #settings-modal-box .settings-row,
