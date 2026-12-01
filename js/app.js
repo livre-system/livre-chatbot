@@ -537,6 +537,10 @@ function showMapViewer() {
   document.getElementById('message-list').hidden = true;
   document.getElementById('composer').hidden = true;
   document.getElementById('travel-form-view').hidden = true;
+  document.getElementById('active-front-name').textContent = 'Visor de mapa';
+  document.getElementById('active-front-description').textContent = 'Ubicación en tiempo real de la operación.';
+  document.getElementById('active-front-name').hidden = false;
+  document.getElementById('active-front-description').hidden = false;
   document.getElementById('crm-dashboard').hidden = false;
   loadMapViewer();
 }
