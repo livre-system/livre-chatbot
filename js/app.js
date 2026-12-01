@@ -1540,7 +1540,7 @@ async function loadTravelPassengers() {
         const q = input.value.trim().toLocaleLowerCase();
         const matches = q ? normalized.filter(item => item.name.toLocaleLowerCase().includes(q)).slice(0, 8) : [];
         const resultsNode = document.getElementById('travel-passenger-results');
-        resultsNode.innerHTML = matches.map(item => `<button type="button" class="travel-passenger-result" data-identity="${crmEscape(item.identity)}"><span>${crmEscape(item.name)}</span></button>`).join('');
+        resultsNode.innerHTML = matches.map(item => `<button type="button" class="travel-passenger-result" data-identity="${crmEscape(item.identity)}"><span>${crmEscape(item.name)}</span><small>${crmEscape(item.phone)}</small></button>`).join('');
         resultsNode.hidden = !matches.length;
         resultsNode.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
           const item = normalized.find(candidate => candidate.identity === button.dataset.identity);
