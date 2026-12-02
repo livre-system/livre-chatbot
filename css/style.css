@@ -4355,7 +4355,10 @@ html[data-theme="dark"] {
    heredadas para que el layout real del chat no vuelva a ensancharse. */
 @media (max-width: 720px) {
   #chat-workspace { min-width: 0; width: 100%; }
-  #chat-history { width: 148px !important; flex: 0 0 148px !important; padding: 10px 6px !important; }
+  #chat-history { display: none !important; }
+  #chat-panel { width: 100% !important; }
+  #chat-workspace { display: block !important; }
+  #message-list { width: 100% !important; }
   .chat-history-header { display: grid !important; gap: 8px; padding: 4px 3px 10px !important; }
   .chat-history-header strong { font-size: .66rem; }
   #chat-new-button { width: 100%; min-height: 38px; justify-content: center; }
@@ -4442,8 +4445,9 @@ html[data-theme="dark"] {
   #operational-view { padding: 18px 12px 32px !important; }
 }
 @media (max-width: 520px) {
-  #app > #main > #content > #crm-dashboard { padding-left: 6px !important; padding-right: 6px !important; }
-  #crm-dashboard { padding: 10px 6px calc(24px + env(safe-area-inset-bottom)); }
+  #app, #main, #content, #chat-workspace, #chat-panel, #crm-dashboard { width:100% !important; max-width:100% !important; min-width:0 !important; }
+  #main-header { padding-left:10px !important; padding-right:10px !important; }
+  #crm-dashboard { padding-left:6px !important; padding-right:6px !important; }
   #operational-view { padding: 14px 6px 28px !important; }
   .operational-kpis { grid-template-columns: 1fr !important; gap: 8px !important; }
   .operational-kpi { min-height: 82px; padding: 12px !important; }
