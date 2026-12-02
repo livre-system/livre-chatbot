@@ -4437,4 +4437,18 @@ html[data-theme="dark"] {
 .operational-map { min-height: 340px !important; border-radius: 16px; margin: 0 12px 12px; overflow: hidden; }
 .operational-drivers-section { border-top: 4px solid #e8003d !important; }
 @media (min-width: 980px) { #operational-view { display: grid; grid-template-columns: minmax(0, .9fr) minmax(420px, 1.1fr); gap: 18px; } #operational-view::before { grid-column: 1 / -1; } .operational-kpis { grid-column: 1 / -1; } .operational-drivers-section, .operational-map-section { min-width: 0; } }
-@media (max-width: 760px) { #app > #main { width: 100% !important; } #main-header { padding: 14px 16px; } #active-front-description { display: none; } #operational-view { padding: 18px 12px 32px !important; } .operational-kpis { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 10px !important; } .operational-kpi { min-height: 96px; padding: 14px !important; } .operational-map-section { display: block !important; } .operational-map { min-height: 300px !important; height: clamp(300px,52dvh,390px); margin: 0 10px 10px; } }
+@media (max-width: 760px) {
+  #crm-dashboard { padding: 14px 10px calc(28px + env(safe-area-inset-bottom)); overflow-x:hidden; }
+  #operational-view { padding: 18px 12px 32px !important; }
+}
+@media (max-width: 520px) {
+  #app > #main > #content > #crm-dashboard { padding-left: 6px !important; padding-right: 6px !important; }
+  #crm-dashboard { padding: 10px 6px calc(24px + env(safe-area-inset-bottom)); }
+  #operational-view { padding: 14px 6px 28px !important; }
+  .operational-kpis { grid-template-columns: 1fr !important; gap: 8px !important; }
+  .operational-kpi { min-height: 82px; padding: 12px !important; }
+  .operational-section { border-radius: 14px !important; padding: 12px !important; }
+  .operational-drivers table { min-width: 620px; font-size: .72rem; }
+  .operational-map { min-height: 260px !important; height: 300px !important; margin: 0 0 8px; }
+  #livi-floating-panel { right: 10px !important; bottom: 18px !important; transform: scale(.86); transform-origin: bottom right; }
+}
