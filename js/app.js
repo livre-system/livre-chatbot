@@ -2151,7 +2151,7 @@ let messages = [];       // [{id, role, content/message, created_at}]
 const chatCache = {};    // {chat_id: [messages]} — caché en memoria
 let activeProvider = localStorage.getItem('hash_provider') || 'gemini';
 let activeMode = localStorage.getItem('hash_mode') || 'conspiranoico';
-let activeVoiceId = localStorage.getItem('hash_voice_id') || '9d3c497f84c54a05866931b56e66a6c4';
+let activeVoiceId = localStorage.getItem('hash_voice_id') || '2KrcT8wE5IyKnWz2nknz';
 
 const PROVIDERS = [
   { id: 'gemini', label: 'Gemini' },
@@ -2159,7 +2159,7 @@ const PROVIDERS = [
 ];
 
 const VOICES = [
-  { id: '9d3c497f84c54a05866931b56e66a6c4', label: 'Leo Messi' },
+  { id: '2KrcT8wE5IyKnWz2nknz', label: 'Livi' },
   { id: 'dfcda842af714d7ab87960f87a2b8deb', label: 'Javier Milei' },
   { id: '7294b76a7e4f4f3090f1c91cdcefe359', label: 'Cristina Kirchner' },
 ];
