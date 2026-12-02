@@ -3573,8 +3573,8 @@ html[data-theme="dark"] .leaflet-control-attribution {
   gap: 0 !important;
   padding: 1px !important;
   border-radius: 14px !important;
-  animation: none !important;
-  background: #e8003d !important;
+  animation: led-rotate 4s linear infinite !important;
+  background: conic-gradient(from var(--led-angle, 0deg), transparent 0deg, transparent 320deg, rgba(232,0,61,.45) 345deg, rgba(255,255,255,.8) 355deg, rgba(232,0,61,.45) 360deg) !important;
   box-shadow: 0 0 0 1px rgba(232,0,61,.18), 0 4px 18px rgba(232,0,61,.10);
 }
 #composer .input-wrapper::before {
@@ -3584,8 +3584,8 @@ html[data-theme="dark"] .leaflet-control-attribution {
 }
 #message-input { margin: 0 !important; padding-left: 18px !important; }
 html[data-theme="dark"] #composer .input-wrapper {
-  animation: none !important;
-  background: #e8003d !important;
+  animation: led-rotate 4s linear infinite !important;
+  background: conic-gradient(from var(--led-angle, 0deg), transparent 0deg, transparent 320deg, rgba(232,0,61,.45) 345deg, rgba(255,255,255,.8) 355deg, rgba(232,0,61,.45) 360deg) !important;
   box-shadow: 0 0 0 1px rgba(232,0,61,.28), 0 0 14px rgba(232,0,61,.12);
 }
 html[data-theme="dark"] #composer .input-wrapper::before { background: #111318 !important; }
