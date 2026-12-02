@@ -651,6 +651,13 @@ function renderVehicleManagement(data) {
     crmOffset = 0;
     loadCrmData();
   }));
+  table.querySelectorAll('[data-vehicle-detail]').forEach(button => button.addEventListener('click', async () => {
+    const item = data.items.find(candidate => String(candidate.id) === String(button.dataset.vehicleDetail));
+    const payload = item?.raw_payload || item || {};
+    const url = crmPhotoUrl(payload.photo || payload.image || payload.images || payload.identificationCard?.photo);
+    if (url && /^https?:\/\//i.test(url)) openVehiclePhoto(url);
+    else await openVehicleModal(button.dataset.vehicleDetail);
+  }));
   table.querySelectorAll('[data-vehicle-edit]').forEach(button => button.addEventListener('click', () => openVehicleModal(button.dataset.vehicleEdit)));
   table.querySelectorAll('[data-vehicle-delete]').forEach(button => button.addEventListener('click', () => deleteManagedVehicle(button.dataset.vehicleDelete)));
 }
