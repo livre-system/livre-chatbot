@@ -401,7 +401,7 @@ function renderOperationalMap(items, targetId = 'operational-map') {
     if (operationalMap) operationalMap.remove();
     operationalMap = L.map(node).setView([-38.7183, -62.2663], 12);
     operationalMapContainerId = targetId;
-    const base = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    const base = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 19,
       attribution: '© Esri, HERE, Garmin, © OpenStreetMap contributors',
     }).addTo(operationalMap);
@@ -1392,7 +1392,7 @@ function initTravelMap() {
   if (!container || !window.L) return;
   if (!travelMap) {
     travelMap = L.map(container).setView([-38.7183, -62.2663], 12);
-    travelTileLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    travelTileLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 19,
       maxNativeZoom: 19,
       detectRetina: true,
