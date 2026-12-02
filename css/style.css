@@ -3567,7 +3567,48 @@ html[data-theme="dark"] .leaflet-control-attribution {
 .vehicle-table-footer button,
 .driver-table-footer button { padding:5px 10px; border:1px solid #d5dadd; border-radius:14px; color:#657078; background:#fff; font-size:.67rem; cursor:pointer; }
 
-/* Correcciones que deben ganar a los bloques visuales legacy. */
+/* Strong visual pass: make the Choferes model unmistakable across CRM. */
+#crm-dashboard > .crm-dashboard-header,
+#driver-management-view,
+#vehicle-management-view,
+#owner-management-view,
+#travel-management-view,
+#agency-commissions-view,
+#tariff-view { max-width: 1180px; margin-left: auto; margin-right: auto; }
+#driver-management-view,
+#vehicle-management-view,
+#owner-management-view,
+#travel-management-view,
+#agency-commissions-view,
+#tariff-view { padding: 18px 0 42px; }
+#driver-management-view > :first-child,
+#vehicle-management-view > :first-child,
+#owner-management-view > :first-child,
+#travel-management-view > :first-child { margin-bottom: 22px; }
+.driver-management-table,
+.vehicle-management-table,
+.crm-table-wrap { border-radius: 14px; box-shadow: 0 12px 30px rgba(16,24,32,.08); }
+.driver-management-table th,
+.vehicle-management-table th,
+.crm-table-wrap th { height: 42px; color: #40515a; letter-spacing: .04em; text-transform: uppercase; font-size: .62rem; }
+.driver-management-table td,
+.vehicle-management-table td,
+.crm-table-wrap td { height: 44px; font-size: .72rem; }
+.driver-management-table tbody tr:first-child,
+.vehicle-management-table tbody tr:first-child,
+.crm-table-wrap tbody tr:first-child { background: #f6fbfb; }
+.driver-management-table tbody tr:hover,
+.vehicle-management-table tbody tr:hover,
+.crm-table-wrap tbody tr:hover { background: #eaf8f6; }
+#driver-management-view button:not([disabled]),
+#vehicle-management-view button:not([disabled]),
+#owner-management-view button:not([disabled]),
+#travel-management-view button:not([disabled]) { border-radius: 999px; }
+@media (max-width: 760px) {
+  #driver-management-view, #vehicle-management-view, #owner-management-view, #travel-management-view { padding-top: 10px; }
+  .driver-management-table, .vehicle-management-table, .crm-table-wrap { border-radius: 10px; }
+}
+
 html[data-theme="dark"] #sidebar,
 html[data-theme="dark"] #sidebar .main-nav-item,
 html[data-theme="dark"] #sidebar .front-item,
