@@ -3541,6 +3541,32 @@ html[data-theme="dark"] .leaflet-control-attribution {
   border-color: var(--dark-border) !important;
 }
 
+/* Unified CRM tables follow the Choferes visual model. */
+.driver-management-table,
+.vehicle-management-table,
+.crm-table-wrap { overflow:hidden; border:1px solid #dce2e3; border-radius:3px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.12); }
+.driver-management-table table,
+.vehicle-management-table table,
+.crm-table-wrap table { width:100%; min-width:900px; border-collapse:collapse; color:#59666c; font-size:.67rem; }
+.driver-management-table th,
+.vehicle-management-table th,
+.crm-table-wrap th { padding:8px 9px; border-bottom:1px solid #d5dcdd; text-align:left; background:#f5f8f8; color:#59666c; white-space:nowrap; font-weight:500; vertical-align:top; }
+.driver-management-table th input,
+.crm-table-wrap th input { box-sizing:border-box; width:100%; min-width:62px; margin-top:5px; padding:4px 5px; border:1px solid #d5dcdd; color:#657078; background:#fff; font-size:.62rem; }
+.driver-management-table td,
+.vehicle-management-table td,
+.crm-table-wrap td { padding:7px 9px; border-bottom:1px solid #e0e5e5; white-space:nowrap; }
+.driver-management-table tbody tr:hover,
+.vehicle-management-table tbody tr:hover,
+.crm-table-wrap tbody tr:hover { background:#f1fbfa; }
+.crm-table-footer,
+.vehicle-table-footer,
+.driver-table-footer { display:flex; align-items:center; justify-content:flex-end; gap:10px; flex-wrap:wrap; padding:9px; color:#657078; font-size:.67rem; }
+.crm-table-footer select,
+.crm-table-footer button,
+.vehicle-table-footer button,
+.driver-table-footer button { padding:5px 10px; border:1px solid #d5dadd; border-radius:14px; color:#657078; background:#fff; font-size:.67rem; cursor:pointer; }
+
 /* Correcciones que deben ganar a los bloques visuales legacy. */
 html[data-theme="dark"] #sidebar,
 html[data-theme="dark"] #sidebar .main-nav-item,
