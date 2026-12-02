@@ -4325,10 +4325,27 @@ async function sendVoiceMessage() {
       renderHeader();
     }
 
-    // Reproducir respuesta con voz del navegador
-    const utterance = new SpeechSynthesisUtterance(reply);
-    utterance.lang = 'es-AR';
-    speechSynthesis.speak(utterance);
+    // Respuesta por voz con el mismo proveedor configurado para Livi
+    try {
+      const voiceResponse = await fetch(HASH_CLOUD_URL + '/chat/synthesize', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: reply, voice_id: activeVoiceId }),
+      });
+      if (voiceResponse.ok) {
+        const audio = new Audio(URL.createObjectURL(await voiceResponse.blob()));
+        audio.onended = () => URL.revokeObjectURL(audio.src);
+        await audio.play();
+      } else {
+        const utterance = new SpeechSynthesisUtterance(reply);
+        utterance.lang = 'es-AR';
+        speechSynthesis.speak(utterance);
+      }
+    } catch {
+      const utterance = new SpeechSynthesisUtterance(reply);
+      utterance.lang = 'es-AR';
+      speechSynthesis.speak(utterance);
+    }
     setSyncStatus('success', '');
   } catch (err) {
     messages = messages.filter(m => !m.loading);
