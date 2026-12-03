@@ -4140,8 +4140,9 @@ html[data-theme="dark"] #composer .input-wrapper {
   #sidebar.sidebar--open { transform: translate3d(0, 0, 0); }
   #sidebar:not(.sidebar--open) { visibility: hidden; pointer-events: none; }
   #sidebar.sidebar--open { visibility: visible !important; pointer-events: auto; }
-  #app-title { margin-bottom: 18px; padding: 0 10px; }
-  #app-logo { height: 38px; }
+  .mobile-sidebar-actions { display:flex !important; flex-direction:column; gap:7px; margin: 0 0 14px; padding: 0 0 12px; border-bottom:1px solid var(--border); }
+  .mobile-sidebar-actions button { display:block !important; width:100%; min-height:38px; border:1px solid var(--border); border-radius:10px; background:var(--graphite); color:var(--text); font-size:.72rem; font-weight:700; text-align:left; padding:8px 10px; }
+  #main-header .header-actions { display:none !important; }
   #main-navigation { gap: 3px; margin-bottom: 14px; }
   .main-nav-item { min-height: 42px; padding: 9px 11px; font-size: .78rem; }
   .sidebar-account-actions { margin-top: 12px; padding-top: 10px; }
