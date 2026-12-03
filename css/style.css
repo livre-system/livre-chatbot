@@ -3033,11 +3033,10 @@ button, input, select, textarea { font-family: inherit; }
   #mobile-travel-history-btn { display:none; }
   #mobile-theme-toggle { display:none; }
   @media (max-width: 760px) {
-    .mobile-sidebar-actions { display:flex !important; flex-direction:column; gap:7px; padding:12px 12px 8px; background:var(--black); }
-    .mobile-sidebar-actions button { width:100%; min-height:38px; border:1px solid var(--border); border-radius:10px; background:var(--graphite); color:var(--text); font-size:.72rem; font-weight:700; text-align:left; padding:8px 10px; }
-    #main-header .header-actions { display:none !important; }
-    #main-header { grid-template-areas:"hamburger title" "hamburger description" !important; }
-  }
+  .mobile-sidebar-actions { display:flex !important; flex-direction:column; gap:7px; padding:12px 12px 8px; background:var(--black); }
+  .mobile-sidebar-actions button { width:100%; min-height:38px; border:1px solid var(--border); border-radius:10px; background:var(--graphite); color:var(--text); font-size:.72rem; font-weight:700; text-align:left; padding:8px 10px; }
+  #main-header .header-actions { display:none !important; }
+  #main-header { grid-template-areas:"hamburger title" "hamburger description" !important; }
 
 @media (max-width: 760px) {
   #main-header { min-height: 0 !important; padding: 10px 10px 8px !important; display: grid !important; grid-template-columns: minmax(0,1fr) !important; gap: 8px !important; }
