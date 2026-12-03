@@ -4477,12 +4477,16 @@ html[data-theme="dark"] {
 .operational-drivers-section { border-top: 4px solid #e8003d !important; }
 @media (min-width: 980px) { #operational-view { display: grid; grid-template-columns: minmax(0, .9fr) minmax(420px, 1.1fr); gap: 18px; } #operational-view::before { grid-column: 1 / -1; } .operational-kpis { grid-column: 1 / -1; } .operational-drivers-section, .operational-map-section { min-width: 0; } }
 @media (max-width: 760px) {
-  #main-header { display: block !important; padding: calc(8px + env(safe-area-inset-top)) 10px 10px !important; }
-  #main-header .header-actions { display: grid !important; grid-template-columns: 1fr 1fr !important; width: 100% !important; margin: 8px 0 0 !important; gap: 8px !important; overflow: visible !important; }
-  #main-header .header-actions > button { min-width: 0 !important; width: 100% !important; min-height: 44px !important; padding: 8px 6px !important; font-size: .72rem !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
-  #main-header .header-actions #dashboard-refresh-btn { grid-column: 1 / -1 !important; }
-  #main-header .header-actions #travel-history-btn, #main-header .header-actions #theme-toggle { max-width: none !important; width: 100% !important; font-size: .72rem !important; }
-  #main-header .header-actions #travel-history-btn::first-letter, #main-header .header-actions #theme-toggle::first-letter { font-size: inherit !important; }
+  #main-header { display: grid !important; grid-template-columns: 34px minmax(0,1fr) auto !important; grid-template-areas: "hamburger title actions" "hamburger description actions" !important; align-items: center !important; column-gap: 8px !important; row-gap: 1px !important; padding: calc(8px + env(safe-area-inset-top)) 10px 10px !important; }
+  #hamburger { grid-area: hamburger !important; align-self: center !important; }
+  #active-front-name { grid-area: title !important; margin: 0 !important; font-size: 1.12rem !important; }
+  #active-front-description { grid-area: description !important; margin: 0 !important; font-size: .7rem !important; }
+  #main-header .header-actions { grid-area: actions !important; display: flex !important; flex-direction: column !important; width: auto !important; margin: 0 !important; gap: 5px !important; align-items: stretch !important; }
+  #main-header .header-actions > button { width: 92px !important; min-width: 92px !important; min-height: 34px !important; padding: 5px 6px !important; font-size: .62rem !important; white-space: nowrap !important; }
+  #main-header .header-actions #dashboard-refresh-btn { order: 1 !important; }
+  #main-header .header-actions #travel-history-btn { order: 2 !important; }
+  #main-header .header-actions #theme-toggle { order: 3 !important; }
+  #main-header .header-actions #neural-btn { display: none !important; }
   .crm-dashboard-header, .travel-page-heading { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 10px !important; }
   .crm-dashboard-header > *, .travel-page-heading > * { width: 100% !important; max-width: 100% !important; margin: 0 !important; }
   .driver-form-grid, .owner-form-grid, .client-form-grid, .vehicle-form-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 12px !important; }
