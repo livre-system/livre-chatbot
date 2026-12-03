@@ -3582,7 +3582,11 @@ html[data-theme="dark"] .leaflet-control-attribution {
   border-radius: 13px !important;
   background: var(--composer-surface, #fff) !important;
 }
-#message-input { margin: 0 !important; padding-left: 18px !important; }
+#livi-composer-button { width: 40px; height: 40px; border: 0; background: transparent; display:grid; place-items:center; padding: 5px; cursor:pointer; }
+#livi-composer-button img { width: 30px; height: 30px; object-fit: contain; filter: drop-shadow(0 2px 5px rgba(0,0,0,.24)); }
+#livi-floating-panel[hidden] { display:none !important; }
+#voice-btn[hidden] { display:none !important; }
+
 html[data-theme="dark"] #composer .input-wrapper {
   animation: led-rotate 4s linear infinite !important;
   background: conic-gradient(from var(--led-angle, 0deg), transparent 0deg, transparent 320deg, rgba(232,0,61,.45) 345deg, rgba(255,255,255,.8) 355deg, rgba(232,0,61,.45) 360deg) !important;
