@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
   <script src="js/theme-init.js?v=light-default-20261118-01"></script>
   <link rel="stylesheet" href="css/livre-tokens.css">
-  <link rel="stylesheet" href="css/style.css?v=livi-operational-intel-20261201-32">
+  <link rel="stylesheet" href="css/style.css?v=livi-operational-intel-20261201-33">
 </head>
 <body>
 
@@ -41,6 +41,11 @@
     <aside id="sidebar">
       <div id="app-title">
         <img src="images/logo_livre.png" alt="LIVRE" id="app-logo">
+      </div>
+      <div class="mobile-sidebar-actions" aria-label="Acciones rápidas">
+        <button type="button" id="mobile-dashboard-refresh-btn">↻ Actualizar</button>
+        <button type="button" id="mobile-travel-history-btn">↺ Histórico de viajes</button>
+        <button type="button" id="mobile-theme-toggle">☼ / ◐ Tema</button>
       </div>
       <nav id="main-navigation" aria-label="Navegación principal">
         <button type="button" class="main-nav-item main-nav-item--active" data-view="control">Operaciones</button>
@@ -63,11 +68,6 @@
         <button type="button" class="main-nav-item" id="sidebar-logout">Cerrar sesión</button>
       </div>
     </aside>
-        <div class="mobile-sidebar-actions" aria-label="Acciones rápidas">
-          <button type="button" id="mobile-dashboard-refresh-btn">↻ Actualizar</button>
-          <button type="button" id="mobile-travel-history-btn">↺ Histórico de viajes</button>
-          <button type="button" id="mobile-theme-toggle">☼ / ◐ Tema</button>
-        </div>
 
     <div id="main">
       <header id="main-header">
