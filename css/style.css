@@ -3030,10 +3030,14 @@ button, input, select, textarea { font-family: inherit; }
 }
 #active-front-name[hidden], #active-front-description[hidden] { display: none; }
   .mobile-sidebar-actions { display:none !important; }
-  #main-header .header-actions { display:grid !important; grid-area: actions !important; grid-template-columns:1fr 1fr !important; width:100% !important; margin:7px 0 0 !important; gap:6px !important; }
   @media (max-width: 760px) {
-  .mobile-sidebar-actions { display:none !important; }
-  #main-header .header-actions { display:grid !important; grid-area: actions !important; grid-template-columns:1fr 1fr !important; width:100% !important; margin:7px 0 0 !important; gap:6px !important; }
+    #main-header { display:grid !important; grid-template-columns:42px minmax(0,1fr) !important; grid-template-areas:"hamburger title" "hamburger description" "actions actions" !important; align-items:center !important; }
+    #main-header .header-actions { grid-area:actions !important; display:grid !important; grid-template-columns:1fr 1fr !important; width:100% !important; margin:0 !important; gap:6px !important; }
+    #main-header .header-actions #dashboard-refresh-btn { grid-column:1 / -1 !important; order:1 !important; }
+    #main-header .header-actions #travel-history-btn { order:2 !important; }
+    #main-header .header-actions #theme-toggle { order:3 !important; }
+    #main-header .header-actions #neural-btn { display:none !important; }
+  }
 
 @media (max-width: 760px) {
   #main-header { min-height: 0 !important; padding: 10px 10px 8px !important; display: grid !important; grid-template-columns: minmax(0,1fr) !important; gap: 8px !important; }
@@ -4486,13 +4490,11 @@ html[data-theme="dark"] {
   #hamburger { grid-area: hamburger !important; align-self: center !important; }
   #active-front-name { grid-area: title !important; margin: 0 !important; font-size: 1.12rem !important; }
   #active-front-description { grid-area: description !important; margin: 0 !important; font-size: .7rem !important; }
-  #main-header .header-actions { grid-area: actions !important; display: grid !important; grid-template-columns: 1fr 1fr !important; width: 100% !important; margin: 7px 0 0 !important; gap: 6px !important; overflow: visible !important; }
-  #main-header .header-actions > button { width: 100% !important; min-width: 0 !important; min-height: 38px !important; padding: 6px !important; font-size: .66rem !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
-  #main-header .header-actions #dashboard-refresh-btn { grid-column: 1 / -1 !important; order: 1 !important; }
-  #main-header .header-actions #travel-history-btn { order: 2 !important; min-width: 0 !important; max-width: none !important; width: 100% !important; font-size: .66rem !important; }
-  #main-header .header-actions #travel-history-btn::before { content: none !important; }
-  #main-header .header-actions #theme-toggle { order: 3 !important; }
-  #main-header .header-actions #neural-btn { display: none !important; }
+  #main-header .header-actions { grid-area:actions !important; display:grid !important; grid-template-columns:1fr 1fr !important; width:100% !important; margin:0 !important; gap:6px !important; overflow:visible !important; }
+  #main-header .header-actions #dashboard-refresh-btn { grid-column:1 / -1 !important; order:1 !important; }
+  #main-header .header-actions #travel-history-btn { order:2 !important; }
+  #main-header .header-actions #theme-toggle { order:3 !important; }
+  #main-header .header-actions #neural-btn { display:none !important; }
   .crm-dashboard-header, .travel-page-heading { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 10px !important; }
   .crm-dashboard-header > *, .travel-page-heading > * { width: 100% !important; max-width: 100% !important; margin: 0 !important; }
   .driver-form-grid, .owner-form-grid, .client-form-grid, .vehicle-form-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 12px !important; }

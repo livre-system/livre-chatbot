@@ -1,4 +1,4 @@
-const CACHE_NAME = 'livre-shell-v71';
+const CACHE_NAME = 'livre-shell-v72';
 const APP_SHELL = [
   './',
   './index.html',
