@@ -4484,7 +4484,8 @@ html[data-theme="dark"] {
   #main-header .header-actions { grid-area: actions !important; display: grid !important; grid-template-columns: 1fr 1fr !important; width: 100% !important; margin: 7px 0 0 !important; gap: 6px !important; overflow: visible !important; }
   #main-header .header-actions > button { width: 100% !important; min-width: 0 !important; min-height: 38px !important; padding: 6px !important; font-size: .66rem !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
   #main-header .header-actions #dashboard-refresh-btn { grid-column: 1 / -1 !important; order: 1 !important; }
-  #main-header .header-actions #travel-history-btn { order: 2 !important; }
+  #main-header .header-actions #travel-history-btn { order: 2 !important; min-width: 0 !important; font-size: 0 !important; }
+  #main-header .header-actions #travel-history-btn::before { content: '↺ Histórico de viajes'; font-size: .66rem; }
   #main-header .header-actions #theme-toggle { order: 3 !important; }
   #main-header .header-actions #neural-btn { display: none !important; }
   .crm-dashboard-header, .travel-page-heading { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 10px !important; }
