@@ -560,7 +560,8 @@ function renderDriverManagement(data) {
     const details = Array.isArray(item.vehicleDetails) ? item.vehicleDetails : [];
     const models = details.map(vehicle => vehicle.model).filter(Boolean).join(', ') || p.vehicleModel || p.vehicleType || '—';
     const plates = details.map(vehicle => vehicle.plate).filter(Boolean).join(', ') || (Array.isArray(item.vehicles) && item.vehicles.length ? item.vehicles.join(', ') : (item.vehicle?.plate || '—'));
-    return `<tr><td data-label="Nombre">${crmEscape(name)}</td><td data-label="Vehículo"><strong>${crmEscape(models)}</strong></td><td data-label="Dominio">${crmEscape(plates)}</td><td data-label="Teléfono"><span class="driver-phone"><b>🇦🇷</b>${crmEscape(phone)}</span></td><td data-label="Email">${crmEscape(email)}</td><td data-label="Acciones"><button type="button" class="driver-action" data-driver-detail="${crmEscape(id)}" aria-label="Ver chofer" title="Ver chofer">◉</button><button type="button" class="driver-action" data-driver-edit="${crmEscape(id)}" aria-label="Editar chofer" title="Editar chofer">✏️</button><button type="button" class="driver-action driver-action-danger" data-driver-delete="${crmEscape(id)}" aria-label="Eliminar chofer" title="Eliminar chofer">🗑️</button></td><td data-label="Código">${crmEscape(id)}</td></tr>`;
+    const driverImage = crmPhotoUrl(p.driverImage || p.driver_image || p.photo || p.image || p.images);
+    return `<tr><td data-label="Nombre">${crmEscape(name)}</td><td data-label="Vehículo"><strong>${crmEscape(models)}</strong></td><td data-label="Dominio">${crmEscape(plates)}</td><td data-label="Teléfono"><span class="driver-phone"><b>🇦🇷</b>${crmEscape(phone)}</span></td><td data-label="Email">${crmEscape(email)}</td><td data-label="Acciones"><button type="button" class="driver-action driver-photo-action" data-driver-photo="${crmEscape(driverImage || '')}" aria-label="Ver foto del chofer" title="Ver foto del chofer" ${driverImage ? '' : 'disabled'}>◉</button><button type="button" class="driver-action" data-driver-edit="${crmEscape(id)}" aria-label="Editar chofer" title="Editar chofer">✏️</button><button type="button" class="driver-action driver-action-danger" data-driver-delete="${crmEscape(id)}" aria-label="Eliminar chofer" title="Eliminar chofer">🗑️</button></td><td data-label="Código">${crmEscape(id)}</td></tr>`;
   }).join('');
   const size = Number(data.size) || crmPageSize;
   const page = Number(data.page) || Math.floor(crmOffset / size) + 1;
@@ -576,7 +577,10 @@ function renderDriverManagement(data) {
     crmOffset = 0;
     loadCrmData();
   });
-  table.querySelectorAll('[data-driver-detail]').forEach(button => button.addEventListener('click', () => loadDriverDetail(button.dataset.driverDetail)));
+  table.querySelectorAll('[data-driver-photo]').forEach(button => button.addEventListener('click', () => {
+    if (button.dataset.driverPhoto) openVehiclePhoto(button.dataset.driverPhoto);
+  }));
+
   table.querySelectorAll('[data-driver-edit]').forEach(button => button.addEventListener('click', () => openDriverModal(button.dataset.driverEdit)));
   table.querySelectorAll('[data-driver-delete]').forEach(button => button.addEventListener('click', () => deleteManagedDriver(button.dataset.driverDelete)));
   table.querySelectorAll('[data-driver-filter]').forEach(input => {
