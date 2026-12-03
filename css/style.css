@@ -4363,21 +4363,24 @@ html[data-theme="dark"] {
 @media (max-width: 720px) {
   #chat-workspace { min-width: 0; width: 100%; }
   #chat-history { display: none !important; }
-  #chat-panel { width: 100% !important; }
-  #chat-workspace { display: block !important; }
-  #message-list { width: 100% !important; }
+  #chat-panel { width: 100% !important; min-width: 0 !important; }
+  #chat-workspace { display: block !important; overflow: hidden !important; }
+  #message-list { width: 100% !important; min-width: 0 !important; }
+  #chat-panel { width: 100% !important; min-width: 0 !important; }
   .chat-history-header { display: grid !important; gap: 8px; padding: 4px 3px 10px !important; }
   .chat-history-header strong { font-size: .66rem; }
   #chat-new-button { width: 100%; min-height: 38px; justify-content: center; }
   .chat-list-row { min-height: 43px; }
   .chat-list-select { padding: 9px 6px 9px 8px !important; font-size: .72rem !important; }
   .chat-list-actions { display: none !important; }
-  #chat-panel { width: calc(100% - 148px); min-width: 0; }
-  #message-list { padding: 14px 10px !important; }
-  #composer { padding: 8px 8px calc(8px + env(safe-area-inset-bottom)) !important; }
-  #composer .input-wrapper { display: grid !important; grid-template-columns: minmax(0,1fr) 44px auto !important; gap: 5px; }
-  #message-input { min-width: 0; font-size: 16px !important; min-height: 44px; }
-  #voice-btn, #message-submit { min-width: 44px; min-height: 44px; padding: 8px 9px; }
+  #chat-panel { width: 100% !important; min-width: 0; }
+  #message-list { padding: 14px 10px !important; min-width: 0; overflow-x: hidden; }
+  #composer { width: 100% !important; box-sizing: border-box; }
+  #composer .input-wrapper { display: grid !important; grid-template-columns: minmax(0,1fr) 52px auto !important; width: 100%; min-width: 0; gap: 4px; }
+  #livi-composer-button { width: 52px; height: 52px; }
+  #livi-composer-button img { width: 40px; height: 40px; }
+  #message-input { min-width: 0; width: 100%; }
+
   #message-submit { font-size: .78rem; }
 }
 
@@ -4461,5 +4464,8 @@ html[data-theme="dark"] {
   .operational-section { border-radius: 14px !important; padding: 12px !important; }
   .operational-drivers table { min-width: 620px; font-size: .72rem; }
   .operational-map { min-height: 260px !important; height: 300px !important; margin: 0 0 8px; }
-  #livi-floating-panel { right: 10px !important; bottom: 18px !important; transform: scale(.86); transform-origin: bottom right; }
+  #chat-workspace, #chat-panel, #message-list, #composer { max-width: 100vw !important; }
+  #composer .input-wrapper { grid-template-columns: minmax(0,1fr) 46px auto !important; }
+  #livi-composer-button { width: 46px; height: 46px; }
+  #livi-composer-button img { width: 34px; height: 34px; }
 }
