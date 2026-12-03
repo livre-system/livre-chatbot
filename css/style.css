@@ -3029,15 +3029,11 @@ button, input, select, textarea { font-family: inherit; }
   white-space: nowrap;
 }
 #active-front-name[hidden], #active-front-description[hidden] { display: none; }
-  #mobile-dashboard-refresh-btn { display:none; }
-  #mobile-travel-history-btn { display:none; }
-  #mobile-theme-toggle { display:none; }
+  .mobile-sidebar-actions { display:none !important; }
+  #main-header .header-actions { display:grid !important; grid-area: actions !important; grid-template-columns:1fr 1fr !important; width:100% !important; margin:7px 0 0 !important; gap:6px !important; }
   @media (max-width: 760px) {
-  .mobile-sidebar-actions { display:flex !important; flex-direction:column !important; gap:3px !important; margin: 0 0 10px !important; padding: 0 0 10px !important; border-bottom:1px solid var(--border) !important; }
-  .mobile-sidebar-actions button { display:block !important; width:100% !important; min-height:42px !important; border:0 !important; border-radius:8px !important; background:transparent !important; color:var(--text) !important; font-size:.78rem !important; font-weight:600 !important; text-align:left !important; padding:9px 11px !important; }
-  .mobile-sidebar-actions button:hover, .mobile-sidebar-actions button:active { background:var(--graphite-soft) !important; color:var(--lime) !important; }
-  #main-header .header-actions { display:none !important; }
-  #main-header { grid-template-areas:"hamburger title" "hamburger description" !important; }
+  .mobile-sidebar-actions { display:none !important; }
+  #main-header .header-actions { display:grid !important; grid-area: actions !important; grid-template-columns:1fr 1fr !important; width:100% !important; margin:7px 0 0 !important; gap:6px !important; }
 
 @media (max-width: 760px) {
   #main-header { min-height: 0 !important; padding: 10px 10px 8px !important; display: grid !important; grid-template-columns: minmax(0,1fr) !important; gap: 8px !important; }
@@ -4141,10 +4137,8 @@ html[data-theme="dark"] #composer .input-wrapper {
   #sidebar.sidebar--open { transform: translate3d(0, 0, 0); }
   #sidebar:not(.sidebar--open) { visibility: hidden; pointer-events: none; }
   #sidebar.sidebar--open { visibility: visible !important; pointer-events: auto; }
-  .mobile-sidebar-actions { display:flex !important; flex-direction:column !important; gap:3px !important; margin: 0 0 10px !important; padding: 0 0 10px !important; border-bottom:1px solid var(--border) !important; }
-  .mobile-sidebar-actions button { display:block !important; width:100% !important; min-height:42px !important; border:0 !important; border-radius:8px !important; background:transparent !important; color:var(--text) !important; font-size:.78rem !important; font-weight:600 !important; text-align:left !important; padding:9px 11px !important; }
-  .mobile-sidebar-actions button:hover, .mobile-sidebar-actions button:active { background:var(--graphite-soft) !important; color:var(--lime) !important; }
-  #main-header .header-actions { display:none !important; }
+  .mobile-sidebar-actions { display:none !important; }
+  #main-header .header-actions { display:grid !important; grid-area: actions !important; grid-template-columns:1fr 1fr !important; width:100% !important; margin:7px 0 0 !important; gap:6px !important; }
   #main-navigation { gap: 3px; margin-bottom: 14px; }
   .main-nav-item { min-height: 42px; padding: 9px 11px; font-size: .78rem; }
   .sidebar-account-actions { margin-top: 12px; padding-top: 10px; }
