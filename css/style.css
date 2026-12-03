@@ -3030,13 +3030,11 @@ button, input, select, textarea { font-family: inherit; }
 }
 #active-front-name[hidden], #active-front-description[hidden] { display: none; }
   .mobile-sidebar-actions { display:none !important; }
-  @media (max-width: 760px) {
-    #main-header { display:grid !important; grid-template-columns:42px minmax(0,1fr) !important; grid-template-areas:"hamburger title" "hamburger description" "actions actions" !important; align-items:center !important; }
-    #main-header .header-actions { grid-area:actions !important; display:grid !important; grid-template-columns:1fr 1fr !important; width:100% !important; margin:0 !important; gap:6px !important; }
-    #main-header .header-actions #dashboard-refresh-btn { grid-column:1 / -1 !important; order:1 !important; }
-    #main-header .header-actions #travel-history-btn { order:2 !important; }
-    #main-header .header-actions #theme-toggle { order:3 !important; }
-    #main-header .header-actions #neural-btn { display:none !important; }
+  @media (max-width:760px) {
+    #main-header .mobile-sidebar-actions { display:grid !important; grid-area:actions !important; grid-template-columns:1fr 1fr !important; gap:6px !important; width:100% !important; margin:0 !important; }
+    #main-header .mobile-sidebar-actions button { display:block !important; width:100% !important; min-height:40px !important; padding:8px 6px !important; border:1px solid var(--border) !important; border-radius:10px !important; background:var(--graphite) !important; color:var(--text) !important; font-size:.68rem !important; white-space:nowrap !important; }
+    #main-header .mobile-sidebar-actions button:first-child { grid-column:1 / -1 !important; }
+    #main-header .header-actions { display:none !important; }
   }
 
 @media (max-width: 760px) {
@@ -4490,11 +4488,7 @@ html[data-theme="dark"] {
   #hamburger { grid-area: hamburger !important; align-self: center !important; }
   #active-front-name { grid-area: title !important; margin: 0 !important; font-size: 1.12rem !important; }
   #active-front-description { grid-area: description !important; margin: 0 !important; font-size: .7rem !important; }
-  #main-header .header-actions { grid-area:actions !important; display:grid !important; grid-template-columns:1fr 1fr !important; width:100% !important; margin:0 !important; gap:6px !important; overflow:visible !important; }
-  #main-header .header-actions #dashboard-refresh-btn { grid-column:1 / -1 !important; order:1 !important; }
-  #main-header .header-actions #travel-history-btn { order:2 !important; }
-  #main-header .header-actions #theme-toggle { order:3 !important; }
-  #main-header .header-actions #neural-btn { display:none !important; }
+  #main-header .header-actions { display:none !important; }
   .crm-dashboard-header, .travel-page-heading { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 10px !important; }
   .crm-dashboard-header > *, .travel-page-heading > * { width: 100% !important; max-width: 100% !important; margin: 0 !important; }
   .driver-form-grid, .owner-form-grid, .client-form-grid, .vehicle-form-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 12px !important; }
