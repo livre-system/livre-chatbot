@@ -4139,7 +4139,9 @@ html[data-theme="dark"] #composer .input-wrapper {
   }
   #sidebar.sidebar--open { transform: translate3d(0, 0, 0); }
   #sidebar:not(.sidebar--open) { visibility: hidden; pointer-events: none; }
-  #sidebar.sidebar--open { visibility: visible !important; pointer-events: auto; }
+  #sidebar.sidebar--open { visibility: visible !important; pointer-events: auto !important; }
+  #sidebar.sidebar--open .mobile-sidebar-actions,
+  #sidebar.sidebar--open .mobile-sidebar-actions button { pointer-events:auto !important; position:relative !important; z-index:2002 !important; }
   .mobile-sidebar-actions { display:none !important; }
   #main-header .header-actions { display:grid !important; grid-area: actions !important; grid-template-columns:1fr 1fr !important; width:100% !important; margin:7px 0 0 !important; gap:6px !important; }
   #main-navigation { gap: 3px; margin-bottom: 14px; }
