@@ -3029,6 +3029,32 @@ button, input, select, textarea { font-family: inherit; }
   white-space: nowrap;
 }
 #active-front-name[hidden], #active-front-description[hidden] { display: none; }
+/* Mobile shell: header controls and CRM forms use a single stable column. */
+@media (max-width: 760px) {
+  #main-header { min-height: 0 !important; padding: 10px 10px 8px !important; display: grid !important; grid-template-columns: minmax(0,1fr) !important; gap: 8px !important; }
+  #main-header .header-actions { margin: 0 !important; width: 100% !important; max-width: none !important; display: grid !important; grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: 6px !important; overflow: visible !important; }
+  #main-header .header-actions > button { width: 100% !important; min-width: 0 !important; min-height: 40px !important; padding: 8px 5px !important; font-size: .7rem !important; white-space: normal !important; line-height: 1.1 !important; }
+  #main-header .header-actions #dashboard-refresh-btn { grid-column: 1 / -1; }
+  #main-header .header-actions #travel-history-btn { order: 2; }
+  #main-header .header-actions #theme-toggle { order: 3; }
+  #active-front-name, #active-front-description { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .crm-dashboard-header, .travel-page-heading { display: grid !important; grid-template-columns: minmax(0,1fr) !important; gap: 10px !important; align-items: stretch !important; }
+  .crm-dashboard-header > button, .travel-page-heading > button, .vehicle-toolbar > button, .driver-management-actions > button { width: 100% !important; min-height: 42px !important; }
+  .owner-form-grid, .client-form-grid, .driver-form-grid, .vehicle-form-grid { grid-template-columns: minmax(0,1fr) !important; }
+  .owner-form-grid label, .client-form-grid label, .driver-form-grid label, .vehicle-form-grid label { grid-column: auto !important; min-width: 0 !important; }
+  .owner-form-actions, .client-form-actions, .driver-form-actions, .vehicle-form-actions { display: grid !important; grid-template-columns: 1fr !important; gap: 8px !important; }
+  .owner-form-actions button, .client-form-actions button, .driver-form-actions button, .vehicle-form-actions button { width: 100% !important; min-height: 42px !important; }
+  .history-toolbar { display: grid !important; grid-template-columns: minmax(0,1fr) !important; gap: 8px !important; padding: 10px 0 !important; }
+  .history-toolbar > *, .history-toolbar label, .history-toolbar input, .history-toolbar select, .history-toolbar button { width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; }
+  .travel-history-summary { grid-template-columns: 1fr !important; }
+  .crm-table-wrap, .travel-history-table { max-width: 100% !important; overflow-x: auto !important; }
+}
+@media (max-width: 420px) {
+  #main-header .header-actions { grid-template-columns: 1fr 1fr !important; }
+  #main-header .header-actions #dashboard-refresh-btn { grid-column: 1 / -1; }
+  #main-header .header-actions #travel-history-btn, #main-header .header-actions #theme-toggle { min-height: 44px !important; }
+  .modal-content, .settings-modal-content, #new-owner-modal-box, #new-driver-modal-box, #new-vehicle-modal-box { width: calc(100vw - 20px) !important; max-width: calc(100vw - 20px) !important; max-height: calc(100dvh - 20px) !important; overflow-y: auto !important; }
+}
 #passenger-chat-view > .crm-dashboard-header { display: none; }
 #message-list { padding: 28px clamp(20px, 5vw, 80px); gap: 10px; }
 .message-item {
