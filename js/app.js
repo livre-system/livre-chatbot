@@ -3328,10 +3328,17 @@ function initApp() {
     hamburger.addEventListener('click', () => {
       if (window.__livreInlineSidebar) return;
       const sidebar = document.getElementById('sidebar');
-      sidebar.classList.toggle('sidebar--open');
-      sidebar.classList.remove('sidebar--hidden');
-      sidebar.setAttribute('aria-hidden', sidebar.classList.contains('sidebar--open') ? 'false' : 'true');
-      if (overlay) overlay.classList.toggle('sidebar-overlay--visible', sidebar.classList.contains('sidebar--open'));
+      const narrowViewport = window.innerWidth <= 900;
+      if (narrowViewport) {
+        sidebar.classList.toggle('sidebar--open');
+        sidebar.classList.remove('sidebar--hidden');
+        sidebar.setAttribute('aria-hidden', sidebar.classList.contains('sidebar--open') ? 'false' : 'true');
+        if (overlay) overlay.classList.toggle('sidebar-overlay--visible', sidebar.classList.contains('sidebar--open'));
+        return;
+      }
+      sidebar.classList.toggle('sidebar--hidden');
+      sidebar.classList.remove('sidebar--open');
+      sidebar.setAttribute('aria-hidden', sidebar.classList.contains('sidebar--hidden') ? 'true' : 'false');
     });
   }
   if (overlay) overlay.addEventListener('click', closeSidebar);
