@@ -4568,7 +4568,8 @@ html[data-theme="dark"] {
   /* Narrow desktop: keep sidebar usable when explicitly opened. */
   @media (max-width: 900px) {
     #app #sidebar.sidebar--open { display: flex !important; position: fixed !important; left: 0 !important; top: 0 !important; transform: translate3d(0,0,0) !important; width: min(300px,86vw) !important; height: 100dvh !important; visibility: visible !important; pointer-events: auto !important; z-index: 3000 !important; overflow-y: auto !important; }
-    #app #sidebar.sidebar--open #main-navigation { display: grid !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+    #app #sidebar.sidebar--open { transform: translate3d(0,0,0) !important; visibility: visible !important; pointer-events: auto !important; }
+  #app #sidebar.sidebar--open #main-navigation { display: grid !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
     #app #sidebar.sidebar--open .mobile-sidebar-actions { display: grid !important; }
     #app #sidebar.sidebar--open .mobile-sidebar-actions button { pointer-events: auto !important; }
     #app #main { display: block !important; width: 100% !important; min-width: 0 !important; margin: 0 !important; }
@@ -4590,6 +4591,7 @@ html[data-theme="dark"] {
 /* Final narrow-window sidebar behavior: applies to Brave reduced windows too. */
 @media (max-width: 900px) {
   #app #sidebar { display: flex !important; position: fixed !important; left: 0 !important; top: 0 !important; transform: translate3d(-105%,0,0) !important; width: min(300px,86vw) !important; height: 100dvh !important; visibility: hidden !important; pointer-events: none !important; z-index: 3000 !important; overflow-y: auto !important; }
+  #app #sidebar.sidebar--open { transform: translate3d(0,0,0) !important; visibility: visible !important; pointer-events: auto !important; }
   #app #sidebar.sidebar--open { transform: translate3d(0,0,0) !important; visibility: visible !important; pointer-events: auto !important; }
   #app #sidebar.sidebar--open #main-navigation { display: grid !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
   #app #sidebar.sidebar--open .mobile-sidebar-actions { display: grid !important; }
