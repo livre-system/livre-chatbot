@@ -3314,7 +3314,7 @@ function initApp() {
   if (hamburger) {
     hamburger.addEventListener('click', () => {
       const sidebar = document.getElementById('sidebar');
-      if (window.innerWidth > 640) {
+      if (window.innerWidth > 900) {
         sidebar.classList.toggle('sidebar--hidden');
         sidebar.classList.remove('sidebar--open');
         sidebar.setAttribute('aria-hidden', sidebar.classList.contains('sidebar--hidden') ? 'true' : 'false');
