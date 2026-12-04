@@ -3742,6 +3742,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const target = desktop ? document.getElementById('main-header') : document.getElementById('sidebar');
       if (!target || mobileActions.parentElement === target) return;
       mobileActions.classList.toggle('desktop-quick-actions', desktop);
+      mobileActions.style.setProperty('display', desktop ? 'grid' : 'grid', 'important');
       mobileActions.setAttribute('aria-label', 'Acciones rápidas');
       target.insertBefore(mobileActions, desktop ? target.querySelector('.header-actions') : target.querySelector('#main-navigation'));
     };
