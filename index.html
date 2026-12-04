@@ -72,7 +72,7 @@
     <div id="main">
       <header id="main-header">
 
-        <button type="button" id="hamburger" aria-label="Abrir menú" onclick="window.toggleLivreSidebar(event)">
+        <button type="button" id="hamburger" aria-label="Abrir menú">
           <span></span><span></span><span></span>
         </button>
         <h2 id="active-front-name">Operaciones</h2>
@@ -485,7 +485,7 @@
   
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="js/app.js?v=livi-operational-intel-20261204-41"></script>
+<script src="js/app.js?v=livi-operational-intel-20261204-42"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
@@ -497,17 +497,7 @@
     }
   </script>
   <script>
-    window.__livreInlineSidebar = true;
-    window.toggleLivreSidebar = function(event) {
-      const sidebar = document.getElementById('sidebar');
-      if (!sidebar || window.innerWidth > 900) return;
-      event?.preventDefault();
-      event?.stopImmediatePropagation();
-      sidebar.classList.add('sidebar--open');
-      sidebar.classList.remove('sidebar--hidden');
-      sidebar.setAttribute('aria-hidden', 'false');
-      document.getElementById('sidebar-overlay')?.classList.add('sidebar-overlay--visible');
-    };
+    window.__livreInlineSidebar = false;
   </script>
   <script>
     document.addEventListener('click', event => {
