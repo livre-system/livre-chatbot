@@ -489,7 +489,7 @@
   
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="js/app.js?v=livi-operational-intel-20261201-31"></script>
+<script src="js/app.js?v=livi-operational-intel-20261201-32"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
@@ -501,9 +501,15 @@
     }
   </script>
   <script>
-    document.querySelectorAll('#sidebar .mobile-dashboard-refresh-btn').forEach(button => button.onclick = () => window.location.reload());
-    document.querySelectorAll('#sidebar .mobile-travel-history-btn').forEach(button => button.onclick = () => window.showTravelHistory());
-    document.querySelectorAll('#sidebar .mobile-theme-toggle').forEach(button => button.onclick = () => document.getElementById('theme-toggle')?.click());
+    document.addEventListener('click', event => {
+      const button = event.target.closest('#sidebar .mobile-dashboard-refresh-btn, #sidebar .mobile-travel-history-btn, #sidebar .mobile-theme-toggle');
+      if (!button) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (button.matches('.mobile-dashboard-refresh-btn')) window.location.reload();
+      else if (button.matches('.mobile-travel-history-btn')) window.showTravelHistory();
+      else document.getElementById('theme-toggle')?.click();
+    }, true);
   </script>
 </body>
 </html>
