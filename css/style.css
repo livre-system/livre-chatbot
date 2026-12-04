@@ -3038,6 +3038,29 @@ button, input, select, textarea { font-family: inherit; }
   }
 
 @media (max-width: 760px) {
+  /* Mobile: compactar formularios y controles sin alterar desktop. */
+  .driver-form-grid, .owner-form-grid, .client-form-grid, .vehicle-form-grid { gap: 8px !important; }
+  .driver-form-grid label, .owner-form-grid label, .client-form-grid label, .vehicle-form-grid label { gap: 4px !important; font-size: .74rem !important; }
+  .driver-form-grid input, .driver-form-grid select, .owner-form-grid input, .owner-form-grid textarea, .client-form-grid input, .vehicle-form-grid input, .vehicle-form-grid select { min-height: 38px !important; padding: 7px 9px !important; font-size: .84rem !important; }
+  .driver-form-actions, .owner-form-actions, .client-form-actions, .vehicle-form-actions { flex-direction: row !important; flex-wrap: wrap !important; gap: 6px !important; }
+  .driver-form-actions button, .owner-form-actions button, .client-form-actions button, .vehicle-form-actions button { width: auto !important; min-height: 36px !important; padding: 7px 10px !important; font-size: .76rem !important; }
+  #operational-view, #operational-view button, #operational-view input, #operational-view select { font-size: .78rem !important; }
+  #operational-view .operational-section-header { padding: 10px 12px 6px !important; }
+  #operational-view .operational-section-header h3 { font-size: .92rem !important; }
+  #operational-view .operational-section-header p { font-size: .72rem !important; }
+  .operational-feed-toolbar { gap: 6px !important; margin-bottom: 8px !important; }
+  .operational-feed-toolbar > input { min-height: 36px !important; padding: 7px 9px !important; font-size: .78rem !important; }
+  .operational-status-filters { gap: 5px !important; margin-bottom: 8px !important; }
+  .operational-status-filters button { min-height: 30px !important; padding: 5px 8px !important; font-size: .68rem !important; }
+  .operational-drivers table { min-width: 560px !important; font-size: .68rem !important; }
+  .operational-drivers th, .operational-drivers td { padding: 5px 6px !important; }
+  #chat-panel { padding: 0 !important; }
+  #message-input { min-height: 38px !important; max-height: 76px !important; padding: 8px !important; font-size: 14px !important; }
+  #message-submit { min-height: 38px !important; padding: 0 10px !important; font-size: .76rem !important; }
+  #livi-composer-button { width: 40px !important; height: 40px !important; }
+  #livi-composer-button img { width: 30px !important; height: 30px !important; }
+}
+@media (max-width: 760px) {
   #main-header { min-height: 0 !important; padding: 10px 10px 8px !important; display: grid !important; grid-template-columns: minmax(0,1fr) !important; gap: 8px !important; }
   #main-header .header-actions { margin: 0 !important; width: 100% !important; max-width: none !important; display: grid !important; grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: 6px !important; overflow: visible !important; }
   #main-header .header-actions > button { width: 100% !important; min-width: 0 !important; min-height: 40px !important; padding: 8px 5px !important; font-size: .7rem !important; white-space: normal !important; line-height: 1.1 !important; }
@@ -4140,8 +4163,11 @@ html[data-theme="dark"] #composer .input-wrapper {
   #sidebar:not(.sidebar--open) { visibility: hidden; pointer-events: none; }
   #sidebar.sidebar--open { visibility: visible !important; pointer-events: auto !important; }
   #sidebar.sidebar--open .mobile-sidebar-actions,
-  #sidebar.sidebar--open .mobile-sidebar-actions button { pointer-events:auto !important; position:relative !important; z-index:2002 !important; }
+  #sidebar.sidebar--open .mobile-sidebar-actions button { pointer-events:auto !important; position:relative !important; z-index:2 !important; }
   .mobile-sidebar-actions { display:none !important; }
+  #sidebar .mobile-sidebar-actions { display:grid !important; grid-template-columns:1fr 1fr !important; gap:6px !important; margin:8px 0 12px !important; pointer-events:auto !important; }
+  #sidebar .mobile-sidebar-actions button { display:block !important; width:100% !important; min-height:40px !important; }
+  #sidebar .mobile-sidebar-actions button:first-child { grid-column:1 / -1 !important; }
   #main-header .header-actions { display:grid !important; grid-area: actions !important; grid-template-columns:1fr 1fr !important; width:100% !important; margin:7px 0 0 !important; gap:6px !important; }
   #main-navigation { gap: 3px; margin-bottom: 14px; }
   .main-nav-item { min-height: 42px; padding: 9px 11px; font-size: .78rem; }
