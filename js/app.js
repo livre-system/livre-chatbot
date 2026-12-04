@@ -17,6 +17,18 @@ function validatedCloudUrl(value) {
 }
 const HASH_CLOUD_URL = validatedCloudUrl(new URLSearchParams(location.search).get('api'));
 
+window.toggleLivreSidebar = function(event) {
+  const sidebar = document.getElementById('sidebar');
+  if (!sidebar || window.innerWidth > 900) return;
+  event?.preventDefault();
+  event?.stopImmediatePropagation();
+  const open = !sidebar.classList.contains('sidebar--open');
+  sidebar.classList.toggle('sidebar--open', open);
+  sidebar.classList.toggle('sidebar--hidden', !open);
+  sidebar.setAttribute('aria-hidden', open ? 'false' : 'true');
+  document.getElementById('sidebar-overlay')?.classList.toggle('sidebar-overlay--visible', open);
+};
+
 async function apiCrm(path, options = {}) {
   const token = getToken();
   const res = await fetch(HASH_CLOUD_URL + '/crm/' + path, {
