@@ -3313,11 +3313,16 @@ function initApp() {
   const overlay = document.getElementById('sidebar-overlay');
   if (hamburger) {
     hamburger.addEventListener('click', () => {
+      const sidebar = document.getElementById('sidebar');
       if (window.innerWidth > 640) {
-        document.getElementById('sidebar').classList.toggle('sidebar--hidden');
+        sidebar.classList.toggle('sidebar--hidden');
+        sidebar.classList.remove('sidebar--open');
+        sidebar.setAttribute('aria-hidden', sidebar.classList.contains('sidebar--hidden') ? 'true' : 'false');
         return;
       }
-      document.getElementById('sidebar').classList.toggle('sidebar--open');
+      sidebar.classList.toggle('sidebar--open');
+      sidebar.classList.remove('sidebar--hidden');
+      sidebar.setAttribute('aria-hidden', sidebar.classList.contains('sidebar--open') ? 'false' : 'true');
       if (overlay) overlay.classList.toggle('sidebar-overlay--visible');
     });
   }

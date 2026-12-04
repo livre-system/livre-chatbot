@@ -4567,7 +4567,9 @@ html[data-theme="dark"] {
   #app { display: block !important; width: 100% !important; min-width: 0 !important; overflow-x: hidden !important; }
   /* Narrow desktop: keep sidebar usable when explicitly opened. */
   #app #sidebar { display: none !important; }
+  #app #sidebar.sidebar--hidden { display: none !important; }
   #app #sidebar.sidebar--open { display: flex !important; width: min(300px, 86vw) !important; min-width: 0 !important; visibility: visible !important; pointer-events: auto !important; z-index: 3000 !important; overflow-y: auto !important; }
+  #app #sidebar.sidebar--hidden + * { width: 100% !important; }
   #app #sidebar.sidebar--open #main-navigation { display: grid !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
   #app #sidebar.sidebar--open .mobile-sidebar-actions { display: grid !important; }
   #app #main { width: 100% !important; }
