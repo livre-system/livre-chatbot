@@ -3059,6 +3059,15 @@ button, input, select, textarea { font-family: inherit; }
   #message-submit { min-height: 38px !important; padding: 0 10px !important; font-size: .76rem !important; }
   #livi-composer-button { width: 40px !important; height: 40px !important; }
   #livi-composer-button img { width: 30px !important; height: 30px !important; }
+  /* Mobile final override: compact forms and operational controls. */
+  .driver-form-grid, .owner-form-grid, .client-form-grid, .vehicle-form-grid { gap: 7px !important; }
+  .driver-form-grid label, .owner-form-grid label, .client-form-grid label, .vehicle-form-grid label { gap: 3px !important; font-size: .72rem !important; }
+  .driver-form-grid input, .driver-form-grid select, .owner-form-grid input, .owner-form-grid textarea, .client-form-grid input, .vehicle-form-grid input, .vehicle-form-grid select { min-height: 36px !important; padding: 6px 8px !important; font-size: .82rem !important; }
+  .driver-form-actions button, .owner-form-actions button, .client-form-actions button, .vehicle-form-actions button { min-height: 34px !important; padding: 6px 9px !important; font-size: .74rem !important; }
+  .operational-status-filters { gap: 4px !important; }
+  .operational-status-filters button { min-height: 28px !important; padding: 4px 7px !important; font-size: .64rem !important; }
+  .operational-drivers table { min-width: 520px !important; font-size: .66rem !important; }
+  .operational-drivers th, .operational-drivers td { padding: 4px 5px !important; }
 }
 @media (max-width: 760px) {
   #main-header { min-height: 0 !important; padding: 10px 10px 8px !important; display: grid !important; grid-template-columns: minmax(0,1fr) !important; gap: 8px !important; }
