@@ -3325,6 +3325,7 @@ function initApp() {
   const overlay = document.getElementById('sidebar-overlay');
   if (hamburger) {
     hamburger.addEventListener('click', () => {
+      if (window.__livreInlineSidebar) return;
       const sidebar = document.getElementById('sidebar');
       if (window.innerWidth > 900) {
         sidebar.classList.toggle('sidebar--hidden');
