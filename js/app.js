@@ -3734,6 +3734,26 @@ function showBaseHandie() {
 document.addEventListener('DOMContentLoaded', () => {
 
   initThemeToggle();
+  const mobileActions = document.querySelector('#sidebar .mobile-sidebar-actions');
+  if (mobileActions && mobileActions.dataset.bound !== '1') {
+    mobileActions.dataset.bound = '1';
+    mobileActions.querySelector('.mobile-dashboard-refresh-btn')?.addEventListener('click', () => window.location.reload());
+    mobileActions.querySelector('.mobile-travel-history-btn')?.addEventListener('click', () => {
+      try { showTravelHistory(); } catch (_) {
+        document.getElementById('travel-form-view')?.setAttribute('hidden', '');
+        document.getElementById('crm-dashboard')?.setAttribute('hidden', '');
+        document.getElementById('travel-history-view')?.removeAttribute('hidden');
+      }
+      document.getElementById('sidebar')?.classList.remove('sidebar--open');
+    });
+    mobileActions.querySelector('.mobile-theme-toggle')?.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('livre_theme', next);
+      document.documentElement.dataset.theme = next;
+      document.documentElement.style.colorScheme = next;
+      document.getElementById('theme-toggle')?.setAttribute('aria-pressed', String(next === 'dark'));
+    });
+  }
   const savedFont = localStorage.getItem('hash_font_size') || '18';
   document.documentElement.style.setProperty('--font-size-base', savedFont + 'px');
   document.querySelectorAll('#main-navigation .main-nav-item').forEach(btn => {
