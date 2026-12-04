@@ -4553,12 +4553,19 @@ html[data-theme="dark"] {
   #app, #main, #content, #chat-workspace, #chat-panel, #crm-dashboard { width:100% !important; max-width:100% !important; min-width:0 !important; }
   #main-header { padding-left:10px !important; padding-right:10px !important; }
   #crm-dashboard { padding-left:6px !important; padding-right:6px !important; }
-  #operational-view { padding: 14px 6px 28px !important; }
-  .operational-kpis { grid-template-columns: 1fr !important; gap: 8px !important; }
-  .operational-kpi { min-height: 82px; padding: 12px !important; }
-  .operational-section { border-radius: 14px !important; padding: 12px !important; }
-  .operational-drivers table { min-width: 620px; font-size: .72rem; }
-  .operational-map { min-height: 260px !important; height: 300px !important; margin: 0 0 8px; }
+  #operational-view { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 12px 8px 24px !important; box-sizing: border-box !important; }
+  #operational-view::before { margin-left: 0 !important; font-size: .58rem !important; letter-spacing: .08em !important; }
+  .operational-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; width: 100% !important; gap: 6px !important; }
+  .operational-kpi { min-width: 0 !important; min-height: 72px !important; padding: 9px !important; border-radius: 12px !important; }
+  .operational-kpi strong { font-size: 1.35rem !important; }
+  .operational-kpi span { font-size: .68rem !important; }
+  .operational-section { width: 100% !important; box-sizing: border-box !important; padding: 8px !important; border-radius: 14px !important; }
+  .operational-drivers table { display: block !important; width: 100% !important; min-width: 0 !important; overflow-x: auto !important; font-size: .66rem !important; }
+  .operational-drivers th, .operational-drivers td { padding: 5px 6px !important; }
+  .operational-feed-toolbar > input { min-width: 0 !important; width: 100% !important; flex-basis: 100% !important; }
+  .operational-status-filters { gap: 4px !important; }
+  .operational-status-filters button { min-height: 30px !important; padding: 4px 7px !important; font-size: .64rem !important; }
+}
   #chat-workspace, #chat-panel, #message-list, #composer { max-width: 100vw !important; }
   #composer .input-wrapper { grid-template-columns: minmax(0,1fr) 46px auto !important; }
   #livi-composer-button { width: 46px; height: 46px; }
