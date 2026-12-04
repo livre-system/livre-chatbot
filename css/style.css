@@ -4563,10 +4563,14 @@ html[data-theme="dark"] {
   .operational-drivers table { display: block !important; width: 100% !important; min-width: 0 !important; overflow-x: auto !important; font-size: .66rem !important; }
   .operational-drivers th, .operational-drivers td { padding: 5px 6px !important; }
   .operational-feed-toolbar > input { min-width: 0 !important; width: 100% !important; flex-basis: 100% !important; }
-  .operational-status-filters { gap: 4px !important; }
-  .operational-status-filters button { min-height: 30px !important; padding: 4px 7px !important; font-size: .64rem !important; }
+  /* Compact mobile/tablet shell: responsive breakpoint must follow viewport, not device UA. */
+  #main, #content, #operational-view, #crm-dashboard { min-width: 0 !important; max-width: 100% !important; box-sizing: border-box !important; }
+  #content { overflow-x: hidden !important; }
+  #operational-view { width: 100% !important; }
+  .operational-kpis, .operational-section { min-width: 0 !important; }
+  .operational-kpis { width: 100% !important; }
 }
-  #chat-workspace, #chat-panel, #message-list, #composer { max-width: 100vw !important; }
+@media (max-width: 900px) {
   #composer .input-wrapper { grid-template-columns: minmax(0,1fr) 46px auto !important; }
   #livi-composer-button { width: 46px; height: 46px; }
   #livi-composer-button img { width: 34px; height: 34px; }
