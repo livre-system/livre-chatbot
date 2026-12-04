@@ -3737,6 +3737,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileActions = document.querySelector('#sidebar .mobile-sidebar-actions');
   if (mobileActions && mobileActions.dataset.bound !== '1') {
     mobileActions.dataset.bound = '1';
+    const relocateQuickActions = () => {
+      const desktop = window.matchMedia('(min-width: 901px)').matches;
+      const target = desktop ? document.getElementById('main-header') : document.getElementById('sidebar');
+      if (!target || mobileActions.parentElement === target) return;
+      mobileActions.classList.toggle('desktop-quick-actions', desktop);
+      mobileActions.setAttribute('aria-label', 'Acciones rápidas');
+      target.insertBefore(mobileActions, desktop ? target.querySelector('.header-actions') : target.querySelector('#main-navigation'));
+    };
+    relocateQuickActions();
+    window.matchMedia('(min-width: 901px)').addEventListener('change', relocateQuickActions);
     mobileActions.querySelector('.mobile-dashboard-refresh-btn')?.addEventListener('click', () => window.location.reload());
     mobileActions.querySelector('.mobile-travel-history-btn')?.addEventListener('click', () => {
       try { showTravelHistory(); } catch (_) {
