@@ -485,12 +485,12 @@
   
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="js/app.js?v=livi-operational-intel-20261204-43"></script>
+<script src="js/app.js?v=livi-operational-intel-20261204-44"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
         try {
-          const registration = await navigator.serviceWorker.register('sw.js?v=livre-shell-v105', { updateViaCache: 'none' });
+          const registration = await navigator.serviceWorker.register('sw.js?v=livre-shell-v106', { updateViaCache: 'none' });
           await registration.update();
         } catch (_) {}
       });
@@ -533,10 +533,14 @@
       const button = event.target.closest('#sidebar .mobile-dashboard-refresh-btn, #sidebar .mobile-travel-history-btn, #sidebar .mobile-theme-toggle');
       if (!button) return;
       event.preventDefault();
-      event.stopPropagation();
+      event.stopImmediatePropagation();
       if (button.matches('.mobile-dashboard-refresh-btn')) window.location.reload();
-      else if (button.matches('.mobile-travel-history-btn')) window.showTravelHistory();
-      else document.getElementById('theme-toggle')?.click();
+      else if (button.matches('.mobile-travel-history-btn')) {
+        window.showTravelHistory?.();
+        document.getElementById('sidebar')?.classList.remove('sidebar--open');
+      } else {
+        document.getElementById('theme-toggle')?.click();
+      }
     }, true);
   </script>
 </body>
