@@ -485,12 +485,12 @@
   
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="js/app.js?v=livi-operational-intel-20261204-42"></script>
+<script src="js/app.js?v=livi-operational-intel-20261204-43"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
         try {
-          const registration = await navigator.serviceWorker.register('sw.js?v=livre-shell-v103', { updateViaCache: 'none' });
+          const registration = await navigator.serviceWorker.register('sw.js?v=livre-shell-v104', { updateViaCache: 'none' });
           await registration.update();
         } catch (_) {}
       });
@@ -498,6 +498,20 @@
   </script>
   <script>
     window.__livreInlineSidebar = false;
+  </script>
+  <script>
+    document.addEventListener('click', event => {
+      const hamburger = event.target.closest('#hamburger');
+      if (!hamburger) return;
+      const sidebar = document.getElementById('sidebar');
+      if (!sidebar || window.innerWidth > 900) return;
+      event.preventDefault();
+      event.stopPropagation();
+      sidebar.classList.toggle('sidebar--open');
+      sidebar.classList.remove('sidebar--hidden');
+      sidebar.setAttribute('aria-hidden', sidebar.classList.contains('sidebar--open') ? 'false' : 'true');
+      document.getElementById('sidebar-overlay')?.classList.toggle('sidebar-overlay--visible', sidebar.classList.contains('sidebar--open'));
+    }, true);
   </script>
   <script>
     document.addEventListener('click', event => {

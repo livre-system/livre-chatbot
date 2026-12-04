@@ -3326,7 +3326,6 @@ function initApp() {
   const overlay = document.getElementById('sidebar-overlay');
   if (hamburger) {
     hamburger.addEventListener('click', () => {
-      if (window.__livreInlineSidebar) return;
       const sidebar = document.getElementById('sidebar');
       const narrowViewport = window.innerWidth <= 900;
       if (narrowViewport) {
