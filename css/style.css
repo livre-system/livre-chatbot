@@ -4571,8 +4571,15 @@ html[data-theme="dark"] {
     #app #sidebar.sidebar--open #main-navigation { display: grid !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
     #app #sidebar.sidebar--open .mobile-sidebar-actions { display: grid !important; }
     #app #sidebar.sidebar--open .mobile-sidebar-actions button { pointer-events: auto !important; }
-    #app #main { display: block !important; width: 100% !important; min-width: 0 !important; }
-    #app #main-header, #app #content { width: 100% !important; min-width: 0 !important; }
+    #app #main { display: block !important; width: 100% !important; min-width: 0 !important; margin: 0 !important; }
+    #app #main-header { width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; }
+    #app #content { display: block !important; width: 100% !important; min-width: 0 !important; margin: 0 !important; padding: 10px 8px 24px !important; box-sizing: border-box !important; overflow-x: hidden !important; }
+    #app #crm-dashboard { width: 100% !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; box-sizing: border-box !important; }
+    #app #operational-view { display: block !important; width: 100% !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; padding: 10px 4px 24px !important; box-sizing: border-box !important; }
+    #app .operational-kpis { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important; width: 100% !important; min-width: 0 !important; gap: 6px !important; }
+    #app .operational-kpi { min-width: 0 !important; width: auto !important; padding: 9px !important; }
+    #app .operational-section { width: 100% !important; min-width: 0 !important; max-width: none !important; box-sizing: border-box !important; }
+    #app .operational-drivers table { width: 100% !important; min-width: 0 !important; display: block !important; overflow-x: auto !important; }
     }
 @media (max-width: 900px) {
   #composer .input-wrapper { grid-template-columns: minmax(0,1fr) 46px auto !important; }
@@ -4587,6 +4594,13 @@ html[data-theme="dark"] {
   #app #sidebar.sidebar--open #main-navigation { display: grid !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
   #app #sidebar.sidebar--open .mobile-sidebar-actions { display: grid !important; }
   #app #sidebar.sidebar--open .mobile-sidebar-actions button { pointer-events: auto !important; }
-  #app #main { display: block !important; width: 100% !important; min-width: 0 !important; }
-  #app #main-header, #app #content { width: 100% !important; min-width: 0 !important; }
+  #app #main { display: block !important; width: 100% !important; min-width: 0 !important; margin: 0 !important; }
+  #app #main-header { width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; }
+  #app #content { display: block !important; width: 100% !important; min-width: 0 !important; margin: 0 !important; padding: 10px 8px 24px !important; box-sizing: border-box !important; overflow-x: hidden !important; }
+  #app #crm-dashboard { width: 100% !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; box-sizing: border-box !important; }
+  #app #operational-view { display: block !important; width: 100% !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; padding: 10px 4px 24px !important; box-sizing: border-box !important; }
+  #app .operational-kpis { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important; width: 100% !important; min-width: 0 !important; gap: 6px !important; }
+  #app .operational-kpi { min-width: 0 !important; width: auto !important; padding: 9px !important; }
+  #app .operational-section { width: 100% !important; min-width: 0 !important; max-width: none !important; box-sizing: border-box !important; }
+  #app .operational-drivers table { width: 100% !important; min-width: 0 !important; display: block !important; overflow-x: auto !important; }
 }
