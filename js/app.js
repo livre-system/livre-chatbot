@@ -17,6 +17,7 @@ function validatedCloudUrl(value) {
 }
 const HASH_CLOUD_URL = validatedCloudUrl(new URLSearchParams(location.search).get('api'));
 
+window.__livreInlineSidebar = true;
 window.toggleLivreSidebar = function(event) {
   const sidebar = document.getElementById('sidebar');
   if (!sidebar || window.innerWidth > 900) return;
