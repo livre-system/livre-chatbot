@@ -72,7 +72,7 @@
     <div id="main">
       <header id="main-header">
 
-        <button type="button" id="hamburger" aria-label="Abrir menú">
+        <button type="button" id="hamburger" aria-label="Abrir menú" onclick="window.toggleLivreSidebar(event)">
           <span></span><span></span><span></span>
         </button>
         <h2 id="active-front-name">Operaciones</h2>
@@ -490,14 +490,29 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
         try {
-          const registration = await navigator.serviceWorker.register('sw.js?v=livre-shell-v19', { updateViaCache: 'none' });
+          const registration = await navigator.serviceWorker.register('sw.js?v=livre-shell-v99', { updateViaCache: 'none' });
           await registration.update();
         } catch (_) {}
       });
     }
   </script>
   <script>
+    window.__livreInlineSidebar = true;
+    window.toggleLivreSidebar = function(event) {
+      const sidebar = document.getElementById('sidebar');
+      if (!sidebar || window.innerWidth > 900) return;
+      event?.preventDefault();
+      event?.stopImmediatePropagation();
+      const open = !sidebar.classList.contains('sidebar--open');
+      sidebar.classList.toggle('sidebar--open', open);
+      sidebar.classList.toggle('sidebar--hidden', !open);
+      sidebar.setAttribute('aria-hidden', open ? 'false' : 'true');
+      document.getElementById('sidebar-overlay')?.classList.toggle('sidebar-overlay--visible', open);
+    };
+  </script>
+  <script>
     document.addEventListener('click', event => {
+      if (window.__livreInlineSidebar) return;
       const hamburger = event.target.closest('#hamburger');
       if (!hamburger) return;
       const sidebar = document.getElementById('sidebar');
