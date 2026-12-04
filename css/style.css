@@ -4565,12 +4565,13 @@ html[data-theme="dark"] {
   .operational-feed-toolbar > input { min-width: 0 !important; width: 100% !important; flex-basis: 100% !important; }
   /* Compact mobile/tablet shell: responsive breakpoint must follow viewport, not device UA. */
   #app { display: block !important; width: 100% !important; min-width: 0 !important; overflow-x: hidden !important; }
-  #app #sidebar { display: none !important; width: 0 !important; min-width: 0 !important; }
-  #app #main { display: block !important; width: 100% !important; min-width: 0 !important; margin: 0 !important; }
-  #app #content { display: block !important; width: 100% !important; min-width: 0 !important; margin: 0 !important; padding: 12px 8px 24px !important; box-sizing: border-box !important; }
-  #app #operational-view:not([hidden]) { display: block !important; width: 100% !important; max-width: none !important; margin: 0 !important; padding: 12px 8px 24px !important; box-sizing: border-box !important; }
-  #app .operational-kpis { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important; width: 100% !important; }
-  #app .operational-section { width: 100% !important; max-width: none !important; box-sizing: border-box !important; }
+  /* Narrow desktop: keep sidebar usable when explicitly opened. */
+  #app #sidebar { display: none !important; }
+  #app #sidebar.sidebar--open { display: flex !important; width: min(300px, 86vw) !important; min-width: 0 !important; visibility: visible !important; pointer-events: auto !important; z-index: 3000 !important; overflow-y: auto !important; }
+  #app #sidebar.sidebar--open #main-navigation { display: grid !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+  #app #sidebar.sidebar--open .mobile-sidebar-actions { display: grid !important; }
+  #app #main { width: 100% !important; }
+  #app #main-header { width: 100% !important; }
 }
 @media (max-width: 900px) {
   #composer .input-wrapper { grid-template-columns: minmax(0,1fr) 46px auto !important; }
