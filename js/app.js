@@ -3534,6 +3534,7 @@ function showTravelHistory() {
   setChatWorkspaceVisible(false);
   document.getElementById('travel-form-view').hidden = true; document.getElementById('crm-dashboard').hidden = true; document.getElementById('travel-history-view').hidden = false; document.getElementById('message-list').hidden = true; document.getElementById('composer').hidden = true; crmVisible = false; loadTravelHistory();
 }
+window.showTravelHistory = showTravelHistory;
 function initThemeToggle() {
   const button = document.getElementById('theme-toggle');
   const meta = document.querySelector('meta[name="theme-color"]');
