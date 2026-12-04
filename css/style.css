@@ -4588,21 +4588,30 @@ html[data-theme="dark"] {
   #livi-composer-button img { width: 34px; height: 34px; }
 }
 
-/* Final narrow-window sidebar behavior: applies to Brave reduced windows too. */
+/* Final narrow-window sidebar behavior and mobile theme contrast. */
 @media (max-width: 900px) {
-  #app #sidebar { display: flex !important; position: fixed !important; left: 0 !important; top: 0 !important; transform: translate3d(-105%,0,0) !important; width: min(300px,86vw) !important; height: 100dvh !important; visibility: hidden !important; pointer-events: none !important; z-index: 3000 !important; overflow-y: auto !important; }
-  #app #sidebar.sidebar--open { transform: translate3d(0,0,0) !important; visibility: visible !important; pointer-events: auto !important; }
-  #app #sidebar.sidebar--open { transform: translate3d(0,0,0) !important; visibility: visible !important; pointer-events: auto !important; }
-  #app #sidebar.sidebar--open #main-navigation { display: grid !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
-  #app #sidebar.sidebar--open .mobile-sidebar-actions { display: grid !important; }
-  #app #sidebar.sidebar--open .mobile-sidebar-actions button { pointer-events: auto !important; }
-  #app #main { display: block !important; width: 100% !important; min-width: 0 !important; margin: 0 !important; }
-  #app #main-header { width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; }
-  #app #content { display: block !important; width: 100% !important; min-width: 0 !important; margin: 0 !important; padding: 10px 8px 24px !important; box-sizing: border-box !important; overflow-x: hidden !important; }
-  #app #crm-dashboard { width: 100% !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; box-sizing: border-box !important; }
-  #app #operational-view { display: block !important; width: 100% !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; padding: 10px 4px 24px !important; box-sizing: border-box !important; }
-  #app .operational-kpis { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important; width: 100% !important; min-width: 0 !important; gap: 6px !important; }
-  #app .operational-kpi { min-width: 0 !important; width: auto !important; padding: 9px !important; }
-  #app .operational-section { width: 100% !important; min-width: 0 !important; max-width: none !important; box-sizing: border-box !important; }
-  #app .operational-drivers table { width: 100% !important; min-width: 0 !important; display: block !important; overflow-x: auto !important; }
+  #app #sidebar { display:flex !important; position:fixed !important; left:0 !important; top:0 !important; transform:translate3d(-105%,0,0) !important; width:min(300px,86vw) !important; height:100dvh !important; visibility:hidden !important; pointer-events:none !important; z-index:3000 !important; overflow-y:auto !important; }
+  #app #sidebar.sidebar--open { transform:translate3d(0,0,0) !important; visibility:visible !important; pointer-events:auto !important; }
+  #app #sidebar.sidebar--open #main-navigation { display:grid !important; visibility:visible !important; opacity:1 !important; pointer-events:auto !important; }
+  #app #sidebar.sidebar--open .mobile-sidebar-actions { display:grid !important; }
+  #app #sidebar.sidebar--open .mobile-sidebar-actions button { pointer-events:auto !important; }
+  #app #main { display:block !important; width:100% !important; min-width:0 !important; margin:0 !important; }
+  #app #main-header { width:100% !important; min-width:0 !important; box-sizing:border-box !important; }
+  #app #content { display:block !important; width:100% !important; min-width:0 !important; margin:0 !important; padding:10px 8px 24px !important; box-sizing:border-box !important; overflow-x:hidden !important; }
+  #app #crm-dashboard, #app #operational-view { width:100% !important; min-width:0 !important; max-width:none !important; margin:0 !important; box-sizing:border-box !important; }
+  #app .operational-kpis { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; width:100% !important; min-width:0 !important; gap:6px !important; }
+  #app .operational-kpi { min-width:0 !important; width:auto !important; padding:9px !important; }
+  #app .operational-section { width:100% !important; min-width:0 !important; max-width:none !important; box-sizing:border-box !important; }
+  #app .operational-drivers table { width:100% !important; min-width:0 !important; display:block !important; overflow-x:auto !important; }
+  html:not([data-theme="dark"]) #app #sidebar { background:#fff !important; color:#262a32 !important; }
+  html:not([data-theme="dark"]) #app #sidebar .main-nav-item,
+  html:not([data-theme="dark"]) #app #sidebar #sidebar-settings,
+  html:not([data-theme="dark"]) #app #sidebar #sidebar-logout { background:#fff !important; color:#262a32 !important; border-color:#d8dce3 !important; }
+  html:not([data-theme="dark"]) #app #sidebar .main-nav-item:hover,
+  html:not([data-theme="dark"]) #app #sidebar .main-nav-item--active { color:#b60036 !important; background:#ffe6ee !important; }
+  html:not([data-theme="dark"]) #app #sidebar .mobile-sidebar-actions button { background:#f3f5f8 !important; color:#262a32 !important; border-color:#d8dce3 !important; }
+  html[data-theme="dark"] #app #sidebar .main-nav-item,
+  html[data-theme="dark"] #app #sidebar #sidebar-settings,
+  html[data-theme="dark"] #app #sidebar #sidebar-logout { color:#f5f7fa !important; }
 }
+
