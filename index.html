@@ -485,7 +485,7 @@
   
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="js/app.js?v=livi-operational-intel-20261204-38"></script>
+<script src="js/app.js?v=livi-operational-intel-20261204-39"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
@@ -503,11 +503,10 @@
       if (!sidebar || window.innerWidth > 900) return;
       event?.preventDefault();
       event?.stopImmediatePropagation();
-      const open = !sidebar.classList.contains('sidebar--open');
-      sidebar.classList.toggle('sidebar--open', open);
-      sidebar.classList.toggle('sidebar--hidden', !open);
-      sidebar.setAttribute('aria-hidden', open ? 'false' : 'true');
-      document.getElementById('sidebar-overlay')?.classList.toggle('sidebar-overlay--visible', open);
+      sidebar.classList.add('sidebar--open');
+      sidebar.classList.remove('sidebar--hidden');
+      sidebar.setAttribute('aria-hidden', 'false');
+      document.getElementById('sidebar-overlay')?.classList.add('sidebar-overlay--visible');
     };
   </script>
   <script>
@@ -519,11 +518,10 @@
       if (!sidebar || window.innerWidth > 900) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      const open = !sidebar.classList.contains('sidebar--open');
-      sidebar.classList.toggle('sidebar--open', open);
-      sidebar.classList.toggle('sidebar--hidden', !open);
-      sidebar.setAttribute('aria-hidden', open ? 'false' : 'true');
-      document.getElementById('sidebar-overlay')?.classList.toggle('sidebar-overlay--visible', open);
+      sidebar.classList.add('sidebar--open');
+      sidebar.classList.remove('sidebar--hidden');
+      sidebar.setAttribute('aria-hidden', 'false');
+      document.getElementById('sidebar-overlay')?.classList.add('sidebar-overlay--visible');
     }, true);
   </script>
   <script>

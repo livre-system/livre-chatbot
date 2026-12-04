@@ -23,11 +23,11 @@ window.toggleLivreSidebar = function(event) {
   if (!sidebar || window.innerWidth > 900) return;
   event?.preventDefault();
   event?.stopImmediatePropagation();
-  const open = !sidebar.classList.contains('sidebar--open');
-  sidebar.classList.toggle('sidebar--open', open);
-  sidebar.classList.toggle('sidebar--hidden', !open);
-  sidebar.setAttribute('aria-hidden', open ? 'false' : 'true');
-  document.getElementById('sidebar-overlay')?.classList.toggle('sidebar-overlay--visible', open);
+  const open = true;
+  sidebar.classList.add('sidebar--open');
+  sidebar.classList.remove('sidebar--hidden');
+  sidebar.setAttribute('aria-hidden', 'false');
+  document.getElementById('sidebar-overlay')?.classList.add('sidebar-overlay--visible');
 };
 
 async function apiCrm(path, options = {}) {
