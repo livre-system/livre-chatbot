@@ -3749,14 +3749,14 @@ document.addEventListener('DOMContentLoaded', () => {
       mobileActions.style.setProperty('margin', desktop ? '0 0 0 auto' : '8px 0 12px', 'important');
       [...mobileActions.querySelectorAll('button')].forEach((button, index) => {
         button.style.setProperty('width', desktop ? 'auto' : '100%', 'important');
-        button.style.setProperty('min-height', desktop ? '34px' : '40px', 'important');
-        button.style.setProperty('padding', desktop ? '7px 11px' : '8px 6px', 'important');
-        button.style.setProperty('border', desktop ? '1px solid #ff0a46' : '1px solid var(--border)', 'important');
-        button.style.setProperty('border-radius', desktop ? '8px' : '10px', 'important');
-        button.style.setProperty('background', desktop ? '#fff' : '#242832', 'important');
-        button.style.setProperty('color', desktop ? '#20242b' : '#f5f7fa', 'important');
-        button.style.setProperty('font-size', desktop ? '.72rem' : '.68rem', 'important');
-        button.style.setProperty('font-weight', desktop ? '700' : '600', 'important');
+        button.style.setProperty('min-height', desktop ? '40px' : '40px', 'important');
+        button.style.setProperty('padding', desktop ? '8px 12px' : '8px 6px', 'important');
+        button.style.setProperty('border', '1px solid var(--border)', 'important');
+        button.style.setProperty('border-radius', '10px', 'important');
+        button.style.setProperty('background', '#242832', 'important');
+        button.style.setProperty('color', '#f5f7fa', 'important');
+        button.style.setProperty('font-size', '.68rem', 'important');
+        button.style.setProperty('font-weight', '600', 'important');
         button.style.setProperty('grid-column', desktop || index > 0 ? 'auto' : '1 / -1', 'important');
       });
       mobileActions.setAttribute('aria-label', 'Acciones rápidas');
