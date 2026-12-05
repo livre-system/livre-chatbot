@@ -3742,7 +3742,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const target = desktop ? document.getElementById('main-header') : document.getElementById('sidebar');
       if (!target || mobileActions.parentElement === target) return;
       mobileActions.classList.toggle('desktop-quick-actions', desktop);
-      mobileActions.style.setProperty('display', 'grid', 'important');
+      mobileActions.hidden = false;
+      mobileActions.style.setProperty('display', desktop ? 'grid' : 'grid', 'important');
       mobileActions.style.setProperty('grid-template-columns', desktop ? 'auto auto auto' : '1fr 1fr', 'important');
       mobileActions.style.setProperty('gap', desktop ? '8px' : '6px', 'important');
       mobileActions.style.setProperty('width', desktop ? 'max-content' : '100%', 'important');
