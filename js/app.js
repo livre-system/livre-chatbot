@@ -3764,6 +3764,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     relocateQuickActions();
     window.matchMedia('(min-width: 901px)').addEventListener('change', relocateQuickActions);
+    window.addEventListener('resize', relocateQuickActions);
+    setTimeout(relocateQuickActions, 100);
     mobileActions.querySelector('.mobile-dashboard-refresh-btn')?.addEventListener('click', () => window.location.reload());
     mobileActions.querySelector('.mobile-travel-history-btn')?.addEventListener('click', () => {
       try { showTravelHistory(); } catch (_) {
