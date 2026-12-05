@@ -3742,7 +3742,23 @@ document.addEventListener('DOMContentLoaded', () => {
       const target = desktop ? document.getElementById('main-header') : document.getElementById('sidebar');
       if (!target || mobileActions.parentElement === target) return;
       mobileActions.classList.toggle('desktop-quick-actions', desktop);
-      mobileActions.style.setProperty('display', desktop ? 'grid' : 'grid', 'important');
+      mobileActions.style.setProperty('display', 'grid', 'important');
+      mobileActions.style.setProperty('grid-template-columns', desktop ? 'auto auto auto' : '1fr 1fr', 'important');
+      mobileActions.style.setProperty('gap', desktop ? '8px' : '6px', 'important');
+      mobileActions.style.setProperty('width', desktop ? 'max-content' : '100%', 'important');
+      mobileActions.style.setProperty('margin', desktop ? '0 0 0 auto' : '8px 0 12px', 'important');
+      [...mobileActions.querySelectorAll('button')].forEach((button, index) => {
+        button.style.setProperty('width', desktop ? 'auto' : '100%', 'important');
+        button.style.setProperty('min-height', desktop ? '34px' : '40px', 'important');
+        button.style.setProperty('padding', desktop ? '7px 11px' : '8px 6px', 'important');
+        button.style.setProperty('border', desktop ? '1px solid #ff0a46' : '1px solid var(--border)', 'important');
+        button.style.setProperty('border-radius', desktop ? '8px' : '10px', 'important');
+        button.style.setProperty('background', desktop ? '#fff' : '#242832', 'important');
+        button.style.setProperty('color', desktop ? '#20242b' : '#f5f7fa', 'important');
+        button.style.setProperty('font-size', desktop ? '.72rem' : '.68rem', 'important');
+        button.style.setProperty('font-weight', desktop ? '700' : '600', 'important');
+        button.style.setProperty('grid-column', desktop || index > 0 ? 'auto' : '1 / -1', 'important');
+      });
       mobileActions.setAttribute('aria-label', 'Acciones rápidas');
       target.insertBefore(mobileActions, desktop ? target.querySelector('.header-actions') : target.querySelector('#main-navigation'));
     };
