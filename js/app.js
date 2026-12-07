@@ -543,6 +543,7 @@ function bindCrmLifecycleRefresh() {
 }
 
 function showMapViewer() {
+  resetDashboardViews();
   hideTravelHistory();
   crmVisible = true;
   setChatWorkspaceVisible(false);
@@ -1291,8 +1292,16 @@ function showAgencyCommissions() {
   loadAgencyCommissions();
 }
 
+function resetDashboardViews() {
+  document.querySelectorAll('#crm-dashboard > *').forEach(node => { node.hidden = true; node.style.removeProperty('display'); });
+  document.getElementById('crm-dashboard').hidden = false;
+  document.getElementById('message-list').hidden = true;
+  document.getElementById('composer').hidden = true;
+  document.getElementById('travel-form-view').hidden = true;
+}
+
 function showCrm(resource) {
-  hideTravelHistory();
+  resetDashboardViews();
   crmVisible = true;
   document.body.classList.remove('chat-mode-active');
   setChatWorkspaceVisible(false);
