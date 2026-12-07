@@ -1402,6 +1402,7 @@ function showChat() {
     toggle.onclick = () => document.body.classList.toggle('mobile-inbox-open');
     chatPanel.prepend(toggle);
   }
+  document.body.classList.remove('mobile-inbox-open');
   document.getElementById('travel-form-view').hidden = true;
   document.getElementById('crm-dashboard').hidden = true;
   document.getElementById('message-list').hidden = false;
