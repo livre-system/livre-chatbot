@@ -4617,7 +4617,11 @@ html[data-theme="dark"] {
   html:not([data-theme="dark"]) #app #sidebar .main-nav-item:hover,html:not([data-theme="dark"]) #app #sidebar .main-nav-item--active { color:#b60036 !important; background:#ffe6ee !important; }
   html:not([data-theme="dark"]) #app #sidebar .mobile-sidebar-actions button { background:#f3f5f8 !important; color:#262a32 !important; border-color:#d8dce3 !important; }
   body.chat-mode-active #app > #main > #content { height:100% !important; min-height:0 !important; overflow:hidden !important; }
-  body.chat-mode-active #app > #main > #content > #chat-workspace { display:grid !important; grid-template-rows:minmax(0,auto) minmax(0,1fr) auto !important; height:calc(100dvh - 70px) !important; min-height:0 !important; overflow:hidden !important; }
+  body.chat-mode-active #app > #main > #content > #chat-workspace { display:grid !important; grid-template-columns:100% !important; grid-template-rows:auto minmax(0,1fr) auto !important; }
+  body.chat-mode-active #chat-history { grid-column:1 !important; grid-row:1 !important; }
+  body.chat-mode-active #chat-panel { grid-column:1 !important; grid-row:2 !important; }
+  body.chat-mode-active #composer { grid-column:1 !important; grid-row:3 !important; }
+
   body.chat-mode-active #chat-history { display:block !important; order:initial !important; width:100% !important; max-width:none !important; height:auto !important; max-height:30dvh !important; overflow-y:auto !important; border-right:0 !important; border-bottom:1px solid var(--border) !important; }
   body.chat-mode-active #chat-panel { order:initial !important; min-height:0 !important; height:100% !important; overflow:hidden !important; }
   body.chat-mode-active #message-list { min-height:0 !important; height:100% !important; max-height:none !important; overflow-y:auto !important; }
