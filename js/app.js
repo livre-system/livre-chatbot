@@ -547,6 +547,13 @@ function showMapViewer() {
   crmVisible = true;
   setChatWorkspaceVisible(false);
   crmMode = 'map';
+  const crm = document.getElementById('crm-dashboard');
+  const map = document.getElementById('map-view');
+  const operational = document.getElementById('operational-view');
+  if (crm) crm.hidden = false;
+  document.querySelectorAll('#crm-dashboard > [id$="-view"], #crm-dashboard > .crm-cards, #crm-dashboard > .crm-toolbar, #crm-dashboard > #crm-table-wrap').forEach(node => { node.hidden = true; });
+  if (map) { map.hidden = false; map.style.setProperty('display', 'grid', 'important'); }
+  if (operational) { operational.hidden = true; operational.style.setProperty('display', 'none', 'important'); }
   document.getElementById('crm-title').textContent = 'Visor de mapa';
   document.getElementById('crm-subtitle').textContent = 'Ubicación en tiempo real de la operación.';
   ['crm-cards', 'travel-management-view', 'driver-management-view', 'vehicle-management-view', 'owner-management-view', 'agency-commissions-view', 'tariff-view', 'operational-view', 'crm-toolbar', 'crm-table-wrap', 'passenger-chat-view', 'base-handie-view'].forEach(id => { const node = document.getElementById(id) || document.querySelector('.' + id); if (node) node.hidden = true; });
