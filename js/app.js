@@ -1393,6 +1393,15 @@ function hideCrm() {
 function showChat() {
   hideTravelHistory();
   setChatWorkspaceVisible(true);
+  const chatPanel = document.getElementById('chat-panel');
+  if (chatPanel && !document.getElementById('mobile-chat-toggle')) {
+    const toggle = document.createElement('button');
+    toggle.id = 'mobile-chat-toggle';
+    toggle.type = 'button';
+    toggle.textContent = 'Conversaciones';
+    toggle.onclick = () => document.body.classList.toggle('mobile-inbox-open');
+    chatPanel.prepend(toggle);
+  }
   document.getElementById('travel-form-view').hidden = true;
   document.getElementById('crm-dashboard').hidden = true;
   document.getElementById('message-list').hidden = false;
