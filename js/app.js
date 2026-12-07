@@ -2675,10 +2675,8 @@ function renderMessages(lastReply) {
   list.innerHTML = '';
 
   if (!messages.length) {
-    const p = document.createElement('p');
-    p.className = 'message-list-empty message-list-empty--centered';
-    p.textContent = 'Tus chats están cifrados de extremo a extremo.';
-    list.appendChild(p);
+    list.innerHTML = '<div class="livi-empty-state"><span class="livi-empty-kicker">LIVI IA</span><strong>¿Qué necesitás resolver?</strong><p>Escribí una consulta sobre viajes, conductores u operaciones.</p><div class="livi-suggestions"><button type="button" data-livi-prompt="¿Cuál fue el último viaje?">Último viaje</button><button type="button" data-livi-prompt="¿Qué viajes están pendientes?">Viajes pendientes</button></div></div>';
+    list.querySelectorAll('[data-livi-prompt]').forEach(button => button.addEventListener('click', () => { const input = document.getElementById('message-input'); if (input) { input.value = button.dataset.liviPrompt; input.focus(); } }));
     return;
   }
 
