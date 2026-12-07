@@ -517,7 +517,11 @@ async function loadMapViewer() {
 
 function setChatWorkspaceVisible(visible) {
   const workspace = document.getElementById('chat-workspace');
+  const messageList = document.getElementById('message-list');
+  const composer = document.getElementById('composer');
   if (workspace) workspace.hidden = !visible;
+  if (messageList) messageList.hidden = !visible;
+  if (composer) composer.hidden = !visible;
   document.body.classList.toggle('chat-mode-active', visible);
 }
 
