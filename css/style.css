@@ -4616,5 +4616,13 @@ html[data-theme="dark"] {
   html:not([data-theme="dark"]) #app #sidebar .main-nav-item,html:not([data-theme="dark"]) #app #sidebar #sidebar-settings,html:not([data-theme="dark"]) #app #sidebar #sidebar-logout { background:#fff !important; color:#262a32 !important; border-color:#d8dce3 !important; }
   html:not([data-theme="dark"]) #app #sidebar .main-nav-item:hover,html:not([data-theme="dark"]) #app #sidebar .main-nav-item--active { color:#b60036 !important; background:#ffe6ee !important; }
   html:not([data-theme="dark"]) #app #sidebar .mobile-sidebar-actions button { background:#f3f5f8 !important; color:#262a32 !important; border-color:#d8dce3 !important; }
+  html, body { height:auto !important; min-height:100% !important; overflow-y:auto !important; overflow-x:hidden !important; }
+  #app { height:auto !important; min-height:100dvh !important; overflow:visible !important; }
+  #app #main { height:auto !important; min-height:100dvh !important; overflow:visible !important; }
+  #app #content { height:auto !important; min-height:0 !important; overflow:visible !important; }
+  #app #crm-dashboard { height:auto !important; min-height:0 !important; max-height:none !important; overflow:visible !important; }
+  #app #operational-view { overflow:visible !important; }
+  #app #main-navigation { touch-action:pan-y !important; }
+  #app #main-navigation .main-nav-item { touch-action:manipulation !important; }
 }
 
