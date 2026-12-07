@@ -530,6 +530,7 @@ async function refreshVisibleCrm() {
       if (!document.activeElement?.closest('#tariff-form')) await loadTariff();
     } else if (crmMode === 'agency-commissions') await loadAgencyCommissions();
     else if (crmMode === 'owners') await loadVehicleOwners();
+    else if (crmMode === 'base-handie') await loadBaseHandie();
     else await loadCrmData();
   } finally {
     crmRefreshInFlight = false;
@@ -3946,7 +3947,7 @@ document.addEventListener('DOMContentLoaded', () => {
   bindCrmLifecycleRefresh();
   setInterval(() => {
     if (document.visibilityState === 'visible') void refreshVisibleCrm();
-    const handieVisible = false;
+    const handieVisible = crmMode === 'base-handie';
     if (handieVisible && document.visibilityState === 'visible') loadBaseHandie();
   }, 5000);
 });
