@@ -519,9 +519,9 @@ function setChatWorkspaceVisible(visible) {
   const workspace = document.getElementById('chat-workspace');
   const messageList = document.getElementById('message-list');
   const composer = document.getElementById('composer');
-  if (workspace) workspace.hidden = !visible;
-  if (messageList) messageList.hidden = !visible;
-  if (composer) composer.hidden = !visible;
+  if (workspace) { workspace.hidden = !visible; workspace.style.display = visible ? 'flex' : ''; }
+  if (messageList) { messageList.hidden = !visible; messageList.style.display = visible ? 'block' : ''; }
+  if (composer) { composer.hidden = !visible; composer.style.display = visible ? 'block' : ''; }
   document.body.classList.toggle('chat-mode-active', visible);
 }
 
