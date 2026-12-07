@@ -3818,10 +3818,8 @@ document.addEventListener('DOMContentLoaded', () => {
         showChat();
         document.getElementById('active-front-name').textContent = 'LIVI IA';
         document.getElementById('active-front-description').textContent = 'Asistente inteligente del dashboard.';
-        document.getElementById('livi-floating-panel')?.removeAttribute('hidden');
-        document.getElementById('livi-floating-panel')?.classList.add('is-open');
-        const liviButton = document.getElementById('livi-floating-button');
-        if (liviButton) liviButton.click();
+        document.getElementById('livi-floating-panel')?.setAttribute('hidden', '');
+        document.getElementById('livi-floating-panel')?.classList.remove('is-open');
       } else if (view === 'travels' || view === 'drivers' || view === 'vehicles' || view === 'passengers') {
         showCrm(view);
       } else if (view === 'agency-commissions') {
