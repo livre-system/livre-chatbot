@@ -23,11 +23,10 @@ window.toggleLivreSidebar = function(event) {
   if (!sidebar || window.innerWidth > 900) return;
   event?.preventDefault();
   event?.stopImmediatePropagation();
-  const open = true;
-  sidebar.classList.add('sidebar--open');
+  const isOpen = sidebar.classList.toggle('sidebar--open');
   sidebar.classList.remove('sidebar--hidden');
-  sidebar.setAttribute('aria-hidden', 'false');
-  document.getElementById('sidebar-overlay')?.classList.add('sidebar-overlay--visible');
+  sidebar.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+  document.getElementById('sidebar-overlay')?.classList.toggle('sidebar-overlay--visible', isOpen);
 };
 
 async function apiCrm(path, options = {}) {
@@ -3326,20 +3325,22 @@ function initApp() {
   const hamburger = document.getElementById('hamburger');
   const overlay = document.getElementById('sidebar-overlay');
   if (hamburger) {
-    hamburger.addEventListener('click', () => {
+    hamburger.onclick = event => {
+      event.preventDefault();
+      event.stopPropagation();
       const sidebar = document.getElementById('sidebar');
       const narrowViewport = window.innerWidth <= 900;
       if (narrowViewport) {
-        sidebar.classList.toggle('sidebar--open');
+        const isOpen = sidebar.classList.toggle('sidebar--open');
         sidebar.classList.remove('sidebar--hidden');
-        sidebar.setAttribute('aria-hidden', sidebar.classList.contains('sidebar--open') ? 'false' : 'true');
-        if (overlay) overlay.classList.toggle('sidebar-overlay--visible', sidebar.classList.contains('sidebar--open'));
+        sidebar.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+        if (overlay) overlay.classList.toggle('sidebar-overlay--visible', isOpen);
         return;
       }
       sidebar.classList.toggle('sidebar--hidden');
       sidebar.classList.remove('sidebar--open');
       sidebar.setAttribute('aria-hidden', sidebar.classList.contains('sidebar--hidden') ? 'true' : 'false');
-    });
+    };
   }
   if (overlay) overlay.addEventListener('click', closeSidebar);
 
@@ -3788,10 +3789,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const savedFont = localStorage.getItem('hash_font_size') || '18';
   document.documentElement.style.setProperty('--font-size-base', savedFont + 'px');
   document.querySelectorAll('#main-navigation .main-nav-item').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', event => {
       document.querySelectorAll('#main-navigation .main-nav-item').forEach(item => item.classList.remove('main-nav-item--active'));
       btn.classList.add('main-nav-item--active');
       const view = btn.dataset.view;
+      event.preventDefault();
       if (view === 'control') {
         showCrm('control');
       } else if (view === 'map-view') {
@@ -3816,6 +3818,7 @@ document.addEventListener('DOMContentLoaded', () => {
         showChat();
       }
       closeSidebar();
+      event.stopPropagation();
     });
   });
   document.getElementById('crm-back').addEventListener('click', showChat);
