@@ -2682,7 +2682,7 @@ function renderFrontList() {
     rename.onclick = () => openRenameModal(front);
     const remove = document.createElement('button');
     remove.type = 'button'; remove.className = 'chat-list-action chat-list-action--danger'; remove.textContent = '🗑'; remove.title = 'Eliminar conversación'; remove.setAttribute('aria-label', 'Eliminar conversación');
-    remove.onclick = async event => { event.preventDefault(); event.stopPropagation(); remove.disabled = true; try { await deleteFront(front.chat_id); document.getElementById('chat-history')?.classList.remove('chat-list-open'); } catch (error) { remove.disabled = false; setSyncStatus('error', 'No se pudo eliminar esta conversación.'); console.error('delete chat error:', error); } };
+    remove.onclick = async event => { event.preventDefault(); event.stopPropagation(); remove.disabled = true; try { await deleteFront(front.chat_id); } catch (error) { remove.disabled = false; setSyncStatus('error', 'No se pudo eliminar esta conversación.'); console.error('delete chat error:', error); } };
     actions.append(rename, remove);
     row.append(select, actions);
     list.appendChild(row);
