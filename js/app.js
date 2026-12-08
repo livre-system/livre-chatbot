@@ -3095,9 +3095,49 @@ function showCryptoModal() {
     };
   }
 }
+let liveLiviConversation = null;
+let liveLiviConnecting = false;
+
+async function toggleLiveLiviCall() {
+  const button = document.getElementById('header-livi-call');
+  if (!button || liveLiviConnecting) return;
+  if (liveLiviConversation) {
+    await liveLiviConversation.endSession();
+    liveLiviConversation = null;
+    button.classList.remove('is-active', 'is-connecting');
+    button.setAttribute('aria-label', 'Llamar a Livi');
+    return;
+  }
+  liveLiviConnecting = true;
+  button.classList.add('is-connecting');
+  button.setAttribute('aria-label', 'Conectando con Livi');
+  try {
+    const response = await fetch(HASH_CLOUD_URL + '/chat/voice-token', { headers: { Authorization: 'Bearer ' + getToken() } });
+    const token = await response.json();
+    if (!response.ok || !token.signed_url) throw new Error(token.detail || 'No se pudo iniciar la llamada');
+    const { Conversation } = await import('https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.33.0/+esm');
+    liveLiviConversation = await Conversation.startSession({
+      signedUrl: token.signed_url,
+      connectionType: 'websocket',
+      onConnect: () => { button.classList.remove('is-connecting'); button.classList.add('is-active'); button.setAttribute('aria-label', 'Finalizar llamada con Livi'); },
+      onDisconnect: () => { liveLiviConversation = null; button.classList.remove('is-active', 'is-connecting'); button.setAttribute('aria-label', 'Llamar a Livi'); },
+      onError: error => { console.error('Livi call error:', error); button.classList.remove('is-active', 'is-connecting'); },
+    });
+  } catch (error) {
+    console.error('Livi call start failed:', error);
+    button.classList.remove('is-active', 'is-connecting');
+    button.setAttribute('aria-label', 'Llamar a Livi');
+    setSyncStatus('error', error.message || 'No se pudo iniciar la llamada');
+  } finally {
+    liveLiviConnecting = false;
+  }
+}
+
 function initApp() {
   initMessageActions();
   initVoiceChat();
+  const headerLiviCall = document.getElementById('header-livi-call');
+  if (headerLiviCall) headerLiviCall.addEventListener('click', toggleLiveLiviCall);
   const liviFloatingButton = document.getElementById('livi-floating-button');
   function openLiviWorkspace() {
     const panel = document.getElementById('livi-floating-panel');

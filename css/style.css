@@ -486,6 +486,10 @@ body:not(.chat-mode-active) #chat-history { display: none !important; }
 }
 
 #header-livi-call:hover { background: transparent; transform: scale(1.08); }
+#header-livi-call.is-connecting { animation: livi-call-pulse .9s ease-in-out infinite; }
+#header-livi-call.is-active { animation: livi-call-active 1.2s ease-in-out infinite; }
+@keyframes livi-call-pulse { 50% { transform: scale(1.18); opacity:.55; } }
+@keyframes livi-call-active { 50% { transform: scale(1.12); filter: brightness(0) saturate(100%) invert(34%) sepia(87%) saturate(1381%) hue-rotate(92deg) brightness(104%) contrast(105%); } }
 
 /* ---------- Hamburger — tres líneas con contorno verde ---------- */
 
