@@ -458,39 +458,16 @@ body:not(.chat-mode-active) #chat-history { display: none !important; }
 .chat-list-empty { padding: 14px 6px; color: var(--text-faint); font-size: .78rem; line-height: 1.4; }
 #chat-panel { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 
-#main-header {
-  padding: 12px 20px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  position: relative;
-}
+#main-header { padding:12px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; position:relative; }
+#header-livi-call { position:static; transform:none; margin-left:10px; width:34px; height:34px; padding:0; border:0; background:transparent; font-size:1.25rem; cursor:pointer; filter:brightness(0) saturate(100%) invert(17%) sepia(99%) saturate(5665%) hue-rotate(337deg) brightness(89%) contrast(117%); }
+.header-actions { display:flex !important; align-items:center; gap:8px; margin-left:auto; }
 
-#header-livi-call {
-  position: absolute;
-  top: 50%;
-  right: 18px;
-  transform: translateY(-50%);
-  margin: 0;
-  width: auto;
-  height: auto;
-  padding: 2px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: inherit;
-  filter: brightness(0) saturate(100%) invert(17%) sepia(99%) saturate(5665%) hue-rotate(337deg) brightness(89%) contrast(117%);
-  font-size: 1.25rem;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: none;
-}
+#header-livi-call { position:static; transform:none; margin-left:10px; width:34px; height:34px; padding:0; border:0; background:transparent; font-size:1.25rem; cursor:pointer; filter:brightness(0) saturate(100%) invert(17%) sepia(99%) saturate(5665%) hue-rotate(337deg) brightness(89%) contrast(117%); }
 
-#header-livi-call:hover { background: transparent; transform: translateY(-50%) scale(1.08); }
-#main-header .header-actions + #header-livi-call { right:18px; }
-@media (min-width: 901px) {
-  #header-livi-call { right:18px; top:50%; }
-}
+#header-livi-call:hover { background:transparent; transform:scale(1.08); }
+#main-header .header-actions { display:flex !important; align-items:center; gap:8px; margin-left:auto; }
+#main-header #header-livi-call { position:static !important; transform:none !important; order:-1; margin:0 4px 0 0 !important; width:34px !important; height:34px !important; padding:0 !important; border:0 !important; background:transparent !important; font-size:1.25rem !important; cursor:pointer; filter:brightness(0) saturate(100%) invert(17%) sepia(99%) saturate(5665%) hue-rotate(337deg) brightness(89%) contrast(117%); }
+#main-header #header-livi-call:hover { background:transparent !important; transform:scale(1.08) !important; }
 #header-livi-call.is-connecting { animation: livi-call-pulse .9s ease-in-out infinite; }
 #header-livi-call.is-active { animation: livi-call-active 1.2s ease-in-out infinite; }
 @keyframes livi-call-pulse { 50% { transform: scale(1.18); opacity:.55; } }

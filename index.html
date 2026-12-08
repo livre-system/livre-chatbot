@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
   <script src="js/theme-init.js?v=light-default-20261118-01"></script>
   <link rel="stylesheet" href="css/livre-tokens.css">
-  <link rel="stylesheet" href="css/style.css?v=dashboard-release-20261206-39">
+  <link rel="stylesheet" href="css/style.css?v=dashboard-release-20261206-40">
 </head>
 <body>
 
@@ -78,9 +78,8 @@
         <h2 id="active-front-name">Operaciones</h2>
         <p id="active-front-description">Resumen actualizado de la operación.</p>
 
-        <button type="button" id="header-livi-call" aria-label="Llamar a Livi" title="Llamar a Livi">📞</button>
-        <div class="header-actions" aria-hidden="true" hidden>
-          <button type="button" id="dashboard-refresh-btn" title="Actualizar aplicación">↻ Actualizar</button>
+        <div class="header-actions" aria-hidden="false">
+          <button type="button" id="header-livi-call" aria-label="Llamar a Livi" title="Llamar a Livi">📞</button>
           <button type="button" id="travel-history-btn">↺ Histórico de viajes</button>
           <button type="button" id="theme-toggle" aria-pressed="false">☼ / ◐</button>
           <button type="button" id="neural-btn" aria-label="Ver red neural">⬡ Red neural</button>
@@ -491,7 +490,7 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
         try {
-          const registration = await navigator.serviceWorker.register('sw.js?v=livre-shell-v146', { updateViaCache: 'none' });
+          const registration = await navigator.serviceWorker.register('sw.js?v=livre-shell-v147', { updateViaCache: 'none' });
           await registration.update();
         } catch (_) {}
       });
