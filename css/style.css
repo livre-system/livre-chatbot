@@ -4700,7 +4700,10 @@ html[data-theme="dark"] {
   body.chat-mode-active #chat-history .chat-history-header { min-height:58px !important; padding:8px 14px !important; }
   body.chat-mode-active #chat-list { top:auto !important; bottom:100% !important; max-height:230px !important; }
   body.chat-mode-active #chat-history.chat-list-open #chat-list { display:block !important; }
-  body.chat-mode-active #message-list { flex:1 1 auto !important; min-height:0 !important; overflow-y:auto !important; }
-  body.chat-mode-active #composer { flex:0 0 auto !important; margin-top:auto !important; }
+  body.chat-mode-active #message-list { display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; flex:1 1 auto !important; width:100% !important; min-height:0 !important; height:auto !important; overflow-y:auto !important; }
+  body.chat-mode-active .livi-empty-state--live { flex:0 0 auto !important; width:calc(100% - 28px) !important; max-width:none !important; min-height:190px !important; margin:0 14px !important; }
+  body.chat-mode-active #composer { margin-top:0 !important; }
+  body.chat-mode-active #chat-history .chat-history-header { justify-content:flex-start !important; gap:8px !important; }
+  body.chat-mode-active #mobile-active-chat-name { flex:1 1 auto !important; }
 }
 
