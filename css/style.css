@@ -4691,5 +4691,14 @@ html[data-theme="dark"] {
   body.chat-mode-active #mobile-active-chat-name { font-size:.78rem !important; color:var(--text-dim) !important; }
   body.chat-mode-active #composer { padding:10px 12px 12px !important; }
   body.chat-mode-active #composer .input-wrapper { min-height:50px !important; }
+  /* Mobile: conversation first, history tray at the bottom. */
+  body.chat-mode-active #chat-workspace { display:flex !important; flex-direction:column !important; height:calc(100dvh - 89px) !important; min-height:0 !important; overflow:hidden !important; }
+  body.chat-mode-active #chat-panel { order:1 !important; display:flex !important; flex:1 1 auto !important; min-height:0 !important; height:auto !important; width:100% !important; flex-direction:column !important; overflow:hidden !important; }
+  body.chat-mode-active #chat-history { order:2 !important; flex:0 0 auto !important; width:100% !important; max-height:64px !important; overflow:visible !important; border-top:1px solid var(--border) !important; border-bottom:0 !important; }
+  body.chat-mode-active #chat-history .chat-history-header { min-height:58px !important; padding:8px 14px !important; }
+  body.chat-mode-active #chat-list { top:auto !important; bottom:100% !important; max-height:230px !important; }
+  body.chat-mode-active #chat-history.chat-list-open #chat-list { display:block !important; }
+  body.chat-mode-active #message-list { flex:1 1 auto !important; min-height:0 !important; overflow-y:auto !important; }
+  body.chat-mode-active #composer { flex:0 0 auto !important; margin-top:auto !important; }
 }
 
