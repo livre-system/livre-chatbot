@@ -3117,10 +3117,11 @@ function initApp() {
   const composerLiviButton = document.getElementById('livi-composer-button');
   if (composerLiviButton) composerLiviButton.addEventListener('click', async event => {
     event.preventDefault();
+    if (isRecording) { stopRecording(); return; }
     openLiviWorkspace();
     const state = document.getElementById('livi-floating-state');
     if (state) state.textContent = 'Conectando…';
-    if (!isRecording) await startRecording();
+    await startRecording();
   });
 
   document.querySelectorAll('.mode-btn').forEach(btn => {
@@ -4403,7 +4404,9 @@ async function startRecording() {
     isRecording = true;
     setState('Livi escuchando');
     const btn = document.getElementById('voice-btn');
+    const composerBtn = document.getElementById('livi-composer-button');
     if (btn) { btn.textContent = '⏹'; btn.style.color = '#b4ff00'; }
+    if (composerBtn) composerBtn.setAttribute('aria-label', 'Detener Livi');
   } catch (error) {
     setState('Micrófono bloqueado');
     setSyncStatus('error', error?.message || 'No se pudo acceder al micrófono.');
@@ -4416,8 +4419,9 @@ function stopRecording() {
     mediaRecorder.stop();
     isRecording = false;
     const btn = document.getElementById('voice-btn');
-    btn.textContent = '🎤';
-    btn.style.color = '';
+    const composerBtn = document.getElementById('livi-composer-button');
+    if (btn) { btn.textContent = '🎤'; btn.style.color = ''; }
+    if (composerBtn) composerBtn.setAttribute('aria-label', 'Hablar con Livi');
   }
 }
 
