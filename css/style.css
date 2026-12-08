@@ -4685,10 +4685,11 @@ html[data-theme="dark"] {
   body.chat-mode-active .livi-suggestions { display:flex !important; flex-wrap:wrap !important; gap:8px !important; }
   body.chat-mode-active .livi-suggestions button { border:1px solid rgba(232,0,61,.5) !important; border-radius:999px !important; padding:9px 12px !important; background:transparent !important; color:var(--text) !important; }
   /* Final mobile composition */
-  body.chat-mode-active #chat-workspace { display:flex !important; flex-direction:column !important; width:100% !important; max-width:none !important; height:calc(100dvh - 89px) !important; min-height:0 !important; overflow:hidden !important; }
-  body.chat-mode-active #chat-history { flex:0 0 auto !important; width:100% !important; height:auto !important; max-height:none !important; overflow:visible !important; }
-  body.chat-mode-active #chat-panel { display:flex !important; flex:1 1 auto !important; flex-direction:column !important; width:100% !important; height:auto !important; min-height:0 !important; overflow:hidden !important; }
-  body.chat-mode-active #message-list { flex:1 1 auto !important; width:100% !important; min-height:0 !important; height:auto !important; overflow-y:auto !important; }
-  body.chat-mode-active #composer { flex:0 0 auto !important; width:100% !important; margin-top:auto !important; }
+  body.chat-mode-active #message-list:empty { display:flex !important; align-items:center !important; justify-content:center !important; padding:20px 14px !important; }
+  body.chat-mode-active #message-list:empty::before { content:'LIVI IA\\A\\A¿En qué te ayudo?\\A\\AEscribí una consulta sobre viajes, conductores u operaciones.' !important; display:block !important; width:min(100%,320px) !important; box-sizing:border-box !important; padding:28px 20px !important; border:1px solid rgba(232,0,61,.35) !important; border-radius:20px !important; background:linear-gradient(145deg,rgba(232,0,61,.12),var(--graphite)) !important; color:var(--text-dim) !important; white-space:pre-line !important; text-align:center !important; line-height:1.55 !important; box-shadow:0 10px 30px rgba(0,0,0,.18) !important; }
+  body.chat-mode-active #chat-history .chat-history-header { padding:9px 14px !important; min-height:46px !important; box-sizing:border-box !important; }
+  body.chat-mode-active #mobile-active-chat-name { font-size:.78rem !important; color:var(--text-dim) !important; }
+  body.chat-mode-active #composer { padding:10px 12px 12px !important; }
+  body.chat-mode-active #composer .input-wrapper { min-height:50px !important; }
 }
 
