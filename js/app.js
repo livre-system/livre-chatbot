@@ -1406,7 +1406,9 @@ function showChat() {
     toggle.onclick = () => document.body.classList.toggle('mobile-inbox-open');
     chatPanel.prepend(toggle);
   }
-  document.body.classList.remove('mobile-inbox-open');
+  const chatHistory = document.getElementById('chat-history');
+  const chatHeader = chatHistory?.querySelector('.chat-history-header');
+  if (chatHeader && !chatHeader.dataset.bound) { chatHeader.dataset.bound = '1'; chatHeader.addEventListener('click', event => { if (event.target.closest('button')) return; chatHistory.classList.toggle('chat-list-open'); }); }
   document.getElementById('travel-form-view').hidden = true;
   document.getElementById('crm-dashboard').hidden = true;
   document.getElementById('message-list').hidden = false;
