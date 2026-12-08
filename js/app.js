@@ -3102,7 +3102,7 @@ async function toggleLiveLiviCall() {
   const button = document.getElementById('header-livi-call');
   if (!button || liveLiviConnecting) return;
   if (liveLiviConversation) {
-    await liveLiviConversation.endSession();
+    try { await liveLiviConversation.endSession(); } catch (error) { console.error('Livi call end failed:', error); }
     liveLiviConversation = null;
     button.classList.remove('is-active', 'is-connecting');
     button.setAttribute('aria-label', 'Llamar a Livi');
@@ -3112,20 +3112,21 @@ async function toggleLiveLiviCall() {
   button.classList.add('is-connecting');
   button.setAttribute('aria-label', 'Conectando con Livi');
   try {
-    const response = await fetch(HASH_CLOUD_URL + '/chat/voice-token', { headers: { Authorization: 'Bearer ' + getToken() } });
-    const token = await response.json();
-    if (!response.ok || !token.signed_url) throw new Error(token.detail || 'No se pudo iniciar la llamada');
+    const tokenResponse = await fetch(HASH_CLOUD_URL + '/chat/voice-token', { headers: { Authorization: 'Bearer ' + getToken() } });
+    const token = await tokenResponse.json();
+    if (!tokenResponse.ok || !token.signed_url) throw new Error(token.detail || `No se pudo iniciar la llamada (${tokenResponse.status})`);
     const { Conversation } = await import('https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.33.0/+esm');
-    liveLiviConversation = await Conversation.startSession({
+    const session = await Conversation.startSession({
       signedUrl: token.signed_url,
       connectionType: 'websocket',
-      onConnect: () => { button.classList.remove('is-connecting'); button.classList.add('is-active'); button.setAttribute('aria-label', 'Finalizar llamada con Livi'); },
-      onDisconnect: () => { liveLiviConversation = null; button.classList.remove('is-active', 'is-connecting'); button.setAttribute('aria-label', 'Llamar a Livi'); },
-      onError: error => { console.error('Livi call error:', error); button.classList.remove('is-active', 'is-connecting'); },
+      onConnect: () => { liveLiviConversation = session; button.classList.remove('is-connecting'); button.classList.add('is-active'); button.setAttribute('aria-label', 'Finalizar llamada con Livi'); },
+      onDisconnect: details => { console.info('Livi call disconnected', details); liveLiviConversation = null; button.classList.remove('is-active', 'is-connecting'); button.setAttribute('aria-label', 'Llamar a Livi'); },
+      onError: error => { console.error('Livi call error:', error); button.classList.remove('is-active', 'is-connecting'); setSyncStatus('error', 'La llamada de Livi se cerró.'); },
     });
+    liveLiviConversation = session;
   } catch (error) {
     console.error('Livi call start failed:', error);
-    button.classList.remove('is-active', 'is-connecting');
+    button.classList.remove('is-connecting', 'is-active');
     button.setAttribute('aria-label', 'Llamar a Livi');
     setSyncStatus('error', error.message || 'No se pudo iniciar la llamada');
   } finally {
