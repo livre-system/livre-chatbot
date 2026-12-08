@@ -2682,7 +2682,7 @@ function renderFrontList() {
     rename.onclick = () => openRenameModal(front);
     const remove = document.createElement('button');
     remove.type = 'button'; remove.className = 'chat-list-action chat-list-action--danger'; remove.textContent = '🗑'; remove.title = 'Eliminar conversación'; remove.setAttribute('aria-label', 'Eliminar conversación');
-    remove.onclick = () => confirmDeleteFront(front);
+    remove.onclick = event => { event.preventDefault(); event.stopPropagation(); confirmDeleteFront(front); };
     actions.append(rename, remove);
     row.append(select, actions);
     list.appendChild(row);
