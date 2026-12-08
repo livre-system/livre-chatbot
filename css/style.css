@@ -4707,7 +4707,7 @@ html[data-theme="dark"] {
   body.chat-mode-active #chat-history.chat-list-open #chat-list { display:block !important; }
   body.chat-mode-active #chat-workspace { position:relative !important; }
   body.chat-mode-active #message-list { padding-bottom:88px !important; box-sizing:border-box !important; }
-  body.chat-mode-active #composer { position:absolute !important; left:0 !important; right:0 !important; bottom:0 !important; z-index:20 !important; width:100% !important; box-sizing:border-box !important; }
+  body.chat-mode-active #composer { position:fixed !important; left:0 !important; right:0 !important; bottom:env(safe-area-inset-bottom, 0px) !important; z-index:3000 !important; width:100vw !important; box-sizing:border-box !important; }
 
   body.chat-mode-active #mobile-active-chat-name { flex:1 1 auto !important; }
 }
