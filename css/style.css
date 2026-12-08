@@ -4696,8 +4696,11 @@ html[data-theme="dark"] {
   /* Mobile: conversation first, history tray at the bottom. */
   body.chat-mode-active #chat-workspace { display:flex !important; flex-direction:column !important; height:calc(100dvh - 89px) !important; min-height:0 !important; overflow:hidden !important; }
   body.chat-mode-active #chat-panel { order:1 !important; display:flex !important; flex:1 1 auto !important; min-height:0 !important; height:auto !important; width:100% !important; flex-direction:column !important; overflow:hidden !important; }
-  body.chat-mode-active #chat-history { order:2 !important; flex:0 0 auto !important; width:100% !important; max-height:64px !important; overflow:visible !important; border-top:1px solid var(--border) !important; border-bottom:0 !important; }
-  body.chat-mode-active #chat-history .chat-history-header { min-height:58px !important; padding:8px 14px !important; }
+  body.chat-mode-active #chat-history { order:2 !important; flex:0 0 auto !important; width:100% !important; max-height:64px !important; overflow:visible !important; border-top:1px solid var(--border) !important; border-bottom:0 !important; padding:6px 12px !important; background:var(--black) !important; }
+  body.chat-mode-active #chat-history .chat-history-header { min-height:48px !important; padding:6px 10px !important; border:1px solid var(--border) !important; border-radius:14px !important; background:var(--graphite) !important; justify-content:flex-start !important; gap:8px !important; }
+  body.chat-mode-active #chat-history .chat-history-header > strong { display:none !important; }
+  body.chat-mode-active #mobile-active-chat-name { margin:0 8px !important; color:var(--text) !important; }
+  body.chat-mode-active #mobile-active-chat-name::before { content:'Chats · ' !important; color:var(--text-dim) !important; font-weight:500 !important; }
   body.chat-mode-active #chat-list { top:auto !important; bottom:100% !important; max-height:230px !important; }
   body.chat-mode-active #chat-history.chat-list-open #chat-list { display:block !important; }
   body.chat-mode-active #message-list { display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; flex:1 1 auto !important; width:100% !important; min-height:0 !important; height:auto !important; overflow-y:auto !important; }
