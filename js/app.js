@@ -519,7 +519,7 @@ function setChatWorkspaceVisible(visible) {
   const workspace = document.getElementById('chat-workspace');
   const messageList = document.getElementById('message-list');
   const composer = document.getElementById('composer');
-  if (workspace) { workspace.hidden = !visible; workspace.style.display = visible ? 'flex' : 'none'; }
+  if (workspace) { workspace.hidden = !visible; workspace.style.display = visible ? 'flex' : 'none'; workspace.dataset.view = visible ? 'livi' : 'inactive'; workspace.dataset.state = visible ? 'ready' : 'inactive'; }
   if (messageList) { messageList.hidden = !visible; messageList.style.display = visible ? 'block' : ''; }
   if (composer) { composer.hidden = !visible; composer.style.display = visible ? 'block' : ''; }
   document.body.classList.toggle('chat-mode-active', visible);
