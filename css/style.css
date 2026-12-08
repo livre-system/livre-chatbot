@@ -4730,3 +4730,19 @@ html[data-theme="dark"] {
   body.chat-mode-active #mobile-active-chat-name { flex:1 1 auto !important; }
 }
 
+
+/* Desktop: Livi call floats above the Livi button instead of living in the header. */
+@media (min-width: 801px) {
+  #main-header #header-livi-call,
+  .header-actions #header-livi-call {
+    position: fixed !important; right: 24px !important; bottom: 112px !important; top: auto !important; left: auto !important;
+    z-index: 1200; width: 56px !important; height: 56px !important; min-width: 56px !important;
+    margin: 0 !important; padding: 0 !important; border-radius: 50% !important;
+    display: inline-flex !important; align-items: center; justify-content: center;
+    background: var(--graphite, #1b1d22) !important; border: 1px solid var(--border, #333) !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,.35); font-size: 1.4rem !important; filter: none !important;
+    transform: none !important;
+  }
+  #main-header #header-livi-call:hover { transform: scale(1.06) !important; }
+  #header-livi-call.is-active { box-shadow: 0 0 0 4px rgba(120,255,160,.35), 0 8px 24px rgba(0,0,0,.35); }
+}
