@@ -4715,6 +4715,9 @@ html[data-theme="dark"] {
   body.chat-mode-active .chat-list-row { min-height:48px !important; border-radius:12px !important; background:transparent !important; }
   body.chat-mode-active .chat-list-row--active { background:rgba(232,0,61,.12) !important; border-color:rgba(232,0,61,.45) !important; }
   body.chat-mode-active .chat-list-select { min-height:46px !important; padding:10px 12px !important; font-size:.82rem !important; text-align:left !important; }
+  body.chat-mode-active .chat-list-actions { display:flex !important; opacity:1 !important; flex:0 0 auto !important; align-items:center !important; padding-right:4px !important; }
+  body.chat-mode-active .chat-list-actions .chat-list-action:not(.chat-list-action--danger) { display:none !important; }
+  body.chat-mode-active .chat-list-action--danger { display:flex !important; width:34px !important; height:34px !important; align-items:center !important; justify-content:center !important; color:#ff6b86 !important; font-size:.9rem !important; }
 
   body.chat-mode-active #mobile-active-chat-name { flex:1 1 auto !important; }
 }

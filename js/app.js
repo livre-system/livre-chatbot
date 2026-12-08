@@ -2681,7 +2681,7 @@ function renderFrontList() {
     rename.type = 'button'; rename.className = 'chat-list-action'; rename.textContent = 'Más opciones'; rename.title = 'Más opciones'; rename.setAttribute('aria-label', 'Más opciones');
     rename.onclick = () => openRenameModal(front);
     const remove = document.createElement('button');
-    remove.type = 'button'; remove.className = 'chat-list-action chat-list-action--danger'; remove.textContent = 'Eliminar'; remove.title = 'Eliminar'; remove.setAttribute('aria-label', 'Eliminar');
+    remove.type = 'button'; remove.className = 'chat-list-action chat-list-action--danger'; remove.textContent = '🗑'; remove.title = 'Eliminar conversación'; remove.setAttribute('aria-label', 'Eliminar conversación');
     remove.onclick = () => confirmDeleteFront(front);
     actions.append(rename, remove);
     row.append(select, actions);
