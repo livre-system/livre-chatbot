@@ -4697,7 +4697,9 @@ html[data-theme="dark"] {
   body.chat-mode-active #chat-workspace { display:flex !important; flex-direction:column !important; height:calc(100dvh - 89px) !important; min-height:0 !important; overflow:hidden !important; }
   body.chat-mode-active #chat-panel { order:1 !important; display:flex !important; flex:1 1 auto !important; min-height:0 !important; height:auto !important; width:100% !important; flex-direction:column !important; overflow:hidden !important; }
   body.chat-mode-active #chat-history { order:2 !important; flex:0 0 auto !important; width:100% !important; max-height:64px !important; overflow:visible !important; border-top:1px solid var(--border) !important; border-bottom:0 !important; padding:6px 12px !important; background:var(--black) !important; }
-  body.chat-mode-active #chat-history .chat-history-header { min-height:48px !important; padding:6px 10px !important; border:1px solid var(--border) !important; border-radius:14px !important; background:var(--graphite) !important; justify-content:flex-start !important; gap:8px !important; }
+  body.chat-mode-active #chat-history .chat-history-header { position:relative !important; display:flex !important; flex-wrap:nowrap !important; align-items:center !important; min-height:48px !important; padding:6px 92px 6px 10px !important; border:1px solid var(--border) !important; border-radius:14px !important; background:var(--graphite) !important; }
+  body.chat-mode-active #chat-history .chat-history-actions { position:absolute !important; top:6px !important; right:6px !important; width:auto !important; display:flex !important; }
+  body.chat-mode-active #chat-history .chat-history-actions #chat-new-button { min-height:32px !important; padding:6px 10px !important; }
   body.chat-mode-active #chat-history .chat-history-header > strong { display:none !important; }
   body.chat-mode-active #mobile-active-chat-name { margin:0 8px !important; color:var(--text) !important; }
   body.chat-mode-active #mobile-active-chat-name::before { content:'Chats · ' !important; color:var(--text-dim) !important; font-weight:500 !important; }
