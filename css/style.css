@@ -468,8 +468,9 @@ body:not(.chat-mode-active) #chat-history { display: none !important; }
 
 #header-livi-call {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 50%;
+  right: 18px;
+  transform: translateY(-50%);
   margin: 0;
   width: auto;
   height: auto;
@@ -485,7 +486,11 @@ body:not(.chat-mode-active) #chat-history { display: none !important; }
   box-shadow: none;
 }
 
-#header-livi-call:hover { background: transparent; transform: scale(1.08); }
+#header-livi-call:hover { background: transparent; transform: translateY(-50%) scale(1.08); }
+#main-header .header-actions + #header-livi-call { right:18px; }
+@media (min-width: 901px) {
+  #header-livi-call { right:18px; top:50%; }
+}
 #header-livi-call.is-connecting { animation: livi-call-pulse .9s ease-in-out infinite; }
 #header-livi-call.is-active { animation: livi-call-active 1.2s ease-in-out infinite; }
 @keyframes livi-call-pulse { 50% { transform: scale(1.18); opacity:.55; } }
