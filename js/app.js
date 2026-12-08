@@ -4397,7 +4397,8 @@ async function startRecording() {
     setState('Solicitando micrófono…');
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     audioChunks = [];
-    mediaRecorder = new MediaRecorder(stream);
+    const supportedMime = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm'].find(type => MediaRecorder.isTypeSupported?.(type));
+    mediaRecorder = supportedMime ? new MediaRecorder(stream, { mimeType: supportedMime }) : new MediaRecorder(stream);
     mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) audioChunks.push(e.data); };
     mediaRecorder.onstop = () => { stream.getTracks().forEach(t => t.stop()); sendVoiceMessage(); };
     mediaRecorder.start();
@@ -4427,9 +4428,11 @@ function stopRecording() {
 
 async function sendVoiceMessage() {
   if (!audioChunks.length) return;
-  const blob = new Blob(audioChunks, { type: 'audio/webm' });
+  const mimeType = mediaRecorder?.mimeType || 'audio/webm';
+  const extension = mimeType.includes('mp4') ? 'm4a' : 'webm';
+  const blob = new Blob(audioChunks, { type: mimeType });
   const formData = new FormData();
-  formData.append('audio', blob, 'audio.webm');
+  formData.append('audio', blob, `audio.${extension}`);
   if (activeChatId) formData.append('chat_id', activeChatId);
 
   const tempUser = { id: crypto.randomUUID(), role: 'user', message: '🎤 Procesando...', created_at: new Date().toISOString() };
@@ -4498,6 +4501,6 @@ async function sendVoiceMessage() {
   } catch (err) {
     messages = messages.filter(m => !m.loading);
     renderMessages();
-    setSyncStatus('error', 'No se pudo enviar el audio.');
+    setSyncStatus('error', err?.message || 'No se pudo enviar el audio.');
   }
 }
