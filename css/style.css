@@ -4708,6 +4708,10 @@ html[data-theme="dark"] {
   body.chat-mode-active #chat-workspace { position:relative !important; }
   body.chat-mode-active #message-list { padding-bottom:88px !important; box-sizing:border-box !important; }
   body.chat-mode-active #composer { position:fixed !important; left:0 !important; right:0 !important; bottom:env(safe-area-inset-bottom, 0px) !important; z-index:3000 !important; width:100vw !important; box-sizing:border-box !important; }
+  body.chat-mode-active #chat-list { left:8px !important; right:8px !important; bottom:calc(100% + 8px) !important; max-height:55dvh !important; padding:8px !important; border:1px solid var(--border) !important; border-radius:18px !important; background:var(--graphite) !important; box-shadow:0 18px 44px rgba(0,0,0,.5) !important; }
+  body.chat-mode-active .chat-list-row { min-height:48px !important; border-radius:12px !important; background:transparent !important; }
+  body.chat-mode-active .chat-list-row--active { background:rgba(232,0,61,.12) !important; border-color:rgba(232,0,61,.45) !important; }
+  body.chat-mode-active .chat-list-select { min-height:46px !important; padding:10px 12px !important; font-size:.82rem !important; text-align:left !important; }
 
   body.chat-mode-active #mobile-active-chat-name { flex:1 1 auto !important; }
 }
