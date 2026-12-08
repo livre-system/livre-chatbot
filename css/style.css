@@ -4682,5 +4682,11 @@ html[data-theme="dark"] {
   body.chat-mode-active .livi-empty-state p { max-width:280px !important; margin:8px 0 18px !important; color:var(--text-dim) !important; line-height:1.45 !important; }
   body.chat-mode-active .livi-suggestions { display:flex !important; flex-wrap:wrap !important; gap:8px !important; }
   body.chat-mode-active .livi-suggestions button { border:1px solid rgba(232,0,61,.5) !important; border-radius:999px !important; padding:9px 12px !important; background:transparent !important; color:var(--text) !important; }
+  /* Final mobile composition */
+  body.chat-mode-active #chat-workspace { display:flex !important; flex-direction:column !important; width:100% !important; max-width:none !important; height:calc(100dvh - 89px) !important; min-height:0 !important; overflow:hidden !important; }
+  body.chat-mode-active #chat-history { flex:0 0 auto !important; width:100% !important; height:auto !important; max-height:none !important; overflow:visible !important; }
+  body.chat-mode-active #chat-panel { display:flex !important; flex:1 1 auto !important; flex-direction:column !important; width:100% !important; height:auto !important; min-height:0 !important; overflow:hidden !important; }
+  body.chat-mode-active #message-list { flex:1 1 auto !important; width:100% !important; min-height:0 !important; height:auto !important; overflow-y:auto !important; }
+  body.chat-mode-active #composer { flex:0 0 auto !important; width:100% !important; margin-top:auto !important; }
 }
 
