@@ -3115,7 +3115,7 @@ async function toggleLiveLiviCall() {
     const tokenResponse = await fetch(HASH_CLOUD_URL + '/chat/voice-token', { headers: { Authorization: 'Bearer ' + getToken() } });
     const token = await tokenResponse.json();
     if (!tokenResponse.ok || !token.signed_url) throw new Error(token.detail || `No se pudo iniciar la llamada (${tokenResponse.status})`);
-    const { Conversation } = await import('https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.33.0/+esm');
+    const { Conversation } = await import('https://esm.sh/@elevenlabs/client@1.33.0');
     const session = await Conversation.startSession({
       signedUrl: token.signed_url,
       connectionType: 'websocket',
