@@ -2973,10 +2973,10 @@ function showUpgradeModal() {
     `;
     document.body.appendChild(modal);
     modal.addEventListener('click', (e) => { if (e.target === modal) modal.setAttribute('hidden', ''); });
-    document.getElementById('upgrade-modal-close').addEventListener('click', () => modal.setAttribute('hidden', ''));
+    document.getElementById('upgrade-modal-close')?.addEventListener('click', () => modal.setAttribute('hidden', ''));
 
     // Mercado Pago
-    document.getElementById('upgrade-btn-mp').addEventListener('click', async () => {
+    document.getElementById('upgrade-btn-mp')?.addEventListener('click', async () => {
       const btn = document.getElementById('upgrade-btn-mp');
       btn.disabled = true;
       btn.querySelector('span:last-child').textContent = '...';
@@ -2995,11 +2995,11 @@ function showUpgradeModal() {
     });
 
     // USDT — despliega wallet inline
-    document.getElementById('upgrade-btn-usdt').addEventListener('click', () => {
+    document.getElementById('upgrade-btn-usdt')?.addEventListener('click', () => {
       const panel = document.getElementById('upgrade-usdt-panel');
       panel.hasAttribute('hidden') ? panel.removeAttribute('hidden') : panel.setAttribute('hidden', '');
     });
-    document.getElementById('upgrade-usdt-copy').addEventListener('click', () => {
+    document.getElementById('upgrade-usdt-copy')?.addEventListener('click', () => {
       const btn = document.getElementById('upgrade-usdt-copy');
       fallbackCopy('TDPfrfpipHtENAANT2zkgLZNFmZE6MaJRw', null);
       btn.textContent = '✓';
@@ -3183,7 +3183,7 @@ function initApp() {
 
 
 
-  document.getElementById('chat-new-button').addEventListener('click', async (event) => {
+  document.getElementById('chat-new-button')?.addEventListener('click', async (event) => {
     const button = event.currentTarget;
     button.disabled = true;
     try {
@@ -3198,7 +3198,7 @@ function initApp() {
     }
   });
 
-  document.getElementById('chat-delete-all-button').addEventListener('click', async (event) => {
+  document.getElementById('chat-delete-all-button')?.addEventListener('click', async (event) => {
     if (!confirm('¿Eliminar todas las conversaciones de LIVI? Esta acción no se puede deshacer.')) return;
     const button = event.currentTarget;
     button.disabled = true;
@@ -3222,7 +3222,7 @@ function initApp() {
     }
   });
 
-  document.getElementById('message-submit').addEventListener('click', async () => {
+  document.getElementById('message-submit')?.addEventListener('click', async () => {
     const input = document.getElementById('message-input');
     const texto = input.value.trim();
     if (!texto) return;
@@ -3231,7 +3231,7 @@ function initApp() {
     await saveMessage(texto);
   });
 
-  document.getElementById('message-input').addEventListener('keydown', async (e) => {
+  document.getElementById('message-input')?.addEventListener('keydown', async (e) => {
     const isMobile = window.matchMedia('(pointer: coarse)').matches;
     if (e.key === 'Enter' && !e.shiftKey && !isMobile) {
       if (isSending) return;
@@ -3925,17 +3925,17 @@ document.addEventListener('DOMContentLoaded', () => {
       event.stopPropagation();
     });
   });
-  document.getElementById('crm-back').addEventListener('click', showChat);
-  document.getElementById('travel-history-btn').addEventListener('click', showTravelHistory);
-  document.getElementById('trip-timeline-close').addEventListener('click', () => { document.getElementById('trip-timeline-modal').hidden = true; });
-  document.getElementById('history-apply').addEventListener('click', loadTravelHistory);
-  document.getElementById('history-refresh').addEventListener('click', loadTravelHistory);
+  document.getElementById('crm-back')?.addEventListener('click', showChat);
+  document.getElementById('travel-history-btn')?.addEventListener('click', showTravelHistory);
+  document.getElementById('trip-timeline-close')?.addEventListener('click', () => { document.getElementById('trip-timeline-modal').hidden = true; });
+  document.getElementById('history-apply')?.addEventListener('click', loadTravelHistory);
+  document.getElementById('history-refresh')?.addEventListener('click', loadTravelHistory);
   ['history-date-from', 'history-date-to'].forEach(id => document.getElementById(id).addEventListener('change', updateTravelHistoryDateConstraints));
-  document.getElementById('history-state').addEventListener('change', loadTravelHistory);
-  document.getElementById('history-search').addEventListener('keydown', event => { if (event.key === 'Enter') loadTravelHistory(); });
+  document.getElementById('history-state')?.addEventListener('change', loadTravelHistory);
+  document.getElementById('history-search')?.addEventListener('keydown', event => { if (event.key === 'Enter') loadTravelHistory(); });
 
   document.getElementById('base-handie-refresh')?.addEventListener('click', loadBaseHandie);
-  document.getElementById('passenger-chat-refresh').addEventListener('click', loadPassengerChat);
+  document.getElementById('passenger-chat-refresh')?.addEventListener('click', loadPassengerChat);
   document.getElementById('base-handie-notifications')?.addEventListener('click', async event => {
     if (!('Notification' in window)) { event.currentTarget.textContent = 'Avisos no disponibles'; return; }
     const permission = await Notification.requestPermission();
@@ -3955,48 +3955,48 @@ document.addEventListener('DOMContentLoaded', () => {
       input.value = ''; await loadBaseHandie();
     } catch (error) { document.getElementById('base-handie-status').textContent = error.message; }
   });
-  document.getElementById('driver-new-button').addEventListener('click', openNewDriverModal);
-  document.getElementById('owner-new-button').addEventListener('click', () => openOwnerModal());
-  document.getElementById('new-owner-form').addEventListener('submit', saveVehicleOwner);
-  document.getElementById('client-new-button').addEventListener('click', openNewClientModal);
-  document.getElementById('new-client-form').addEventListener('submit', createManagedClient);
-  document.getElementById('new-client-cancel').addEventListener('click', closeNewClientModal);
-  document.getElementById('new-client-close').addEventListener('click', closeNewClientModal);
-  document.getElementById('new-client-modal').addEventListener('click', event => { if (event.target.id === 'new-client-modal') closeNewClientModal(); });
-  document.getElementById('new-owner-cancel').addEventListener('click', closeOwnerModal);
-  document.getElementById('new-owner-close').addEventListener('click', closeOwnerModal);
-  document.getElementById('new-owner-modal').addEventListener('click', event => { if (event.target.id === 'new-owner-modal') closeOwnerModal(); });
-  document.getElementById('new-owner-email-confirm').addEventListener('click', event => confirmManagedEmail('new-owner-email', 'VEHICLEOWNER', 'new-owner-status', event.currentTarget));
-  document.getElementById('owner-management-search').addEventListener('input', () => { ownerPage = 1; clearTimeout(crmSearchTimer); crmSearchTimer = setTimeout(loadVehicleOwners, 350); });
-  document.getElementById('crm-refresh').addEventListener('click', () => {
+  document.getElementById('driver-new-button')?.addEventListener('click', openNewDriverModal);
+  document.getElementById('owner-new-button')?.addEventListener('click', () => openOwnerModal());
+  document.getElementById('new-owner-form')?.addEventListener('submit', saveVehicleOwner);
+  document.getElementById('client-new-button')?.addEventListener('click', openNewClientModal);
+  document.getElementById('new-client-form')?.addEventListener('submit', createManagedClient);
+  document.getElementById('new-client-cancel')?.addEventListener('click', closeNewClientModal);
+  document.getElementById('new-client-close')?.addEventListener('click', closeNewClientModal);
+  document.getElementById('new-client-modal')?.addEventListener('click', event => { if (event.target.id === 'new-client-modal') closeNewClientModal(); });
+  document.getElementById('new-owner-cancel')?.addEventListener('click', closeOwnerModal);
+  document.getElementById('new-owner-close')?.addEventListener('click', closeOwnerModal);
+  document.getElementById('new-owner-modal')?.addEventListener('click', event => { if (event.target.id === 'new-owner-modal') closeOwnerModal(); });
+  document.getElementById('new-owner-email-confirm')?.addEventListener('click', event => confirmManagedEmail('new-owner-email', 'VEHICLEOWNER', 'new-owner-status', event.currentTarget));
+  document.getElementById('owner-management-search')?.addEventListener('input', () => { ownerPage = 1; clearTimeout(crmSearchTimer); crmSearchTimer = setTimeout(loadVehicleOwners, 350); });
+  document.getElementById('crm-refresh')?.addEventListener('click', () => {
     if (crmMode === 'map' || !document.getElementById('map-view').hidden) return loadMapViewer();
     if (!document.getElementById('owner-management-view').hidden) return loadVehicleOwners();
     if (!document.getElementById('agency-commissions-view').hidden) return loadAgencyCommissions();
     if (!document.getElementById('tariff-view').hidden) return loadTariff();
     return loadCrmData();
   });
-  document.getElementById('agency-commissions-apply').addEventListener('click', loadAgencyCommissions);
-  document.getElementById('agency-commissions-settle').addEventListener('click', settleAgencyCommissions);
-  document.getElementById('tariff-form').addEventListener('submit', saveTariff);
+  document.getElementById('agency-commissions-apply')?.addEventListener('click', loadAgencyCommissions);
+  document.getElementById('agency-commissions-settle')?.addEventListener('click', settleAgencyCommissions);
+  document.getElementById('tariff-form')?.addEventListener('submit', saveTariff);
   ['operational-driver-search'].forEach(id => {
     const control = document.getElementById(id);
     if (control) control.addEventListener('input', () => { if (operationalSnapshot) renderOperationalDashboard(operationalSnapshot); });
   });
-  document.getElementById('dashboard-refresh-btn').addEventListener('click', () => window.location.reload());
-  document.getElementById('sidebar-settings').addEventListener('click', () => document.getElementById('settings-modal').removeAttribute('hidden'));
-  document.getElementById('sidebar-logout').addEventListener('click', logout);
-  document.getElementById('travel-create-form').addEventListener('submit', createTravelFromForm);
-  document.getElementById('travel-cancel-button').addEventListener('click', cancelCreatedTravel);
-  document.getElementById('travel-programmed').addEventListener('change', toggleTravelSchedule);
-  document.getElementById('travel-origin').addEventListener('input', event => { geocodePoints.origin = null; refreshTravelMap('origin'); loadTravelSuggestions('origin', event.target.value); });
-  document.getElementById('travel-origin').addEventListener('change', () => applyTravelSuggestion('origin'));
-  document.getElementById('travel-destination').addEventListener('input', event => { geocodePoints.destination = null; refreshTravelMap('destination'); loadTravelSuggestions('destination', event.target.value); });
-  document.getElementById('travel-destination').addEventListener('change', () => applyTravelSuggestion('destination'));
-  document.getElementById('vehicle-photo-close').addEventListener('click', closeVehiclePhoto);
-  document.getElementById('vehicle-photo-modal').addEventListener('click', event => {
+  document.getElementById('dashboard-refresh-btn')?.addEventListener('click', () => window.location.reload());
+  document.getElementById('sidebar-settings')?.addEventListener('click', () => document.getElementById('settings-modal').removeAttribute('hidden'));
+  document.getElementById('sidebar-logout')?.addEventListener('click', logout);
+  document.getElementById('travel-create-form')?.addEventListener('submit', createTravelFromForm);
+  document.getElementById('travel-cancel-button')?.addEventListener('click', cancelCreatedTravel);
+  document.getElementById('travel-programmed')?.addEventListener('change', toggleTravelSchedule);
+  document.getElementById('travel-origin')?.addEventListener('input', event => { geocodePoints.origin = null; refreshTravelMap('origin'); loadTravelSuggestions('origin', event.target.value); });
+  document.getElementById('travel-origin')?.addEventListener('change', () => applyTravelSuggestion('origin'));
+  document.getElementById('travel-destination')?.addEventListener('input', event => { geocodePoints.destination = null; refreshTravelMap('destination'); loadTravelSuggestions('destination', event.target.value); });
+  document.getElementById('travel-destination')?.addEventListener('change', () => applyTravelSuggestion('destination'));
+  document.getElementById('vehicle-photo-close')?.addEventListener('click', closeVehiclePhoto);
+  document.getElementById('vehicle-photo-modal')?.addEventListener('click', event => {
     if (event.target.id === 'vehicle-photo-modal') closeVehiclePhoto();
   });
-  document.getElementById('crm-resource').addEventListener('change', () => {
+  document.getElementById('crm-resource')?.addEventListener('change', () => {
     crmOffset = 0;
     const resource = document.getElementById('crm-resource').value;
     travelStateFilter = resource === 'travels' ? TRAVEL_STATE_FILTERS[0] : '';
@@ -4015,23 +4015,23 @@ document.addEventListener('DOMContentLoaded', () => {
     crmOffset = 0;
     crmSearchTimer = setTimeout(loadCrmData, 350);
   };
-  document.getElementById('crm-search').addEventListener('input', reloadFromStart);
-  document.getElementById('travel-management-search').addEventListener('input', reloadFromStart);
-  document.getElementById('travel-management-date-from').addEventListener('change', reloadFromStart);
-  document.getElementById('travel-management-date').addEventListener('change', reloadFromStart);
+  document.getElementById('crm-search')?.addEventListener('input', reloadFromStart);
+  document.getElementById('travel-management-search')?.addEventListener('input', reloadFromStart);
+  document.getElementById('travel-management-date-from')?.addEventListener('change', reloadFromStart);
+  document.getElementById('travel-management-date')?.addEventListener('change', reloadFromStart);
   openDatePickerOnClick(document.getElementById('travel-management-date-from'));
   openDatePickerOnClick(document.getElementById('travel-management-date'));
-  document.getElementById('vehicle-management-search').addEventListener('input', reloadFromStart);
+  document.getElementById('vehicle-management-search')?.addEventListener('input', reloadFromStart);
   document.querySelector('.vehicle-new-button').addEventListener('click', openNewVehicleModal);
-  document.getElementById('new-vehicle-cancel').addEventListener('click', closeNewVehicleModal);
-  document.getElementById('new-vehicle-close').addEventListener('click', closeNewVehicleModal);
-  document.getElementById('new-vehicle-modal').addEventListener('click', event => { if (event.target.id === 'new-vehicle-modal') closeNewVehicleModal(); });
-  document.getElementById('new-vehicle-submit').addEventListener('click', createManagedVehicle);
-  document.getElementById('new-driver-form').addEventListener('submit', createManagedDriver);
-  document.getElementById('new-driver-cancel').addEventListener('click', closeNewDriverModal);
-  document.getElementById('new-driver-close').addEventListener('click', closeNewDriverModal);
-  document.getElementById('new-driver-modal').addEventListener('click', event => { if (event.target.id === 'new-driver-modal') closeNewDriverModal(); });
-  document.getElementById('new-driver-email-confirm').addEventListener('click', event => confirmManagedEmail('new-driver-email', 'DRIVER', 'new-driver-status', event.currentTarget));
+  document.getElementById('new-vehicle-cancel')?.addEventListener('click', closeNewVehicleModal);
+  document.getElementById('new-vehicle-close')?.addEventListener('click', closeNewVehicleModal);
+  document.getElementById('new-vehicle-modal')?.addEventListener('click', event => { if (event.target.id === 'new-vehicle-modal') closeNewVehicleModal(); });
+  document.getElementById('new-vehicle-submit')?.addEventListener('click', createManagedVehicle);
+  document.getElementById('new-driver-form')?.addEventListener('submit', createManagedDriver);
+  document.getElementById('new-driver-cancel')?.addEventListener('click', closeNewDriverModal);
+  document.getElementById('new-driver-close')?.addEventListener('click', closeNewDriverModal);
+  document.getElementById('new-driver-modal')?.addEventListener('click', event => { if (event.target.id === 'new-driver-modal') closeNewDriverModal(); });
+  document.getElementById('new-driver-email-confirm')?.addEventListener('click', event => confirmManagedEmail('new-driver-email', 'DRIVER', 'new-driver-status', event.currentTarget));
   document.querySelectorAll('#travel-management-view .travel-status-tabs button').forEach((button, index) => {
     button.addEventListener('click', () => {
       travelStateFilter = TRAVEL_STATE_FILTERS[index] || '';

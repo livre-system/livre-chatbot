@@ -37,6 +37,7 @@
   </div>
 
   <div id="app" hidden>
+    <button type="button" id="header-livi-call" aria-label="Llamar a Livi" title="Llamar a Livi">📞</button>
 
     <aside id="sidebar">
       <div id="app-title">
@@ -79,7 +80,6 @@
         <p id="active-front-description">Resumen actualizado de la operación.</p>
 
         <div class="header-actions" aria-hidden="false">
-          <button type="button" id="header-livi-call" aria-label="Llamar a Livi" title="Llamar a Livi">📞</button>
           <button type="button" id="travel-history-btn">↺ Histórico de viajes</button>
           <button type="button" id="theme-toggle" aria-pressed="false">☼ / ◐</button>
           <button type="button" id="neural-btn" aria-label="Ver red neural">⬡ Red neural</button>
@@ -486,28 +486,6 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script src="js/app.js?v=dashboard-release-20261206-37"></script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', async () => {
-        try {
-          const registration = await navigator.serviceWorker.register('sw.js?v=livre-shell-v147', { updateViaCache: 'none' });
-          await registration.update();
-        } catch (_) {}
-      });
-    }
-  </script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const mapButton = document.querySelector('#main-navigation [data-view="map-view"]');
-      if (!mapButton) return;
-      mapButton.onclick = event => {
-        event.preventDefault();
-        event.stopPropagation();
-        window.showLivreMapViewer?.();
-        document.getElementById('sidebar')?.classList.remove('sidebar--open');
-        document.getElementById('sidebar-overlay')?.classList.remove('sidebar-overlay--visible');
-      };
-    });
-  </script>
+  <script src="js/boot.js?v=boot-20261208-01"></script>
 </body>
 </html>

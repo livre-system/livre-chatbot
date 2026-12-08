@@ -1,9 +1,10 @@
-const CACHE_NAME = 'livre-shell-v149';
+const CACHE_NAME = 'livre-shell-v151';
 const APP_SHELL = [
   './',
   './index.html',
   './css/style.css?v=dashboard-release-20261206-40',
   './js/app.js?v=dashboard-release-20261206-37',
+  './js/boot.js?v=boot-20261208-01',
   './images/favicon.png',
   './images/icon-192.png',
   './images/icon-512.png',
