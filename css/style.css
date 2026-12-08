@@ -4705,7 +4705,9 @@ html[data-theme="dark"] {
   body.chat-mode-active #mobile-active-chat-name::before { content:'Chats · ' !important; color:var(--text-dim) !important; font-weight:500 !important; }
   body.chat-mode-active #chat-list { top:auto !important; bottom:100% !important; max-height:230px !important; }
   body.chat-mode-active #chat-history.chat-list-open #chat-list { display:block !important; }
-  body.chat-mode-active #composer { order:3 !important; display:block !important; flex:0 0 auto !important; width:100% !important; margin-top:0 !important; padding:10px 12px 12px !important; }
+  body.chat-mode-active #chat-workspace { position:relative !important; }
+  body.chat-mode-active #message-list { padding-bottom:88px !important; box-sizing:border-box !important; }
+  body.chat-mode-active #composer { position:absolute !important; left:0 !important; right:0 !important; bottom:0 !important; z-index:20 !important; width:100% !important; box-sizing:border-box !important; }
 
   body.chat-mode-active #mobile-active-chat-name { flex:1 1 auto !important; }
 }
