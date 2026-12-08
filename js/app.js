@@ -3114,6 +3114,15 @@ function initApp() {
     if (!isRecording) await startRecording();
   });
 
+  const composerLiviButton = document.getElementById('livi-composer-button');
+  if (composerLiviButton) composerLiviButton.addEventListener('click', async event => {
+    event.preventDefault();
+    openLiviWorkspace();
+    const state = document.getElementById('livi-floating-state');
+    if (state) state.textContent = 'Conectando…';
+    if (!isRecording) await startRecording();
+  });
+
   document.querySelectorAll('.mode-btn').forEach(btn => {
     if (btn.dataset.mode === activeMode) btn.classList.add('mode-btn--active');
     btn.addEventListener('click', () => {
