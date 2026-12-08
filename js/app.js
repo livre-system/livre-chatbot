@@ -3138,7 +3138,7 @@ function initApp() {
   initMessageActions();
   initVoiceChat();
   const headerLiviCall = document.getElementById('header-livi-call');
-  if (headerLiviCall) headerLiviCall.addEventListener('click', toggleLiveLiviCall);
+  if (headerLiviCall && !headerLiviCall.dataset.bound) { headerLiviCall.dataset.bound = '1'; headerLiviCall.addEventListener('click', toggleLiveLiviCall); }
   const liviFloatingButton = document.getElementById('livi-floating-button');
   function openLiviWorkspace() {
     const panel = document.getElementById('livi-floating-panel');
