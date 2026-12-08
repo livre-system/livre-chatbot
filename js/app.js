@@ -2681,6 +2681,8 @@ function renderFrontList() {
 
 function renderHeader() {
   const front = FRONTS.find(f => f.chat_id === activeChatId);
+  const activeName = document.getElementById('mobile-active-chat-name');
+  if (activeName) activeName.textContent = front ? (front.name || 'Nueva conversación') : 'Nueva conversación';
   document.getElementById('active-front-name').textContent = front ? front.name : '—';
   const desc = document.getElementById('active-front-description');
   if (desc) desc.textContent = '';
