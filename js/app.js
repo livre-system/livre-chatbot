@@ -519,7 +519,7 @@ function ensureLiviEmptyState() {
   const list = document.getElementById('message-list');
   if (!list || list.children.length) return;
   list.innerHTML = '<div class="livi-empty-state livi-empty-state--live"><span class="livi-empty-kicker">LIVI IA</span><strong>¿En qué te ayudo?</strong><p>Escribí una consulta sobre viajes, conductores u operaciones.</p><div class="livi-suggestions"><button type="button" data-livi-prompt="¿Cuál fue el último viaje?">Último viaje</button><button type="button" data-livi-prompt="¿Qué viajes están pendientes?">Viajes pendientes</button></div></div>';
-  list.querySelectorAll('[data-livi-prompt]').forEach(button => button.addEventListener('click', () => { const input = document.getElementById('message-input'); if (input) { input.value = button.dataset.liviPrompt; input.focus(); } }));
+  list.querySelectorAll('[data-livi-prompt]').forEach(button => button.addEventListener('click', async () => { const prompt = button.dataset.liviPrompt; if (!prompt || isSending) return; const input = document.getElementById('message-input'); if (input) input.value = ''; await saveMessage(prompt); }));
 }
 
 function setChatWorkspaceVisible(visible) {
@@ -1416,6 +1416,8 @@ function showChat() {
   const chatHistory = document.getElementById('chat-history');
   const chatHeader = chatHistory?.querySelector('.chat-history-header');
   if (chatHeader && !chatHeader.dataset.bound) { chatHeader.dataset.bound = '1'; chatHeader.addEventListener('click', event => { if (event.target.closest('button')) return; chatHistory.classList.toggle('chat-list-open'); }); }
+  const historyToggle = document.getElementById('chat-history-toggle');
+  if (historyToggle && !historyToggle.dataset.bound) { historyToggle.dataset.bound = '1'; historyToggle.addEventListener('click', event => { event.stopPropagation(); const open = chatHistory.classList.toggle('chat-list-open'); historyToggle.setAttribute('aria-expanded', String(open)); }); }
   document.getElementById('travel-form-view').hidden = true;
   document.getElementById('crm-dashboard').hidden = true;
   document.getElementById('message-list').hidden = false;
@@ -2702,7 +2704,7 @@ function renderMessages(lastReply) {
 
   if (!messages.length) {
     list.innerHTML = '<div class="livi-empty-state"><span class="livi-empty-kicker">LIVI IA</span><strong>¿Qué necesitás resolver?</strong><p>Escribí una consulta sobre viajes, conductores u operaciones.</p><div class="livi-suggestions"><button type="button" data-livi-prompt="¿Cuál fue el último viaje?">Último viaje</button><button type="button" data-livi-prompt="¿Qué viajes están pendientes?">Viajes pendientes</button></div></div>';
-    list.querySelectorAll('[data-livi-prompt]').forEach(button => button.addEventListener('click', () => { const input = document.getElementById('message-input'); if (input) { input.value = button.dataset.liviPrompt; input.focus(); } }));
+    list.querySelectorAll('[data-livi-prompt]').forEach(button => button.addEventListener('click', async () => { const prompt = button.dataset.liviPrompt; if (!prompt || isSending) return; const input = document.getElementById('message-input'); if (input) input.value = ''; await saveMessage(prompt); }));
     return;
   }
 
@@ -2761,6 +2763,13 @@ function renderMessages(lastReply) {
       list.appendChild(item);
     });
 
+  if (lastReply && !isSending) {
+    const followups = document.createElement('div');
+    followups.className = 'livi-followups';
+    followups.innerHTML = '<span>Podés seguir con:</span><button type="button" data-livi-prompt="¿Qué viaje querés revisar en detalle?">Revisar un viaje</button><button type="button" data-livi-prompt="¿Qué acción conviene tomar ahora?">Siguiente acción</button>';
+    followups.querySelectorAll('[data-livi-prompt]').forEach(button => button.addEventListener('click', async () => { if (isSending) return; await saveMessage(button.dataset.liviPrompt); }));
+    list.appendChild(followups);
+  }
   list.scrollTop = list.scrollHeight;
 }
 
