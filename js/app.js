@@ -3838,14 +3838,13 @@ document.addEventListener('DOMContentLoaded', () => {
       mobileActions.style.setProperty('margin', desktop ? '0 0 0 auto' : '8px 0 12px', 'important');
       [...mobileActions.querySelectorAll('button')].forEach((button, index) => {
         button.style.setProperty('width', desktop ? 'auto' : '100%', 'important');
-        button.style.setProperty('min-height', desktop ? '40px' : '40px', 'important');
-        button.style.setProperty('padding', desktop ? '8px 12px' : '8px 6px', 'important');
+        button.style.setProperty('min-height', desktop ? '42px' : '40px', 'important');
+        button.style.setProperty('padding', desktop ? '10px 18px' : '8px 6px', 'important');
         const restBg = 'linear-gradient(180deg, #171a20 0%, #101217 100%)';
         const hoverBg = 'linear-gradient(90deg, rgba(232,0,61,.3), rgba(232,0,61,.08)), #14161b';
         button.style.setProperty('background', restBg, 'important');
         button.style.setProperty('box-shadow', '0 0 14px rgba(232,0,61,.22), 0 6px 18px rgba(0,0,0,.2)', 'important');
-        button.style.setProperty('font-weight', '500', 'important');
-        button.style.setProperty('letter-spacing', '.04em', 'important');
+                button.style.setProperty('letter-spacing', '.04em', 'important');
         button.style.setProperty('text-transform', 'uppercase', 'important');
         button.style.setProperty('transition', 'background .15s, color .15s, box-shadow .15s', 'important');
         if (!button.dataset.hoverBound) {
@@ -3856,8 +3855,8 @@ document.addEventListener('DOMContentLoaded', () => {
         button.style.setProperty('color', '#f5f7fa', 'important');
         button.style.setProperty('border', '1px solid rgba(232,0,61,.45)', 'important');
         button.style.setProperty('border-radius', '10px', 'important');
-        button.style.setProperty('font-size', '.68rem', 'important');
-        button.style.setProperty('font-weight', '600', 'important');
+        button.style.setProperty('font-size', desktop ? '.78rem' : '.68rem', 'important');
+        button.style.setProperty('font-weight', desktop ? '400' : '600', 'important');
         button.style.setProperty('grid-column', desktop || index > 0 ? 'auto' : '1 / -1', 'important');
       });
       mobileActions.setAttribute('aria-label', 'Acciones rápidas');
