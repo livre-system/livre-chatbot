@@ -615,3 +615,26 @@ html body #main-header #theme-toggle:hover {
   border-color: var(--text-faint) !important;
   background: var(--graphite-soft) !important;
 }
+
+/* Botones del encabezado (Actualizar, Histórico de viajes, Tema): mismo estilo que el menú lateral.
+   Regla final y amplia: cubre cualquier botón del encabezado, esté donde esté. */
+html body #main-header button:not(#hamburger):not(#header-livi-call) {
+  height: 2rem !important;
+  min-height: 2rem !important;
+  padding: 0 .75rem !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: var(--text-dim) !important;
+  font-family: var(--ui-font, Inter, system-ui, sans-serif) !important;
+  font-size: .72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  box-shadow: none !important;
+}
+html body #main-header button:not(#hamburger):not(#header-livi-call):hover {
+  color: var(--text) !important;
+  border-color: var(--text-faint) !important;
+  background: var(--graphite-soft) !important;
+}
