@@ -189,3 +189,33 @@
   border-color: var(--lime);
   color: var(--lime);
 }
+
+/* Escritorio: el botón "Conversaciones" es solo para mobile (la lista ya está visible al costado). */
+@media (min-width: 901px) {
+  #chat-panel #mobile-chat-toggle { display: none !important; }
+}
+
+/* Encabezado de conversaciones: título arriba y acciones abajo, sin recortes */
+#chat-history .chat-history-header {
+  flex-wrap: wrap;
+  align-items: center;
+}
+#chat-history .chat-history-header > strong { flex: 1 0 100%; }
+#chat-history .chat-history-header .chat-history-actions {
+  flex: 1 0 100%;
+  padding: 0;
+}
+@media (min-width: 901px) {
+  #chat-history .chat-history-header .chat-history-actions { display: flex !important; flex-direction: row !important; gap: 6px; }
+}
+@media (min-width: 901px) {
+  #chat-history .chat-history-header .chat-history-actions button { flex: 0 0 auto !important; width: auto !important; }
+}
+/* Mobile: había dos flechas (botón + pseudo-elemento); queda solo el botón */
+@media (max-width: 900px) {
+  body.chat-mode-active #chat-history .chat-history-header::after { content: none !important; }
+}
+@media (min-width: 901px) {
+  #chat-history .chat-history-header .chat-history-actions { flex-wrap: nowrap !important; }
+  #chat-history .chat-history-header .chat-history-actions button { padding: 5px 10px !important; font-size: .74rem !important; }
+}
