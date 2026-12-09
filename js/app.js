@@ -383,14 +383,16 @@ function renderOperationalDashboard(snapshot) {
   const cancelledTrips = countTripStatus(['cancelled', 'canceled']);
   const whatsappRequests = activity.whatsapp?.trip_requests;
   const crmRequests = activity.crm?.trip_requests;
+  const WA_ICON_SVG = `<svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.5z"/><path d="M9 10.5c.3 1.6 1.9 3.4 3.5 3.9l1.2-1.2-1.6-.9-.7.6c-.7-.3-1.6-1.2-1.9-1.9l.6-.7-.9-1.6z"/></svg>`;
+  const ADMIN_ICON_SVG = `<svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>`;
   const kpis = [
     ['Viajes en curso', countTripStatus(['assigned', 'arriving', 'in_progress']), 'operational-kpi--primary', 'Asignados, en camino o en viaje'],
     ['Viajes realizados', completedTrips, '', 'Viajes finalizados'],
     ['Viajes cancelados', cancelledTrips, '', 'Viajes cancelados'],
-    ['Pedidos', `💬 ${whatsappRequests ?? 0}  ·  🧑‍🔧 ${crmRequests ?? 0}`, '', 'WhatsApp · Dashboard'],
+    ['Pedidos', `<span class="kpi-pair">${WA_ICON_SVG}<b>${whatsappRequests ?? 0}</b><i>·</i>${ADMIN_ICON_SVG}<b>${crmRequests ?? 0}</b></span>`, '', 'WhatsApp · Dashboard'],
   ];
   document.getElementById('operational-kpis').innerHTML = kpis.map(([label, amount, modifier, note]) =>
-    `<article class="operational-kpi ${modifier}"><span>${crmEscape(label)}</span><strong>${crmEscape(amount)}</strong><small>${crmEscape(note)}</small></article>`
+    `<article class="operational-kpi ${modifier}"><span>${crmEscape(label)}</span><strong>${typeof amount === 'string' && amount.startsWith('<span class="kpi-pair"') ? amount : crmEscape(amount)}</strong><small>${crmEscape(note)}</small></article>`
   ).join('');
   const TABLE_LIMIT = 50;
   const shown = filtered.slice(0, TABLE_LIMIT);
@@ -4051,7 +4053,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.visibilityState === 'visible') void refreshVisibleCrm();
     const handieVisible = crmMode === 'base-handie';
     if (handieVisible && document.visibilityState === 'visible') loadBaseHandie();
-  }, 5000);
+  }, 20000);
 });
 
 // ── Red Neural ────────────────────────────────────────────────────────────────

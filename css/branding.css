@@ -666,3 +666,9 @@ html[data-theme="dark"] body #main-header button:not(#hamburger):not(#header-liv
   border-color: #3A4150 !important;
   color: #FFFFFF !important;
 }
+
+/* Pedidos: íconos SVG (WhatsApp y administrador) con su número */
+html body .operational-kpi .kpi-pair { display: inline-flex; align-items: center; gap: .35rem; font-size: 1.8rem; }
+html body .operational-kpi .kpi-pair b { font-size: 1.8rem; font-weight: 700; }
+html body .operational-kpi .kpi-pair i { font-style: normal; color: var(--text-faint); font-size: 1.2rem; }
+html body .operational-kpi .kpi-icon { width: 1.1rem; height: 1.1rem; color: var(--brand-red); flex-shrink: 0; }
