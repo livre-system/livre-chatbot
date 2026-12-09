@@ -679,3 +679,35 @@ html body #operational-drivers table { table-layout: auto; }
 html body #operational-drivers td, html body #operational-drivers th { padding: 8px 10px !important; font-size: .78rem !important; }
 html body #operational-drivers td:first-child strong { white-space: normal; display: block; max-width: 170px; }
 html body #operational-drivers .operational-status-control { max-width: 150px; width: 100%; }
+
+/* Visor de mapa: filtros con el mismo estilo que los de Operaciones (sin verde ni colores sueltos) */
+html body #map-view-filters {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: .4rem !important;
+}
+html body #map-view-filters button {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: .4rem !important;
+  width: auto !important;
+  height: 1.9rem !important;
+  padding: 0 .65rem !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 999px !important;
+  background: var(--graphite) !important;
+  color: var(--text-dim) !important;
+  font-family: var(--ui-font, Inter, system-ui, sans-serif) !important;
+  font-size: .72rem !important;
+  font-weight: 500 !important;
+  letter-spacing: .02em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+html body #map-view-filters button b { font-weight: 700 !important; color: var(--text) !important; }
+html body #map-view-filters button.active {
+  border-color: var(--brand-red) !important;
+  color: var(--brand-red) !important;
+  background: rgba(232, 0, 61, .10) !important;
+}
