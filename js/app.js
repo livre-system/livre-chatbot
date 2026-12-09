@@ -320,6 +320,7 @@ function operationalStateLabel(item) {
 
 function operationalFilterMatches(item, filter) {
   if (filter === 'TODOS') return true;
+  if (filter === 'GPS PERDIDO') return item.gpsLostToday === true && item.sessionActive !== true;
   if (filter === 'DISPONIBLE') return operationalStateLabel(item) === filter && item.sessionActive === true;
   return operationalStateLabel(item) === filter;
 }
@@ -366,6 +367,7 @@ const OPERATIONAL_EMPTY_TEXT = {
   'DISPONIBLE': 'Ningún chofer disponible con GPS activo ahora.',
   'NO DISPONIBLE': 'Ningún chofer marcado como no disponible.',
   'FUERA DE SERVICIO': 'Ningún chofer fuera de servicio.',
+  'GPS PERDIDO': 'Ningún chofer perdió el GPS hoy.',
   'TODOS': 'Todavía no hay choferes que usen la app hoy.',
 };
 
@@ -412,11 +414,11 @@ function renderOperationalDashboard(snapshot) {
     const gpsLabel = item.sessionActive === true ? 'ACTIVO' : 'SIN SEÑAL';
     const gpsClass = item.sessionActive === true ? 'available' : 'unavailable';
     const statusOptions = Object.entries(OPERATIONAL_STATUS_LABELS).map(([value, label]) => `<option value="${value}" ${item.operationalStatus === value ? 'selected' : ''}>${label}</option>`).join('');
-    return `<tr><td><strong>${crmEscape(name)}</strong><small>${crmEscape(item.lastSee ? 'Visto: ' + formatArgentinaTime(new Date(item.lastSee)) : 'Sin registro')}</small></td><td>${crmEscape(vehicle.plate || vehicle.domain || '—')}<small>${crmEscape(`${vehicle.mark || ''} ${vehicle.model || ''}`.trim())}</small></td><td><span class="vehicle-state vehicle-state--${stateClass}">${state}</span></td><td><span class="vehicle-state vehicle-state--${gpsClass}">${gpsLabel}</span><small>${crmEscape(item.lastSee || 'Sin registro')}</small></td><td><select class="operational-status-control" data-driver-user-id="${crmEscape(item.driverUserId)}" aria-label="Estado operativo">${statusOptions}</select></td></tr>`;
+    return `<tr><td><strong>${crmEscape(name)}</strong><small>${crmEscape(item.lastSee ? 'Visto: ' + formatArgentinaTime(new Date(item.lastSee)) : 'Sin registro')}</small></td><td>${crmEscape(vehicle.plate || vehicle.domain || '—')}<small>${crmEscape(`${vehicle.mark || ''} ${vehicle.model || ''}`.trim())}</small></td><td><span class="vehicle-state vehicle-state--${stateClass}">${state}${state === 'DISPONIBLE' && item.sessionActive !== true ? ' · SIN GPS' : ''}</span></td><td><span class="vehicle-state vehicle-state--${gpsClass}">${gpsLabel}</span><small>${crmEscape(item.lastSee || 'Sin registro')}</small></td><td><select class="operational-status-control" data-driver-user-id="${crmEscape(item.driverUserId)}" aria-label="Estado operativo">${statusOptions}</select></td></tr>`;
   }).join('');
   document.getElementById('operational-drivers').innerHTML = `<div class="operational-table-scroll"><table><thead><tr><th>Chofer</th><th>Vehículo</th><th>Estado</th><th>GPS</th><th>Actualizar estado</th></tr></thead><tbody>${rows || `<tr><td colspan="5">${OPERATIONAL_EMPTY_TEXT[activeFilter] || 'No hay choferes para este filtro.'}</td></tr>`}</tbody></table></div><small>Mostrando ${shown.length} de ${filtered.length} choferes que coinciden${filtered.length > TABLE_LIMIT ? ' (usá el buscador o los filtros para ver más)' : ''}.</small>`;
   document.querySelectorAll('.operational-status-control').forEach(control => control.addEventListener('change', event => changeOperationalDriverStatus(control.dataset.driverUserId, event.target.value, control)));
-  const filters = [['EN VIAJE', items.filter(i => stateLabel(i) === 'EN VIAJE').length], ['DISPONIBLE', items.filter(i => operationalFilterMatches(i, 'DISPONIBLE')).length], ['NO DISPONIBLE', items.filter(i => stateLabel(i) === 'NO DISPONIBLE').length], ['FUERA DE SERVICIO', items.filter(i => stateLabel(i) === 'FUERA DE SERVICIO').length], ['TODOS', items.length]];
+  const filters = [['EN VIAJE', items.filter(i => stateLabel(i) === 'EN VIAJE').length], ['DISPONIBLE', items.filter(i => operationalFilterMatches(i, 'DISPONIBLE')).length], ['NO DISPONIBLE', items.filter(i => stateLabel(i) === 'NO DISPONIBLE').length], ['FUERA DE SERVICIO', items.filter(i => stateLabel(i) === 'FUERA DE SERVICIO').length], ['GPS PERDIDO', items.filter(i => operationalFilterMatches(i, 'GPS PERDIDO')).length], ['TODOS', items.length]];
   const filterNode = document.getElementById('operational-status-filters');
   filterNode.innerHTML = filters.map(([label, count]) => `<button type="button" data-filter="${label}" class="${label === activeFilter ? 'active' : ''}">${label}<b>${crmEscape(count)}</b></button>`).join('');
   filterNode.querySelectorAll('button').forEach(button => button.addEventListener('click', () => { operationalStatusFilter = button.dataset.filter || 'EN VIAJE'; filterNode.querySelectorAll('button').forEach(b => b.classList.remove('active')); button.classList.add('active'); renderOperationalDashboard(operationalSnapshot); }));
@@ -452,7 +454,7 @@ function renderOperationalMap(items, targetId = 'operational-map') {
     requestAnimationFrame(() => requestAnimationFrame(() => operationalMap?.invalidateSize()));
   }
   operationalMarkerGroup.clearLayers();
-  const points = items.filter(item => isLiveMapLocation(item)).map(item => ({ item, lat: Number(item.lastPlace?.latitude), lng: Number(item.lastPlace?.longitude) })).filter(point => Number.isFinite(point.lat) && Number.isFinite(point.lng));
+  const points = items.filter(item => isLiveMapLocation(item) || (item.gpsLostToday && lastKnownCoords(item))).map(item => ({ item, lat: Number(item.lastPlace?.latitude), lng: Number(item.lastPlace?.longitude) })).filter(point => Number.isFinite(point.lat) && Number.isFinite(point.lng));
   const uniquePoints = new Map();
   points.forEach(point => {
     const identity = String(point.item.driverId ?? point.item.driver_id ?? point.item.driver?.id ?? point.item.vehicleId ?? point.item.vehicle_id ?? point.item.vehicle?.id ?? `${point.lat.toFixed(6)}:${point.lng.toFixed(6)}`);
@@ -465,8 +467,14 @@ function renderOperationalMap(items, targetId = 'operational-map') {
   const spreadPoints = [];
   coordinateGroups.forEach(group => { if (group.length === 1) { spreadPoints.push(group[0]); return; } const radius = Math.min(0.0035, 0.00045 + group.length * 0.00008); group.forEach((point,index) => { const angle = (index / group.length) * Math.PI * 2; spreadPoints.push({...point,lat:point.lat + Math.sin(angle) * radius,lng:point.lng + Math.cos(angle) * radius}); }); });
 function passengerVehicleIcon(item = {}) {
-  const status = String(item.operationalStatus || '').toLowerCase();
-  const color = status === 'out_of_service' ? '#e8003d' : status === 'unavailable' ? '#8f98a3' : '#087f83';
+  const state = item.gpsLostToday && item.sessionActive !== true ? 'GPS PERDIDO' : operationalStateLabel(item);
+  const color = {
+    'DISPONIBLE': '#16a34a',
+    'EN VIAJE': '#2563eb',
+    'NO DISPONIBLE': '#8f98a3',
+    'FUERA DE SERVICIO': '#e8003d',
+    'GPS PERDIDO': '#5b6470',
+  }[state] || '#8f98a3';
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#101820" stroke="#fff" stroke-width="2.5"/><g transform="translate(22,22)"><path d="M0,-12 L-7,4 L-5,4 L-5,8 L5,8 L5,4 L7,4 Z" fill="#fff" opacity=".95"/><rect x="-7" y="-13" width="14" height="5" rx="2" fill="${color}"/><rect x="-5" y="4" width="4" height="3" rx="1" fill="#555"/><rect x="1" y="4" width="4" height="3" rx="1" fill="#555"/><rect x="-6" y="-10" width="5" height="3" rx="1" fill="#101820" opacity=".6"/><rect x="1" y="-10" width="5" height="3" rx="1" fill="#101820" opacity=".6"/></g></svg>`;
   return L.divIcon({ className: 'operational-vehicle-marker', html: svg, iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -22] });
 }
@@ -475,6 +483,12 @@ function passengerVehicleIcon(item = {}) {
     const gpsLabel = item.sessionActive === true ? 'GPS activo' : 'Última ubicación conocida';
     L.marker([lat, lng], { icon: passengerVehicleIcon(item) }).bindPopup(`<strong>${crmEscape(item.driverName || [item.firstName, item.lastName].filter(Boolean).join(' ') || 'Conductor')}</strong><br>${crmEscape(item.vehicle?.plate || item.vehicle?.domain || 'Sin vehículo')}<br><strong>${crmEscape(operationalStateLabel(item))}</strong><br><strong>${gpsLabel}</strong><br><small>Último dato (Argentina): ${crmEscape(item.lastSee ? formatArgentinaDate(item.lastSee) : '—')}</small>`).addTo(operationalMarkerGroup);
   });
+}
+
+function lastKnownCoords(item) {
+  const latitude = Number(item?.lastPlace?.latitude);
+  const longitude = Number(item?.lastPlace?.longitude);
+  return Number.isFinite(latitude) && Number.isFinite(longitude);
 }
 
 function isLiveMapLocation(item) {
