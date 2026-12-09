@@ -542,3 +542,36 @@ html body #main-header #hamburger {
 html body #main-header #hamburger span { background: var(--brand-red) !important; height: 2px !important; }
 html body #main-header #hamburger:hover { background: var(--graphite-soft) !important; }
 html body #main-header #hamburger:hover span { background: var(--text) !important; }
+
+/* Filtros de estado de choferes: chips compactos, no ocupan todo el ancho */
+html body #operational-status-filters {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: .4rem !important;
+}
+html body #operational-status-filters button {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: .4rem !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 1.9rem !important;
+  padding: 0 .65rem !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 999px !important;
+  background: var(--graphite) !important;
+  color: var(--text-dim) !important;
+  font-family: var(--ui-font, Inter, system-ui, sans-serif) !important;
+  font-size: .72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: .02em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+html body #operational-status-filters button b { font-weight: 700 !important; color: var(--text) !important; }
+html body #operational-status-filters button.active {
+  border-color: var(--brand-red) !important;
+  color: var(--brand-red) !important;
+  background: rgba(232, 0, 61, .10) !important;
+}
