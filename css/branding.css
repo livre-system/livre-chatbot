@@ -639,14 +639,30 @@ html body #main-header button:not(#hamburger):not(#header-livi-call):hover {
   background: var(--graphite-soft) !important;
 }
 
-/* Modo claro: botones del encabezado en negro con letra blanca (contraste, sin rojo) */
-html:not([data-theme="dark"]) body #main-header button:not(#hamburger):not(#header-livi-call) {
-  background: #17212B !important;
-  border-color: #17212B !important;
-  color: #FFFFFF !important;
+/* Botones del encabezado: copian el estilo de los botones rápidos del menú lateral
+   (caja oscura, borde suave, letra clara), igual en modo claro y oscuro. */
+html body #main-header button:not(#hamburger):not(#header-livi-call),
+html:not([data-theme="dark"]) body #main-header button:not(#hamburger):not(#header-livi-call),
+html[data-theme="dark"] body #main-header button:not(#hamburger):not(#header-livi-call) {
+  min-height: 2.5rem !important;
+  height: auto !important;
+  padding: .5rem .75rem !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  background: #242832 !important;
+  color: #F5F7FA !important;
+  font-family: var(--ui-font, Inter, system-ui, sans-serif) !important;
+  font-size: .68rem !important;
+  font-weight: 600 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
 }
-html:not([data-theme="dark"]) body #main-header button:not(#hamburger):not(#header-livi-call):hover {
-  background: #2A3644 !important;
-  border-color: #2A3644 !important;
+html body #main-header button:not(#hamburger):not(#header-livi-call):hover,
+html:not([data-theme="dark"]) body #main-header button:not(#hamburger):not(#header-livi-call):hover,
+html[data-theme="dark"] body #main-header button:not(#hamburger):not(#header-livi-call):hover {
+  background: #2E3440 !important;
+  border-color: #3A4150 !important;
   color: #FFFFFF !important;
 }
