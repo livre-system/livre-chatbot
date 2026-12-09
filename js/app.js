@@ -3843,17 +3843,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const restBg = 'linear-gradient(180deg, #171a20 0%, #101217 100%)';
         const hoverBg = 'linear-gradient(90deg, rgba(232,0,61,.3), rgba(232,0,61,.08)), #14161b';
         button.style.setProperty('background', restBg, 'important');
-        button.style.setProperty('box-shadow', '0 6px 18px rgba(0,0,0,.2)', 'important');
+        button.style.setProperty('box-shadow', '0 0 14px rgba(232,0,61,.22), 0 6px 18px rgba(0,0,0,.2)', 'important');
+        button.style.setProperty('font-weight', '500', 'important');
         button.style.setProperty('letter-spacing', '.04em', 'important');
         button.style.setProperty('text-transform', 'uppercase', 'important');
         button.style.setProperty('transition', 'background .15s, color .15s, box-shadow .15s', 'important');
         if (!button.dataset.hoverBound) {
           button.dataset.hoverBound = '1';
           button.addEventListener('mouseenter', () => { button.style.setProperty('background', hoverBg, 'important'); button.style.setProperty('color', '#ff4a78', 'important'); button.style.setProperty('box-shadow', 'inset 4px 0 #e8003d, 0 6px 18px rgba(0,0,0,.2)', 'important'); });
-          button.addEventListener('mouseleave', () => { button.style.setProperty('background', restBg, 'important'); button.style.setProperty('color', '#f5f7fa', 'important'); button.style.setProperty('box-shadow', '0 6px 18px rgba(0,0,0,.2)', 'important'); });
+          button.addEventListener('mouseleave', () => { button.style.setProperty('background', restBg, 'important'); button.style.setProperty('color', '#f5f7fa', 'important'); button.style.setProperty('box-shadow', '0 0 14px rgba(232,0,61,.22), 0 6px 18px rgba(0,0,0,.2)', 'important'); });
         }
         button.style.setProperty('color', '#f5f7fa', 'important');
-        button.style.setProperty('border', '1px solid #303640', 'important');
+        button.style.setProperty('border', '1px solid rgba(232,0,61,.45)', 'important');
         button.style.setProperty('border-radius', '10px', 'important');
         button.style.setProperty('font-size', '.68rem', 'important');
         button.style.setProperty('font-weight', '600', 'important');
