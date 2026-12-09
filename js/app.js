@@ -583,6 +583,8 @@ function showMapViewer() {
 window.showLivreMapViewer = showMapViewer;
 
 function renderDriverManagement(data) {
+  const table = document.getElementById('driver-management-table');
+  if (!table) return;
   const rows = data.items.map(item => {
     const p = item.raw_payload || item;
     const id = p.driverUserId ?? p.id ?? item.id;
