@@ -457,3 +457,140 @@ body .driver-management-table table { min-width: 0 !important; table-layout: aut
 body .driver-management-table td,
 body .driver-management-table th { padding-left: 10px; padding-right: 10px; }
 body .driver-management-table td[data-label="Email"] { max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+
+/* =====================================================================
+   REDISEÑO 2026 — estructura general (gana sobre style.css)
+   ===================================================================== */
+html[data-theme="dark"] { --black:#0B0D10 !important; --graphite:#14171C !important; --graphite-soft:#1C2027 !important; --border:#262B33 !important; --border-soft:#333A44 !important; --text:#F2F4F7 !important; --text-dim:#98A2B3 !important; }
+
+html body, html body #main, html body .main-content { background: var(--black) !important; }
+
+/* Barra lateral */
+html body #sidebar {
+  background: var(--graphite) !important;
+  border-right: 1px solid var(--border) !important;
+  padding: 20px 14px !important;
+  width: 232px !important;
+}
+html body #sidebar #app-title { padding: 4px 10px 22px !important; border: 0 !important; }
+html body #sidebar #app-logo { height: 34px !important; width: auto !important; }
+
+html body #sidebar .main-nav-item {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-height: 38px !important;
+  margin: 2px 0 !important;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--text-dim) !important;
+  font-family: var(--brand-font) !important;
+  font-size: .88rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  text-align: left !important;
+  transition: background .15s, color .15s !important;
+}
+html body #sidebar .main-nav-item:hover {
+  background: var(--graphite-soft) !important;
+  color: var(--text) !important;
+}
+html body #sidebar .main-nav-item--active,
+html body #sidebar .main-nav-item--active:hover {
+  background: rgba(232, 0, 61, .12) !important;
+  color: #FF2E63 !important;
+  font-weight: 600 !important;
+  box-shadow: inset 3px 0 0 var(--brand-red) !important;
+}
+html body #sidebar .sidebar-account-actions {
+  border-top: 1px solid var(--border) !important;
+  margin-top: 14px !important;
+  padding-top: 14px !important;
+}
+
+/* Encabezado */
+html body #main-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 20 !important;
+  min-height: 68px !important;
+  padding: 0 28px !important;
+  background: color-mix(in srgb, var(--black) 85%, transparent) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+html body #active-front-name {
+  font-family: var(--brand-font) !important;
+  font-size: 1.45rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -.02em !important;
+  color: var(--text) !important;
+}
+html body #active-front-description {
+  font-size: .85rem !important;
+  color: var(--text-dim) !important;
+}
+html body .header-actions button,
+html body .header-actions a {
+  height: 36px !important;
+  padding: 0 14px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 999px !important;
+  background: var(--graphite) !important;
+  color: var(--text) !important;
+  font-family: var(--brand-font) !important;
+  font-size: .8rem !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+html body .header-actions button:hover { border-color: var(--brand-red) !important; color: #FF2E63 !important; }
+
+/* Contenido: más aire */
+html body #driver-management-view,
+html body #vehicle-management-view,
+html body #owner-management-view,
+html body #travel-management-view,
+html body #operational-view,
+html body #agency-commissions-view,
+html body #tariff-view,
+html body #crm-dashboard { padding: 24px 28px !important; max-width: 1400px; }
+
+/* Botones rojos de alta / nuevo */
+html body button.primary,
+html body [id^="new-"][id$="-btn"],
+html body .crm-primary-btn {
+  border-radius: 10px !important;
+  background: var(--brand-red) !important;
+  box-shadow: 0 6px 18px rgba(232, 0, 61, .28) !important;
+  font-weight: 600 !important;
+}
+
+/* Tablas: filas más altas y legibles, encabezado más marcado */
+html body #driver-management-table td,
+html body #vehicle-management-table td,
+html body #owner-management-table td,
+html body #travel-management-table td,
+html body #crm-table-wrap td,
+html body #operational-drivers td { font-size: .86rem !important; padding: 13px 14px !important; color: var(--text) !important; }
+html body #driver-management-table th,
+html body #vehicle-management-table th,
+html body #owner-management-table th,
+html body #travel-management-table th,
+html body #crm-table-wrap th,
+html body #operational-drivers th { font-size: .72rem !important; padding: 12px 14px !important; color: var(--text-dim) !important; background: var(--graphite-soft) !important; }
+html body #driver-management-table,
+html body #vehicle-management-table,
+html body #owner-management-table,
+html body #travel-management-table,
+html body #crm-table-wrap,
+html body #operational-drivers { border-radius: 14px !important; border: 1px solid var(--border) !important; background: var(--graphite) !important; }
+
+/* KPIs */
+html body .operational-kpi { border-radius: 14px !important; background: var(--graphite) !important; border: 1px solid var(--border) !important; padding: 18px 20px !important; }
+html body .operational-kpi strong { font-size: 2rem !important; }
