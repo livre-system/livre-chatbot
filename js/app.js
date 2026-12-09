@@ -387,7 +387,7 @@ function renderOperationalDashboard(snapshot) {
     ['Viajes en curso', countTripStatus(['assigned', 'arriving', 'in_progress']), 'operational-kpi--primary', 'Asignados, en camino o en viaje'],
     ['Viajes realizados', completedTrips, '', 'Viajes finalizados'],
     ['Viajes cancelados', cancelledTrips, '', 'Viajes cancelados'],
-    ['Pedidos', `${whatsappRequests ?? 0} · ${crmRequests ?? 0}`, '', '💬 WhatsApp · 🖥️ CRM'],
+    ['Pedidos', `💬 ${whatsappRequests ?? 0}  ·  🧑‍🔧 ${crmRequests ?? 0}`, '', 'WhatsApp · Dashboard'],
   ];
   document.getElementById('operational-kpis').innerHTML = kpis.map(([label, amount, modifier, note]) =>
     `<article class="operational-kpi ${modifier}"><span>${crmEscape(label)}</span><strong>${crmEscape(amount)}</strong><small>${crmEscape(note)}</small></article>`
@@ -402,7 +402,7 @@ function renderOperationalDashboard(snapshot) {
     const gpsLabel = item.sessionActive === true ? 'ACTIVO' : 'SIN SEÑAL';
     const gpsClass = item.sessionActive === true ? 'available' : 'unavailable';
     const statusOptions = Object.entries(OPERATIONAL_STATUS_LABELS).map(([value, label]) => `<option value="${value}" ${item.operationalStatus === value ? 'selected' : ''}>${label}</option>`).join('');
-    return `<tr><td><strong>${crmEscape(name)}</strong><small>${crmEscape(item.driverIdForCarrier ?? item.driverUserId ?? '—')}</small></td><td>${crmEscape(vehicle.plate || vehicle.domain || '—')}<small>${crmEscape(`${vehicle.mark || ''} ${vehicle.model || ''}`.trim())}</small></td><td><span class="vehicle-state vehicle-state--${stateClass}">${state}</span></td><td><span class="vehicle-state vehicle-state--${gpsClass}">${gpsLabel}</span><small>${crmEscape(item.lastSee || 'Sin registro')}</small></td><td><select class="operational-status-control" data-driver-user-id="${crmEscape(item.driverUserId)}" aria-label="Estado operativo">${statusOptions}</select></td></tr>`;
+    return `<tr><td><strong>${crmEscape(name)}</strong><small>${crmEscape(item.lastSee ? 'Visto: ' + formatArgentinaTime(new Date(item.lastSee)) : 'Sin registro')}</small></td><td>${crmEscape(vehicle.plate || vehicle.domain || '—')}<small>${crmEscape(`${vehicle.mark || ''} ${vehicle.model || ''}`.trim())}</small></td><td><span class="vehicle-state vehicle-state--${stateClass}">${state}</span></td><td><span class="vehicle-state vehicle-state--${gpsClass}">${gpsLabel}</span><small>${crmEscape(item.lastSee || 'Sin registro')}</small></td><td><select class="operational-status-control" data-driver-user-id="${crmEscape(item.driverUserId)}" aria-label="Estado operativo">${statusOptions}</select></td></tr>`;
   }).join('');
   document.getElementById('operational-drivers').innerHTML = `<div class="operational-table-scroll"><table><thead><tr><th>Chofer</th><th>Vehículo</th><th>Estado</th><th>GPS</th><th>Actualizar estado</th></tr></thead><tbody>${rows || '<tr><td colspan="5">No hay choferes para este filtro.</td></tr>'}</tbody></table></div><small>Mostrando ${shown.length} de ${filtered.length} choferes que coinciden${filtered.length > TABLE_LIMIT ? ' (usá el buscador o los filtros para ver más)' : ''}.</small>`;
   document.querySelectorAll('.operational-status-control').forEach(control => control.addEventListener('change', event => changeOperationalDriverStatus(control.dataset.driverUserId, event.target.value, control)));
