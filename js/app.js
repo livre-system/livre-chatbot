@@ -288,7 +288,7 @@ let operationalMapContainerId = null;
 let operationalMarkerGroup = null;
 let operationalMapRefreshInFlight = false;
 let mapViewerFilter = 'TODOS';
-let operationalStatusFilter = 'TODOS';
+let operationalStatusFilter = 'EN VIAJE';
 
 function isDriverInTravel(item) {
   return ['assigned', 'arriving', 'in_progress'].includes(String(item.tripStatus || '').toLowerCase());
@@ -409,7 +409,7 @@ function renderOperationalDashboard(snapshot) {
   const filters = [['EN VIAJE', items.filter(i => stateLabel(i) === 'EN VIAJE').length], ['DISPONIBLE', items.filter(i => operationalFilterMatches(i, 'DISPONIBLE')).length], ['NO DISPONIBLE', items.filter(i => stateLabel(i) === 'NO DISPONIBLE').length], ['FUERA DE SERVICIO', items.filter(i => stateLabel(i) === 'FUERA DE SERVICIO').length], ['TODOS', items.length]];
   const filterNode = document.getElementById('operational-status-filters');
   filterNode.innerHTML = filters.map(([label, count]) => `<button type="button" data-filter="${label}" class="${label === activeFilter ? 'active' : ''}">${label}<b>${crmEscape(count)}</b></button>`).join('');
-  filterNode.querySelectorAll('button').forEach(button => button.addEventListener('click', () => { operationalStatusFilter = button.dataset.filter || 'TODOS'; filterNode.querySelectorAll('button').forEach(b => b.classList.remove('active')); button.classList.add('active'); renderOperationalDashboard(operationalSnapshot); }));
+  filterNode.querySelectorAll('button').forEach(button => button.addEventListener('click', () => { operationalStatusFilter = button.dataset.filter || 'EN VIAJE'; filterNode.querySelectorAll('button').forEach(b => b.classList.remove('active')); button.classList.add('active'); renderOperationalDashboard(operationalSnapshot); }));
   // El mapa sigue al filtro elegido: lo que ves en la lista es lo que aparece en el mapa.
   renderOperationalMap(items.filter(item => operationalFilterMatches(item, activeFilter)));
 }

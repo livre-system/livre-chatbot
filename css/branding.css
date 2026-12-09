@@ -575,3 +575,43 @@ html body #operational-status-filters button.active {
   color: var(--brand-red) !important;
   background: rgba(232, 0, 61, .10) !important;
 }
+
+/* Centro de control: rótulo sin "en vivo" y en color de marca */
+html body #operational-view::before {
+  content: 'CENTRO DE CONTROL' !important;
+  color: var(--brand-red) !important;
+  background: rgba(232, 0, 61, .10) !important;
+}
+
+/* Secciones del tablero: un solo color de marca, sin verde ni teal */
+html body #operational-view .operational-section {
+  border-color: var(--border) !important;
+  border-top: 2px solid var(--brand-red) !important;
+}
+html body #operational-view .operational-map-section { border-top-color: var(--brand-red) !important; }
+
+/* Botones del encabezado: mismo estilo que los del menú lateral, sin color de acento */
+html body #main-header .header-actions > button,
+html body #main-header #travel-history-btn,
+html body #main-header #theme-toggle {
+  height: 2rem !important;
+  min-height: 2rem !important;
+  padding: 0 .75rem !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: var(--text-dim) !important;
+  font-family: var(--ui-font, Inter, system-ui, sans-serif) !important;
+  font-size: .72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  box-shadow: none !important;
+}
+html body #main-header .header-actions > button:hover,
+html body #main-header #travel-history-btn:hover,
+html body #main-header #theme-toggle:hover {
+  color: var(--text) !important;
+  border-color: var(--text-faint) !important;
+  background: var(--graphite-soft) !important;
+}
