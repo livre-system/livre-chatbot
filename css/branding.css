@@ -3,18 +3,21 @@
    botones y encabezados de todas las secciones de gestión y operaciones. */
 
 :root {
+  /* Colores tomados del tema activo (oscuro o claro) de style.css */
   --brand-red: #E8003D;
   --brand-red-dark: #B50030;
-  --brand-ink: #101820;
-  --brand-text: #1F2933;
-  --brand-muted: #667085;
-  --brand-line: #E4E7EC;
-  --brand-line-strong: #D0D5DD;
-  --brand-surface: #FFFFFF;
-  --brand-soft: #F7F8FA;
+  --brand-ink: var(--text);
+  --brand-text: var(--text);
+  --brand-muted: var(--text-dim);
+  --brand-line: var(--border);
+  --brand-line-strong: var(--border-soft);
+  --brand-surface: var(--graphite);
+  --brand-field: var(--black);
+  --brand-soft: var(--graphite-soft);
+  --brand-hover: var(--graphite-soft);
   --brand-radius: 12px;
   --brand-radius-sm: 8px;
-  --brand-shadow: 0 1px 2px rgba(16, 24, 32, .05), 0 4px 14px rgba(16, 24, 32, .06);
+  --brand-shadow: 0 1px 2px rgba(0, 0, 0, .18), 0 4px 14px rgba(0, 0, 0, .14);
   --brand-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -80,7 +83,7 @@ body #driver-management-search {
   padding: 0 12px;
   border: 1px solid var(--brand-line-strong);
   border-radius: 999px;
-  background: var(--brand-surface);
+  background: var(--brand-field);
   color: var(--brand-text);
   font: inherit;
   font-size: .85rem;
@@ -151,7 +154,7 @@ body .vehicle-management-table th input {
   padding: 6px 8px;
   border: 1px solid var(--brand-line-strong);
   border-radius: var(--brand-radius-sm);
-  background: var(--brand-surface);
+  background: var(--brand-field);
   color: var(--brand-text);
   font: inherit;
   font-size: .78rem;
@@ -178,7 +181,7 @@ body .vehicle-management-table tbody tr:hover,
 body .travel-management-table tbody tr:hover,
 body #owner-management-table tbody tr:hover,
 body #operational-drivers tbody tr:hover {
-  background: #FFF5F7;
+  background: var(--brand-hover);
 }
 
 body .driver-management-table tbody tr:last-child td,
@@ -211,7 +214,7 @@ body .travel-table-footer button {
   padding: 0 12px;
   border: 1px solid var(--brand-line-strong);
   border-radius: 999px;
-  background: var(--brand-surface);
+  background: var(--brand-field);
   color: var(--brand-text);
   font: inherit;
   font-size: .78rem;
@@ -285,6 +288,7 @@ body .operational-kpi--primary strong {
 /* ---------- Formularios en ventanas (modales) ---------- */
 body [id$="-modal-box"] {
   border-radius: 16px;
+  background: var(--brand-surface);
   border: 1px solid var(--brand-line);
   box-shadow: 0 20px 50px rgba(16, 24, 32, .18);
   font-family: var(--brand-font);
@@ -319,7 +323,7 @@ body [id$="-modal-box"] textarea {
   box-sizing: border-box;
   border: 1px solid var(--brand-line-strong);
   border-radius: var(--brand-radius-sm);
-  background: var(--brand-surface);
+  background: var(--brand-field);
   color: var(--brand-text);
   font: inherit;
   font-size: .9rem;
@@ -391,4 +395,59 @@ body #driver-management-view button.primary:hover,
 body #vehicle-management-view button.primary:hover,
 body #owner-management-view button.primary:hover {
   background: var(--brand-red-dark);
+}
+
+/* ---------- Tabla genérica de Clientes (CRM) ---------- */
+body #crm-table-wrap {
+  border: 1px solid var(--brand-line);
+  border-radius: var(--brand-radius);
+  background: var(--brand-surface);
+  box-shadow: var(--brand-shadow);
+  overflow: hidden;
+  font-family: var(--brand-font);
+}
+
+body #crm-table-wrap table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: .82rem;
+  color: var(--brand-text);
+}
+
+body #crm-table-wrap th {
+  padding: 10px 12px;
+  background: var(--brand-soft);
+  border-bottom: 1px solid var(--brand-line);
+  color: var(--brand-muted);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+}
+
+body #crm-table-wrap td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--brand-line);
+  white-space: nowrap;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body #crm-table-wrap tbody tr:hover { background: var(--brand-hover); }
+
+body #crm-table-wrap input[type="search"],
+body #crm-table-wrap input[type="text"] {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--brand-line-strong);
+  border-radius: 999px;
+  background: var(--brand-field);
+  color: var(--brand-text);
+  font: inherit;
+  font-size: .85rem;
+  box-sizing: border-box;
 }
