@@ -287,7 +287,7 @@ let operationalMap = null;
 let operationalMapContainerId = null;
 let operationalMarkerGroup = null;
 let operationalMapRefreshInFlight = false;
-let mapViewerFilter = 'TODOS';
+let mapViewerFilter = 'EN VIAJE';
 let operationalStatusFilter = 'EN VIAJE';
 
 function isDriverInTravel(item) {
@@ -515,23 +515,19 @@ async function loadMapViewer() {
     const items = snapshot.drivers || snapshot.drivers_by_vehicle || snapshot.driver_statuses || [];
     const rawList = Array.isArray(items) ? items : items.items || items.content || items.page?.content || [];
     // Ambos mapas renderizan el mismo snapshot; el mapa conserva sólo GPS activo.
-    const list = rawList.filter(isLiveMapLocation);
-    const totals = {
-      available: list.filter(item => operationalFilterMatches(item, 'DISPONIBLE')).length,
-      unavailable: list.filter(item => operationalFilterMatches(item, 'NO DISPONIBLE')).length,
-      out_of_service: list.filter(item => operationalFilterMatches(item, 'FUERA DE SERVICIO')).length,
-      totalDriversInTravel: list.filter(item => operationalFilterMatches(item, 'EN VIAJE')).length,
-      totalDrivers: list.length,
-    };
+    // Misma lista que Operaciones: el filtro decide qué se ve, y GPS perdido muestra la última ubicación conocida.
+    const list = rawList;
+    const count = label => list.filter(item => operationalFilterMatches(item, label)).length;
     const filters = [
-      ['TODOS', 'TODOS', totals.totalDrivers ?? list.length],
-      ['DISPONIBLE', 'DISPONIBLES', totals.available ?? '—'],
-      ['NO DISPONIBLE', 'NO DISPONIBLES', totals.unavailable ?? '—'],
-      ['FUERA DE SERVICIO', 'FUERA DE SERVICIO', totals.out_of_service ?? '—'],
-      ['EN VIAJE', 'EN VIAJE', totals.totalDriversInTravel ?? '—'],
+      ['EN VIAJE', 'EN VIAJE', count('EN VIAJE')],
+      ['DISPONIBLE', 'DISPONIBLE', count('DISPONIBLE')],
+      ['NO DISPONIBLE', 'NO DISPONIBLE', count('NO DISPONIBLE')],
+      ['FUERA DE SERVICIO', 'FUERA DE SERVICIO', count('FUERA DE SERVICIO')],
+      ['GPS PERDIDO', 'GPS PERDIDO', count('GPS PERDIDO')],
+      ['TODOS', 'TODOS', list.length],
     ];
     const filterNode = document.getElementById('map-view-filters');
-    if (!filters.some(([value]) => value === mapViewerFilter)) mapViewerFilter = 'TODOS';
+    if (!filters.some(([value]) => value === mapViewerFilter)) mapViewerFilter = 'EN VIAJE';
     filterNode.innerHTML = filters.map(([value, label, count]) => `<button type="button" data-filter="${value}" class="${value === mapViewerFilter ? 'active' : ''}">${label}<b>${crmEscape(count)}</b></button>`).join('');
     filterNode.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
       mapViewerFilter = button.dataset.filter || 'TODOS';

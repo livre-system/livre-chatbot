@@ -711,3 +711,7 @@ html body #map-view-filters button.active {
   color: var(--brand-red) !important;
   background: rgba(232, 0, 61, .10) !important;
 }
+
+/* Visor de mapa: texto de estado con la misma tipografía que las notas de Operaciones */
+html body #map-view-status { font-family: var(--ui-font, Inter, system-ui, sans-serif) !important; font-size: .74rem !important; color: var(--brand-muted) !important; padding: 8px 2px 0; margin: 0; }
+html body #map-view .map-view-map { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
