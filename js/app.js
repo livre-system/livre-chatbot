@@ -3160,7 +3160,7 @@ function liviDashboardClientTools() {
       });
     },
     ask_livi: askLivi,
-    create_trip: async () => 'La creación de viajes por voz todavía no está habilitada. Usá el formulario "Crear un viaje" del dashboard.',
+    create_trip: async (params = {}) => askLivi({ question: params.question || params.pedido || 'Crear un viaje: ' + JSON.stringify(params) }),
   };
 }
 
