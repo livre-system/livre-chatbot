@@ -1,0 +1,114 @@
+/* Livi IA: estilos alineados con el resto del dashboard.
+   Se carga después de style.css y usa las mismas variables de tema. */
+
+#chat-workspace button {
+  font-family: inherit;
+}
+
+/* Sugerencias y estado vacío: pastillas como los botones del header */
+#message-list .livi-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+#message-list .livi-suggestions button,
+#message-list .livi-empty-state button {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--graphite);
+  color: var(--text);
+  padding: 8px 14px;
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .15s ease, color .15s ease;
+}
+#message-list .livi-suggestions button:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+/* Cabecera del listado de conversaciones */
+#chat-history .chat-history-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+#chat-history .chat-history-header > strong {
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* Lista de conversaciones */
+#chat-list .chat-list-row {
+  border-radius: 12px;
+  margin: 2px 8px;
+}
+#chat-list .chat-list-select {
+  color: var(--text);
+  font-size: .86rem;
+}
+#chat-list .chat-list-row--active {
+  background: color-mix(in srgb, var(--lime) 10%, transparent);
+}
+#chat-list .chat-list-row--active .chat-list-select {
+  color: var(--lime);
+  font-weight: 600;
+}
+
+/* Caja de escritura */
+#composer .input-wrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--graphite);
+}
+#composer #message-input {
+  flex: 1 1 auto;
+  min-height: 40px;
+  max-height: 160px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: .95rem;
+  resize: none;
+  outline: none;
+}
+#composer #message-input::placeholder {
+  color: var(--text-faint, var(--text-dim));
+}
+#composer #message-submit {
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lime);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+#composer #voice-btn,
+#composer #livi-composer-button {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* Escritorio: el encabezado de conversaciones no necesita el texto del modo móvil */
+@media (min-width: 801px) {
+  #chat-workspace #mobile-active-chat-name { display: none; }
+  #chat-workspace #chat-history-toggle { display: none; }
+}
