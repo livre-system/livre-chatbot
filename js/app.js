@@ -3103,6 +3103,20 @@ let liveLiviConnecting = false;
 // not wired yet: it stays on the existing "Crear un viaje" form until it has
 // an explicit confirmation step.
 function liviDashboardClientTools() {
+  let voiceChatId = null;
+  const askLivi = async ({ question = '' } = {}) => {
+    const text = String(question || '').trim();
+    if (!text) return 'No recibí la pregunta.';
+    const res = await fetch(`${HASH_CLOUD_URL}/chat/voice-query`, {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + getToken(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: text, chat_id: voiceChatId }),
+    });
+    if (!res.ok) return `No pude consultar a Livi (${res.status}).`;
+    const data = await res.json();
+    voiceChatId = data.chat_id || voiceChatId;
+    return String(data.reply || 'Sin respuesta.').slice(0, 4000);
+  };
   const summarizeTrip = item => ({
     id: item.id,
     origen: item.origen,
@@ -3145,6 +3159,7 @@ function liviDashboardClientTools() {
         viajes_pendientes: pending.total ?? null,
       });
     },
+    ask_livi: askLivi,
     create_trip: async () => 'La creación de viajes por voz todavía no está habilitada. Usá el formulario "Crear un viaje" del dashboard.',
   };
 }
