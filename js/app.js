@@ -391,7 +391,7 @@ function renderOperationalDashboard(snapshot) {
     ['Viajes en curso', countTripStatus(['assigned', 'arriving', 'in_progress']), 'operational-kpi--primary', 'Asignados, en camino o en viaje'],
     ['Disponibles', availableNow, '', 'Estado disponible y GPS activo'],
     ['En viaje', onTrip, '', 'Viaje activo no terminal'],
-    ['Sesión GPS activa', gpsActive, '', 'Choferes con sesión GPS activa'],
+    ['En línea ahora', gpsActive, '', 'Con la app abierta y ubicación en los últimos 2 min'],
     ['Viajes realizados', completedTrips, '', 'Viajes finalizados'],
     ['Cancelados', cancelledTrips, '', 'Viajes cancelados'],
     ['Pedidos WhatsApp', whatsappRequests ?? '—', '', 'Pedidos registrados por WhatsApp'],
