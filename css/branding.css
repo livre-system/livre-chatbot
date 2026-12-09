@@ -528,3 +528,17 @@ html body #livi-floating-button {
   box-shadow: 0 8px 20px rgba(232, 0, 61, .35) !important;
 }
 html body #livi-floating-panel { right: 1.1rem !important; bottom: 1.1rem !important; width: auto !important; }
+
+/* Botón de menú (hamburguesa): sin fondo ni borde de pastilla, líneas visibles en ambos temas */
+html body #main-header #hamburger {
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+  padding: .45rem !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html body #main-header #hamburger span { background: var(--brand-red) !important; height: 2px !important; }
+html body #main-header #hamburger:hover { background: var(--graphite-soft) !important; }
+html body #main-header #hamburger:hover span { background: var(--text) !important; }
