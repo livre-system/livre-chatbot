@@ -1049,7 +1049,7 @@ function renderTravelManagement(data, summary) {
     const serviceType = p.service_type_id === 2 || String(p.service_type_id) === '2' ? 'Ahorro' : p.service_type_id === 1 || String(p.service_type_id) === '1' ? 'Premium' : p.service_type_name || p.serviceType || p.type || p.travelType || '—';
     const travelDate = p.scheduled_at || p.scheduledAt || p.travelDate || p.creationDate;
     const scheduledBanner = p.status === 'scheduled' && travelDate ? `<div class="scheduled-trip-banner"><strong>PROGRAMADO</strong><span>${crmEscape(formatArgentinaDate(travelDate))}</span><small>La búsqueda de chofer comienza con anticipación</small></div>` : '';
-    return `<tr class="${p.status === 'scheduled' ? 'scheduled-trip-row' : ''}"><td>${crmEscape(serviceType)}${scheduledBanner}</td><td>${crmEscape(p.origin || p.from || '—')}</td><td>${crmEscape(p.destination || p.to || '—')}</td><td>${action}</td><td>${crmEscape(driver)}</td><td>${crmEscape(passenger)}</td><td>${crmEscape(travelId)}</td><td>${crmEscape(travelDate ? formatArgentinaDate(travelDate) : '—')}</td><td><span class="travel-state">${crmEscape(readableState)}</span></td></tr>`;
+    return `<tr class="${p.status === 'scheduled' ? 'scheduled-trip-row' : ''}"><td>${crmEscape(serviceType)}${scheduledBanner}</td><td class="travel-addr" title="${crmEscape(p.origin || p.from || '')}">${crmEscape(shortAddressText(p.origin || p.from) || '—')}</td><td class="travel-addr" title="${crmEscape(p.destination || p.to || '')}">${crmEscape(shortAddressText(p.destination || p.to) || '—')}</td><td>${action}</td><td>${crmEscape(driver)}</td><td>${crmEscape(passenger)}</td><td>${crmEscape(travelId)}</td><td>${crmEscape(travelDate ? formatArgentinaDate(travelDate) : '—')}</td><td><span class="travel-state">${crmEscape(readableState)}</span></td></tr>`;
   }).join('');
   const size = Number(data.size) || travelPageSize;
   const page = Number(data.page) || 1;
@@ -1471,6 +1471,20 @@ function showChat() {
 let travelMap = null;
 let travelMapMarkers = [];
 let travelRoute = null;
+// Dirección corta para mostrar: "Calle número, Localidad". No cambia el dato guardado.
+function shortAddressText(address) {
+  const raw = String(address || '').replace(/,\s*Argentina$/i, '').trim();
+  if (!raw) return '';
+  const parts = raw.split(',').map(p => p.trim()).filter(Boolean);
+  const isNumber = x => /^\d+[a-zA-Z]?$/.test(x);
+  const isNoise = x => /^(B\d{4}\w*|Buenos Aires|Partido de .*|Cuartel .*|Centro .*|Barrio .*)$/i.test(x);
+  let street = parts[0] || raw;
+  if (isNumber(parts[0]) && parts[1]) street = `${parts[1]} ${parts[0]}`;
+  else if (parts[1] && isNumber(parts[1])) street = `${parts[0]} ${parts[1]}`;
+  const streetName = street.split(' ').slice(0, -1).join(' ');
+  const city = parts.slice(1).find(x => !isNumber(x) && !isNoise(x) && x !== streetName && x !== street) || '';
+  return city ? `${street}, ${city.replace(/^Partido de\s+/i, '')}` : street;
+}
 let geocodeTimers = {};
 let geocodeRequests = {};
 let geocodePoints = {};
@@ -1592,7 +1606,8 @@ async function loadTravelSuggestions(field, value) {
         option.type = 'button';
         option.className = 'travel-suggestion-option';
         option.setAttribute('role', 'option');
-        option.textContent = item.formatted_address || '';
+        option.textContent = shortAddressText(item.formatted_address) || '';
+        option.title = item.formatted_address || '';
         option.dataset.index = String(index);
         option.addEventListener('mousedown', event => event.preventDefault());
         option.addEventListener('click', () => {

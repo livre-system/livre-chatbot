@@ -720,3 +720,6 @@ html body #map-view .map-view-map { border-radius: 14px; overflow: hidden; borde
 html body .map-legend { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; margin: 10px 2px 0; padding: 0; font-family: var(--ui-font, Inter, system-ui, sans-serif); font-size: .74rem; color: var(--brand-muted); }
 html body .map-legend li { display: inline-flex; align-items: center; gap: .4rem; }
 html body .map-legend i { width: .6rem; height: .6rem; border-radius: 50%; display: inline-block; }
+
+/* Direcciones cortas en la tabla de viajes: no se pisan con Acciones */
+body .travel-table-scroll td.travel-addr { max-width: 18rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
