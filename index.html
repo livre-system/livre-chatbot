@@ -28,8 +28,8 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
   <script src="js/theme-init.js?v=light-default-20261118-01"></script>
   <link rel="stylesheet" href="css/livre-tokens.css">
-  <link rel="stylesheet" href="css/style.css?v=dashboard-release-20261209-75">
-  <link rel="stylesheet" href="css/branding.css?v=dashboard-release-20261209-75">
+  <link rel="stylesheet" href="css/style.css?v=dashboard-release-20261209-76">
+  <link rel="stylesheet" href="css/branding.css?v=dashboard-release-20261209-76">
   <link rel="stylesheet" href="css/livi-ia.css?v=livi-ia-4">
 </head>
 <body>
@@ -194,6 +194,12 @@
           <div id="map-view-filters" class="operational-status-filters" role="tablist"></div>
           <div id="map-view-map" class="map-view-map" aria-label="Mapa de vehículos"></div>
           <p id="map-view-status" class="crm-status" aria-live="polite"></p>
+          <ul class="map-legend" aria-label="Leyenda de colores">
+            <li><i style="background:#16a34a"></i>Disponible</li>
+            <li><i style="background:#2563eb"></i>En viaje</li>
+            <li><i style="background:#8f98a3"></i>No disponible / GPS perdido</li>
+            <li><i style="background:#e8003d"></i>Fuera de servicio</li>
+          </ul>
         </div>
         <div id="base-handie-view" hidden aria-label="Mensajería base y handie" data-front-disabled>
           <div class="crm-dashboard-header"><div><h2 hidden>Base / Handie</h2><p hidden>Mensajes y audios guardados de los conductores.</p></div><div class="base-handie-actions"><button type="button" id="base-handie-notifications">Activar avisos</button><button type="button" id="base-handie-refresh">Actualizar</button></div></div>
@@ -445,7 +451,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="js/app.js?v=dashboard-release-20261209-75"></script>
+<script src="js/app.js?v=dashboard-release-20261209-76"></script>
   <script src="js/boot.js?v=boot-20261208-01"></script>
 </body>
 </html>

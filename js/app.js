@@ -288,6 +288,7 @@ let operationalMapContainerId = null;
 let operationalMarkerGroup = null;
 let operationalMapRefreshInFlight = false;
 let mapViewerFilter = 'EN VIAJE';
+let mapViewerFitNext = true;
 let operationalStatusFilter = 'EN VIAJE';
 
 function isDriverInTravel(item) {
@@ -432,7 +433,7 @@ function renderOperationalDashboard(snapshot) {
     : 'Todos los choferes de este filtro tienen ubicación reciente.';
 }
 
-function renderOperationalMap(items, targetId = 'operational-map') {
+function renderOperationalMap(items, targetId = 'operational-map', options = {}) {
   const node = document.getElementById(targetId);
   if (!node || typeof L === 'undefined') return;
   if (!operationalMap || operationalMapContainerId !== targetId) {
@@ -479,6 +480,10 @@ function passengerVehicleIcon(item = {}) {
   return L.divIcon({ className: 'operational-vehicle-marker', html: svg, iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -22] });
 }
 
+  if (options.fit && spreadPoints.length) {
+    const bounds = spreadPoints.map(({ lat, lng }) => [lat, lng]);
+    operationalMap.fitBounds(bounds, { padding: [32, 32], maxZoom: 15 });
+  }
   spreadPoints.forEach(({ item, lat, lng }) => {
     const gpsLabel = item.sessionActive === true ? 'GPS activo' : 'Última ubicación conocida';
     L.marker([lat, lng], { icon: passengerVehicleIcon(item) }).bindPopup(`<strong>${crmEscape(item.driverName || [item.firstName, item.lastName].filter(Boolean).join(' ') || 'Conductor')}</strong><br>${crmEscape(item.vehicle?.plate || item.vehicle?.domain || 'Sin vehículo')}<br><strong>${crmEscape(operationalStateLabel(item))}</strong><br><strong>${gpsLabel}</strong><br><small>Último dato (Argentina): ${crmEscape(item.lastSee ? formatArgentinaDate(item.lastSee) : '—')}</small>`).addTo(operationalMarkerGroup);
@@ -530,9 +535,11 @@ async function loadMapViewer() {
     filterNode.innerHTML = filters.map(([value, label, count]) => `<button type="button" data-filter="${value}" class="${value === mapViewerFilter ? 'active' : ''}">${label}<b>${crmEscape(count)}</b></button>`).join('');
     filterNode.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
       mapViewerFilter = button.dataset.filter || 'TODOS';
+      mapViewerFitNext = true;
       filterNode.querySelectorAll('button').forEach(item => item.classList.toggle('active', item === button));
       const filtered = list.filter(item => operationalFilterMatches(item, mapViewerFilter));
-      renderOperationalMap(filtered, 'map-view-map');
+      renderOperationalMap(filtered, 'map-view-map', { fit: mapViewerFitNext });
+      mapViewerFitNext = false;
       status.textContent = `Actualizado ${formatArgentinaTime()} · ${filtered.length} vehículo(s)`
     }));
     const filtered = list.filter(item => operationalFilterMatches(item, mapViewerFilter));
