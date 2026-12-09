@@ -1,0 +1,394 @@
+/* Capa de branding final del dashboard Livre.
+   Se carga después de style.css y unifica tipografía, tablas, formularios,
+   botones y encabezados de todas las secciones de gestión y operaciones. */
+
+:root {
+  --brand-red: #E8003D;
+  --brand-red-dark: #B50030;
+  --brand-ink: #101820;
+  --brand-text: #1F2933;
+  --brand-muted: #667085;
+  --brand-line: #E4E7EC;
+  --brand-line-strong: #D0D5DD;
+  --brand-surface: #FFFFFF;
+  --brand-soft: #F7F8FA;
+  --brand-radius: 12px;
+  --brand-radius-sm: 8px;
+  --brand-shadow: 0 1px 2px rgba(16, 24, 32, .05), 0 4px 14px rgba(16, 24, 32, .06);
+  --brand-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---------- Tipografía base de toda la gestión ---------- */
+body #driver-management-view,
+body #vehicle-management-view,
+body #owner-management-view,
+body #travel-management-view,
+body #operational-view,
+body #agency-commissions-view,
+body #tariff-view,
+body [id$="-modal"] {
+  font-family: var(--brand-font) !important;
+  color: var(--brand-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Encabezados de sección ---------- */
+body .driver-management-heading,
+body #driver-management-view h2,
+body #vehicle-management-view h2,
+body #owner-management-view h2,
+body #travel-management-view h2,
+body #operational-view .operational-section-header h3,
+body #agency-commissions-view h2,
+body #tariff-view h2 {
+  font-family: var(--brand-font) !important;
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -.01em;
+  color: var(--brand-ink);
+  border: 0;
+  padding: 0 0 6px;
+  margin: 0;
+  text-transform: none;
+}
+
+body .driver-management-heading {
+  color: var(--brand-ink);
+  border-bottom: 2px solid var(--brand-red);
+  padding-bottom: 10px;
+  margin-bottom: 4px;
+}
+
+/* ---------- Barras de herramientas (buscar, mostrar, acciones) ---------- */
+body .driver-management-actions,
+body .vehicle-management-toolbar,
+body .owner-management-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  font-size: .8rem;
+  color: var(--brand-muted);
+}
+
+body .vehicle-management-toolbar > input,
+body #vehicle-management-search,
+body #owner-management-search,
+body #driver-management-search {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--brand-line-strong);
+  border-radius: 999px;
+  background: var(--brand-surface);
+  color: var(--brand-text);
+  font: inherit;
+  font-size: .85rem;
+  width: min(300px, 100%);
+  box-sizing: border-box;
+}
+
+body input:focus-visible,
+body select:focus-visible,
+body textarea:focus-visible {
+  outline: 2px solid var(--brand-red);
+  outline-offset: 1px;
+}
+
+/* ---------- Tablas: una sola forma para todas ---------- */
+body .driver-management-table,
+body .vehicle-management-table,
+body .owner-management-table,
+body .travel-management-table,
+body #owner-management-table,
+body #agency-commissions-table,
+body #operational-drivers {
+  border: 1px solid var(--brand-line);
+  border-radius: var(--brand-radius);
+  background: var(--brand-surface);
+  box-shadow: var(--brand-shadow);
+  overflow: hidden;
+}
+
+body .driver-management-table table,
+body .vehicle-management-table table,
+body .travel-management-table table,
+body #owner-management-table table,
+body #agency-commissions-table table,
+body #operational-drivers table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--brand-font);
+  font-size: .84rem;
+  color: var(--brand-text);
+}
+
+body .driver-management-table th,
+body .vehicle-management-table th,
+body .travel-management-table th,
+body #owner-management-table th,
+body #agency-commissions-table th,
+body #operational-drivers th {
+  padding: 11px 14px;
+  background: var(--brand-soft);
+  border-bottom: 1px solid var(--brand-line);
+  color: var(--brand-muted);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+}
+
+body .driver-management-table th input,
+body .vehicle-management-table th input {
+  display: block;
+  width: 100%;
+  min-width: 90px;
+  margin-top: 6px;
+  padding: 6px 8px;
+  border: 1px solid var(--brand-line-strong);
+  border-radius: var(--brand-radius-sm);
+  background: var(--brand-surface);
+  color: var(--brand-text);
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  box-sizing: border-box;
+}
+
+body .driver-management-table td,
+body .vehicle-management-table td,
+body .travel-management-table td,
+body #owner-management-table td,
+body #agency-commissions-table td,
+body #operational-drivers td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--brand-line);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+body .driver-management-table tbody tr:hover,
+body .vehicle-management-table tbody tr:hover,
+body .travel-management-table tbody tr:hover,
+body #owner-management-table tbody tr:hover,
+body #operational-drivers tbody tr:hover {
+  background: #FFF5F7;
+}
+
+body .driver-management-table tbody tr:last-child td,
+body .vehicle-management-table tbody tr:last-child td,
+body #owner-management-table tbody tr:last-child td,
+body #operational-drivers tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Pie de tabla: total, tamaño y paginación */
+body .driver-management-table + .driver-table-footer,
+body .driver-table-footer,
+body .vehicle-table-footer,
+body .travel-table-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-top: 1px solid var(--brand-line);
+  background: var(--brand-soft);
+  color: var(--brand-muted);
+  font-size: .8rem;
+}
+
+body .driver-table-footer button,
+body .vehicle-table-footer button,
+body .travel-table-footer button {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--brand-line-strong);
+  border-radius: 999px;
+  background: var(--brand-surface);
+  color: var(--brand-text);
+  font: inherit;
+  font-size: .78rem;
+  cursor: pointer;
+}
+
+body .driver-table-footer button:disabled,
+body .vehicle-table-footer button:disabled,
+body .travel-table-footer button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+/* Acciones de fila */
+body .driver-action {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--brand-line);
+  border-radius: 999px;
+  background: var(--brand-surface);
+  cursor: pointer;
+  margin-right: 4px;
+}
+
+body .driver-action:hover:not(:disabled) {
+  border-color: var(--brand-red);
+  color: var(--brand-red);
+}
+
+/* ---------- KPI cards (Operaciones) ---------- */
+body .operational-kpi {
+  border: 1px solid var(--brand-line);
+  border-radius: var(--brand-radius);
+  background: var(--brand-surface);
+  box-shadow: var(--brand-shadow);
+  padding: 16px 18px;
+  font-family: var(--brand-font);
+}
+
+body .operational-kpi span {
+  display: block;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--brand-muted);
+}
+
+body .operational-kpi strong {
+  display: block;
+  margin: 6px 0 4px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--brand-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+body .operational-kpi small {
+  font-size: .76rem;
+  color: var(--brand-muted);
+}
+
+body .operational-kpi--primary {
+  border-top: 3px solid var(--brand-red);
+}
+
+body .operational-kpi--primary strong {
+  color: var(--brand-red);
+}
+
+/* ---------- Formularios en ventanas (modales) ---------- */
+body [id$="-modal-box"] {
+  border-radius: 16px;
+  border: 1px solid var(--brand-line);
+  box-shadow: 0 20px 50px rgba(16, 24, 32, .18);
+  font-family: var(--brand-font);
+  color: var(--brand-text);
+}
+
+body [id$="-modal-box"] h2,
+body [id$="-modal-box"] h3 {
+  font-family: var(--brand-font);
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--brand-ink);
+  letter-spacing: -.01em;
+}
+
+body [id$="-modal-box"] label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--brand-muted);
+}
+
+body [id$="-modal-box"] input:not([type="checkbox"]):not([type="radio"]),
+body [id$="-modal-box"] select,
+body [id$="-modal-box"] textarea {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--brand-line-strong);
+  border-radius: var(--brand-radius-sm);
+  background: var(--brand-surface);
+  color: var(--brand-text);
+  font: inherit;
+  font-size: .9rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body [id$="-modal-box"] textarea {
+  height: auto;
+  padding: 10px 12px;
+}
+
+body [id$="-modal-box"] input:focus,
+body [id$="-modal-box"] select:focus,
+body [id$="-modal-box"] textarea:focus {
+  border-color: var(--brand-red);
+  box-shadow: 0 0 0 3px rgba(232, 0, 61, .12);
+  outline: none;
+}
+
+body [id$="-modal-box"] button[type="submit"],
+body [id$="-modal-box"] .primary,
+body [id$="-modal-box"] .btn-primary {
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand-red);
+  color: #fff;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body [id$="-modal-box"] button[type="submit"]:hover {
+  background: var(--brand-red-dark);
+}
+
+body [id$="-modal-box"] button:not([type="submit"]):not(.close):not(.primary) {
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--brand-line-strong);
+  border-radius: 999px;
+  background: var(--brand-surface);
+  color: var(--brand-text);
+  font: inherit;
+  font-size: .88rem;
+  cursor: pointer;
+}
+
+/* ---------- Botones de acción principales de cada sección ---------- */
+body #driver-management-view button.primary,
+body #vehicle-management-view button.primary,
+body #owner-management-view button.primary,
+body #operational-view button.primary {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--brand-red);
+  color: #fff;
+  border: 0;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+body #driver-management-view button.primary:hover,
+body #vehicle-management-view button.primary:hover,
+body #owner-management-view button.primary:hover {
+  background: var(--brand-red-dark);
+}
