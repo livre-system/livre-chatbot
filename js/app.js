@@ -1616,7 +1616,8 @@ async function loadTravelSuggestions(field, value) {
         option.addEventListener('mousedown', event => event.preventDefault());
         option.addEventListener('click', () => {
           const input = document.getElementById(`travel-${field}`);
-          input.value = item.formatted_address || '';
+          input.value = shortAddressText(item.formatted_address) || item.formatted_address || '';
+          input.dataset.fullAddress = item.formatted_address || '';
           geocodeRequests[field] = (geocodeRequests[field] || 0) + 1;
           geocodePoints[field] = [Number(item.latitude), Number(item.longitude)];
           list.hidden = true;
@@ -1642,8 +1643,13 @@ function normalizeTravelAddress(value) {
 function findTravelSuggestion(field, value) {
   const normalized = normalizeTravelAddress(value).toLocaleLowerCase('es-AR');
   return (travelSuggestions[field] || []).find(item =>
-    normalizeTravelAddress(item.formatted_address).toLocaleLowerCase('es-AR') === normalized
+    [item.formatted_address, shortAddressText(item.formatted_address)]
+      .some(text => normalizeTravelAddress(text).toLocaleLowerCase('es-AR') === normalized)
   );
+}
+// Valor que se envía: la dirección completa elegida de la lista, aunque se muestre la corta.
+function travelFullValue(input) {
+  return input?.dataset.fullAddress || input?.value || '';
 }
 
 function applyTravelSuggestion(field) {
@@ -1913,8 +1919,8 @@ async function createTravelFromForm(event) {
   const quoteBox = document.getElementById('travel-quote');
   const cancelButton = document.getElementById('travel-cancel-button');
   const submit = form.querySelector('button[type="submit"]');
-  const origin = normalizeTravelAddress(form.elements.origin.value);
-  const destination = normalizeTravelAddress(form.elements.destination.value);
+  const origin = normalizeTravelAddress(travelFullValue(form.elements.origin));
+  const destination = normalizeTravelAddress(travelFullValue(form.elements.destination));
   const originSuggestion = findTravelSuggestion('origin', origin);
   const destinationSuggestion = findTravelSuggestion('destination', destination);
   if (originSuggestion) applyTravelSuggestion('origin');
@@ -4034,9 +4040,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('travel-create-form')?.addEventListener('submit', createTravelFromForm);
   document.getElementById('travel-cancel-button')?.addEventListener('click', cancelCreatedTravel);
   document.getElementById('travel-programmed')?.addEventListener('change', toggleTravelSchedule);
-  document.getElementById('travel-origin')?.addEventListener('input', event => { geocodePoints.origin = null; refreshTravelMap('origin'); loadTravelSuggestions('origin', event.target.value); });
+  document.getElementById('travel-origin')?.addEventListener('input', event => { delete event.target.dataset.fullAddress; geocodePoints.origin = null; refreshTravelMap('origin'); loadTravelSuggestions('origin', event.target.value); });
   document.getElementById('travel-origin')?.addEventListener('change', () => applyTravelSuggestion('origin'));
-  document.getElementById('travel-destination')?.addEventListener('input', event => { geocodePoints.destination = null; refreshTravelMap('destination'); loadTravelSuggestions('destination', event.target.value); });
+  document.getElementById('travel-destination')?.addEventListener('input', event => { delete event.target.dataset.fullAddress; geocodePoints.destination = null; refreshTravelMap('destination'); loadTravelSuggestions('destination', event.target.value); });
   document.getElementById('travel-destination')?.addEventListener('change', () => applyTravelSuggestion('destination'));
   document.getElementById('vehicle-photo-close')?.addEventListener('click', closeVehiclePhoto);
   document.getElementById('vehicle-photo-modal')?.addEventListener('click', event => {
