@@ -638,3 +638,15 @@ html body #main-header button:not(#hamburger):not(#header-livi-call):hover {
   border-color: var(--text-faint) !important;
   background: var(--graphite-soft) !important;
 }
+
+/* Modo claro: botones del encabezado en negro con letra blanca (contraste, sin rojo) */
+html:not([data-theme="dark"]) body #main-header button:not(#hamburger):not(#header-livi-call) {
+  background: #17212B !important;
+  border-color: #17212B !important;
+  color: #FFFFFF !important;
+}
+html:not([data-theme="dark"]) body #main-header button:not(#hamburger):not(#header-livi-call):hover {
+  background: #2A3644 !important;
+  border-color: #2A3644 !important;
+  color: #FFFFFF !important;
+}
