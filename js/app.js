@@ -353,9 +353,12 @@ async function changeOperationalDriverStatus(driverUserId, status, control) {
 }
 
 // Escala toda la interfaz (objetos, textos, espacios) a partir de 16 px = 100 %.
+// Usa el tamaño base del navegador en rem (no zoom): así no cambia el ancho
+// que ve el CSS ni se multiplica con el zoom de Brave.
 function applyUiScale(px) {
-  const value = Number(px) || 16;
-  document.documentElement.style.zoom = String(value / 16);
+  const value = Math.min(22, Math.max(12, Number(px) || 16));
+  document.documentElement.style.zoom = '';
+  document.documentElement.style.fontSize = value + 'px';
 }
 
 function renderOperationalDashboard(snapshot) {

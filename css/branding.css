@@ -481,14 +481,14 @@ html body .travel-page-heading h2 {
 }
 
 /* Logo de la barra lateral: tamaño legible */
-html body #sidebar #app-logo { height: 50px !important; width: auto !important; max-width: 100% !important; }
+html body #sidebar #app-logo { height: 3.1rem !important; width: auto !important; max-width: 100% !important; }
 
 /* Controles de encabezado y llamada a Livi: una sola escala de tamaño */
 html body #main-header button,
 html body #main-header .header-actions > button {
-  height: 36px !important;
-  min-height: 36px !important;
-  padding: 0 14px !important;
+  height: 2.25rem !important;
+  min-height: 2.25rem !important;
+  padding: 0 .9rem !important;
   border: 1px solid var(--border) !important;
   border-radius: 999px !important;
   background: var(--graphite) !important;
@@ -501,9 +501,9 @@ html body #main-header .header-actions > button {
 }
 html body #main-header button:hover { border-color: var(--brand-red) !important; color: var(--brand-red) !important; }
 html body #main-header #header-livi-call {
-  width: 36px !important;
-  height: 36px !important;
-  min-width: 36px !important;
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+  min-width: 2.25rem !important;
   padding: 0 !important;
   border: 0 !important;
   border-radius: 50% !important;
@@ -516,15 +516,15 @@ html body #main-header #header-livi-call:hover { background: var(--brand-red-dar
 
 /* Botón flotante de Livi: mismo tamaño y color de marca que el del encabezado */
 html body #livi-floating-button {
-  width: 48px !important;
-  min-width: 48px !important;
-  max-width: 48px !important;
-  height: 48px !important;
-  max-height: 48px !important;
+  width: 3rem !important;
+  min-width: 3rem !important;
+  max-width: 3rem !important;
+  height: 3rem !important;
+  max-height: 3rem !important;
   padding: 0 !important;
   border: 0 !important;
   border-radius: 50% !important;
   background: var(--brand-red) !important;
   box-shadow: 0 8px 20px rgba(232, 0, 61, .35) !important;
 }
-html body #livi-floating-panel { right: 18px !important; bottom: 18px !important; width: auto !important; }
+html body #livi-floating-panel { right: 1.1rem !important; bottom: 1.1rem !important; width: auto !important; }
