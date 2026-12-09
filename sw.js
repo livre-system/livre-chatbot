@@ -1,4 +1,4 @@
-const CACHE_NAME = 'livre-shell-v169';
+const CACHE_NAME = 'livre-shell-v170';
 const APP_SHELL = [
   './',
   './index.html',
@@ -41,6 +41,13 @@ self.addEventListener('fetch', event => {
           caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
           return response;
         }).catch(() => caches.match('./index.html'))
+      : /\.(css|js)$/.test(requestUrl.pathname)
+      // CSS y JS: primero red (siempre la última versión), caché solo si no hay conexión
+      ? fetch(event.request, { cache: 'no-store' }).then(response => {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+          return response;
+        }).catch(() => caches.match(event.request))
       : caches.match(event.request).then(cached => cached || fetch(event.request, { cache: 'no-store' }).then(response => {
           const copy = response.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
