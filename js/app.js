@@ -3098,6 +3098,57 @@ function showCryptoModal() {
 let liveLiviConversation = null;
 let liveLiviConnecting = false;
 
+// Client tools for the Livi Dashboard (operaciones) agent. They run in the
+// operator's browser with the operator's token. create_trip is intentionally
+// not wired yet: it stays on the existing "Crear un viaje" form until it has
+// an explicit confirmation step.
+function liviDashboardClientTools() {
+  const summarizeTrip = item => ({
+    id: item.id,
+    origen: item.origen,
+    destino: item.destino,
+    estado: item.status,
+    pasajero: item.whatsapp_user || null,
+  });
+  const fetchLiveTrips = async ({ state = '', limit = 10 } = {}) => {
+    const qs = new URLSearchParams({ page: '1', size: String(Math.min(Math.max(Number(limit) || 10, 1), 20)), state });
+    const res = await fetch(`${HASH_CLOUD_URL}/crm/travels/live?${qs}`, { headers: { Authorization: 'Bearer ' + getToken() } });
+    if (!res.ok) throw new Error(`No se pudieron leer los viajes (${res.status}).`);
+    return res.json();
+  };
+  return {
+    get_last_trip: async () => {
+      const data = await fetchLiveTrips({ limit: 1 });
+      const trip = data.items?.[0];
+      return trip ? JSON.stringify(summarizeTrip(trip)) : 'No hay viajes registrados.';
+    },
+    get_pending_trips: async () => {
+      const data = await fetchLiveTrips({ state: 'SEARCHING_DRIVER', limit: 10 });
+      return JSON.stringify({ total: data.total ?? (data.items || []).length, viajes: (data.items || []).map(summarizeTrip) });
+    },
+    get_trip_details: async ({ trip_id } = {}) => {
+      if (!trip_id) return 'Falta el ID del viaje.';
+      const res = await fetch(`${HASH_CLOUD_URL}/crm/trips/${encodeURIComponent(trip_id)}/timeline`, { headers: { Authorization: 'Bearer ' + getToken() } });
+      if (!res.ok) return `No encontré el viaje ${trip_id} (${res.status}).`;
+      return JSON.stringify(await res.json()).slice(0, 4000);
+    },
+    get_operational_summary: async () => {
+      const snapshot = await apiOperational();
+      const drivers = snapshot.drivers || snapshot.drivers_by_vehicle || snapshot.driver_statuses || [];
+      const items = Array.isArray(drivers) ? drivers : drivers.items || drivers.content || [];
+      const countState = state => items.filter(item => operationalStateLabel(item) === state).length;
+      const pending = await fetchLiveTrips({ state: 'SEARCHING_DRIVER', limit: 1 });
+      return JSON.stringify({
+        choferes: items.length,
+        disponibles: countState('DISPONIBLE'),
+        en_viaje: countState('EN VIAJE'),
+        viajes_pendientes: pending.total ?? null,
+      });
+    },
+    create_trip: async () => 'La creación de viajes por voz todavía no está habilitada. Usá el formulario "Crear un viaje" del dashboard.',
+  };
+}
+
 async function toggleLiveLiviCall() {
   const button = document.getElementById('header-livi-call');
   if (!button || liveLiviConnecting) return;
@@ -3119,6 +3170,7 @@ async function toggleLiveLiviCall() {
     const session = await Conversation.startSession({
       signedUrl: token.signed_url,
       connectionType: 'websocket',
+      clientTools: liviDashboardClientTools(),
       onConnect: () => { liveLiviConversation = session; button.classList.remove('is-connecting'); button.classList.add('is-active'); button.setAttribute('aria-label', 'Finalizar llamada con Livi'); },
       onDisconnect: details => { console.info('Livi call disconnected', details); liveLiviConversation = null; button.classList.remove('is-active', 'is-connecting'); button.setAttribute('aria-label', 'Llamar a Livi'); const reason = details?.reason ? `${details.reason}${details.message ? ': ' + details.message : ''}` : 'sin motivo informado'; setSyncStatus('error', `La llamada con Livi se cortó (${reason}).`); },
       onError: error => { console.error('Livi call error:', error); button.classList.remove('is-active', 'is-connecting'); setSyncStatus('error', `Error en la llamada con Livi: ${error?.message || error}`); },
