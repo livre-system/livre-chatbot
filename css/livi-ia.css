@@ -112,3 +112,57 @@
   #chat-workspace #mobile-active-chat-name { display: none; }
   #chat-workspace #chat-history-toggle { display: none; }
 }
+
+/* Estado vacío: etiqueta y título separados */
+#message-list .livi-empty-kicker {
+  display: block;
+  margin-bottom: 6px;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  color: var(--lime);
+}
+#message-list .livi-empty-state > strong {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+#message-list .livi-empty-state > p {
+  margin: 6px 0 0;
+  color: var(--text-dim);
+}
+
+/* Títulos de conversación completos (sin cortar a "conve...") */
+#chat-list .chat-list-select {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.3;
+}
+
+/* Botón "Nueva": mismo estilo de pastilla */
+#chat-history .chat-history-header button,
+#chat-history #new-chat-btn,
+#chat-history [data-action="new-chat"] {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--graphite);
+  color: var(--text);
+  padding: 6px 12px;
+  font-size: .78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#chat-history .chat-history-header button:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+/* Encabezado de conversaciones: etiqueta alineada, sin barra de ancho completo */
+#chat-history .chat-history-header > strong {
+  display: inline-block;
+  width: auto;
+  flex: 0 1 auto;
+}
