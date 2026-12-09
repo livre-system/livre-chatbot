@@ -451,3 +451,9 @@ body #crm-table-wrap input[type="text"] {
   font-size: .85rem;
   box-sizing: border-box;
 }
+
+/* Choferes: que la tabla entre en pantalla sin cortar la columna Código */
+body .driver-management-table table { min-width: 0 !important; table-layout: auto; }
+body .driver-management-table td,
+body .driver-management-table th { padding-left: 10px; padding-right: 10px; }
+body .driver-management-table td[data-label="Email"] { max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
