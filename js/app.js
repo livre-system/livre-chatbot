@@ -2962,22 +2962,9 @@ function showUpgradeModal() {
         </ul>
         <p class="upgrade-price">$5 USD / mes</p>
         <div class="upgrade-pay-btns">
-          <a class="upgrade-pay-btn" href="https://www.paypal.com/ncp/payment/VPXEFLL833YWN" target="_blank" rel="noopener">
-            <img class="pay-logo" src="images/paypal-icon.svg" alt="PayPal">
-          </a>
           <button type="button" class="upgrade-pay-btn" id="upgrade-btn-mp">
             <img class="pay-logo" src="images/mercado_pago.svg" alt="Mercado Pago">
           </button>
-          <button type="button" class="upgrade-pay-btn" id="upgrade-btn-usdt">
-            <img class="pay-logo" src="images/btc-usdt.svg" alt="Crypto">
-          </button>
-        </div>
-        <div id="upgrade-usdt-panel" hidden>
-          <p class="usdt-wallet-label">Enviá exactamente <strong>10 USDT</strong> por red Tron (TRC20):</p>
-          <div class="usdt-wallet-row">
-            <span class="usdt-wallet-addr">TDPfrfpipHtENAANT2zkgLZNFmZE6MaJRw</span>
-            <button type="button" id="upgrade-usdt-copy">Copiar</button>
-          </div>
         </div>
       </div>
     `;
@@ -3004,17 +2991,6 @@ function showUpgradeModal() {
       btn.querySelector('span:last-child').textContent = 'Mercado Pago';
     });
 
-    // USDT — despliega wallet inline
-    document.getElementById('upgrade-btn-usdt')?.addEventListener('click', () => {
-      const panel = document.getElementById('upgrade-usdt-panel');
-      panel.hasAttribute('hidden') ? panel.removeAttribute('hidden') : panel.setAttribute('hidden', '');
-    });
-    document.getElementById('upgrade-usdt-copy')?.addEventListener('click', () => {
-      const btn = document.getElementById('upgrade-usdt-copy');
-      fallbackCopy('TDPfrfpipHtENAANT2zkgLZNFmZE6MaJRw', null);
-      btn.textContent = '✓';
-      setTimeout(() => { btn.textContent = 'Copiar'; }, 2000);
-    });
   }
   modal.removeAttribute('hidden');
 }
@@ -3034,77 +3010,7 @@ function fallbackCopy(text, statusEl) {
   document.body.removeChild(ta);
 }
 
-let _paypalRendered = false;
 
-function showCryptoModal() {
-  const modal = document.getElementById("crypto-modal");
-  if (!modal) return;
-  modal.removeAttribute("hidden");
-  document.getElementById("crypto-modal-close").onclick = () => modal.setAttribute("hidden", "");
-  modal.addEventListener("click", (e) => { if (e.target === modal) modal.setAttribute("hidden", ""); });
-
-  // Registrar email pendiente de pago
-  const token = getToken();
-  if (token) {
-    fetch(HASH_CLOUD_URL + '/auth/payment/pending', {
-      method: 'POST',
-      headers: { 'Authorization': 'Bearer ' + token }
-    }).catch(() => {});
-  }
-
-  // Copiar wallet USDT
-  const copyBtn = document.getElementById("crypto-copy-btn");
-  const WALLET = "TDPfrfpipHtENAANT2zkgLZNFmZE6MaJRw";
-  if (copyBtn) copyBtn.onclick = () => fallbackCopy(WALLET, null);
-
-  // Selector de método de pago
-  const methodBtns = document.querySelectorAll(".pay-method-btn");
-  const panels = document.querySelectorAll(".pay-panel");
-
-  methodBtns.forEach(btn => {
-    btn.onclick = () => {
-      methodBtns.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      const method = btn.dataset.method;
-      panels.forEach(p => p.setAttribute("hidden", ""));
-      const panel = document.getElementById("pay-panel-" + method);
-      if (panel) panel.removeAttribute("hidden");
-
-      // Renderizar PayPal solo una vez
-      if (method === "paypal" && !_paypalRendered && window.paypal) {
-        _paypalRendered = true;
-        paypal.HostedButtons({ hostedButtonId: "VPXEFLL833YWN" }).render("#paypal-container-VPXEFLL833YWN");
-      }
-    };
-  });
-
-  // Mercado Pago
-  const mpBtn = document.getElementById("mp-pay-btn");
-  if (mpBtn) {
-    mpBtn.onclick = async () => {
-      mpBtn.disabled = true;
-      mpBtn.textContent = "Generando link...";
-      try {
-        const res = await fetch(HASH_CLOUD_URL + '/payments/mercadopago/create', {
-          method: 'POST',
-          headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ amount: 5, description: "HASH Pro" }),
-        });
-        const data = await res.json();
-        if (data.init_point) {
-          window.open(data.init_point, '_blank');
-        } else {
-          mpBtn.textContent = "Error, intentá de nuevo";
-        }
-      } catch {
-        mpBtn.textContent = "Error, intentá de nuevo";
-      } finally {
-        mpBtn.disabled = false;
-        setTimeout(() => { mpBtn.textContent = "Pagar con Mercado Pago"; }, 3000);
-      }
-    };
-  }
-}
 let liveLiviConversation = null;
 let liveLiviConnecting = false;
 

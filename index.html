@@ -28,8 +28,8 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
   <script src="js/theme-init.js?v=light-default-20261118-01"></script>
   <link rel="stylesheet" href="css/livre-tokens.css">
-  <link rel="stylesheet" href="css/style.css?v=dashboard-release-20261209-60">
-  <link rel="stylesheet" href="css/branding.css?v=dashboard-release-20261209-60">
+  <link rel="stylesheet" href="css/style.css?v=dashboard-release-20261209-61">
+  <link rel="stylesheet" href="css/branding.css?v=dashboard-release-20261209-61">
   <link rel="stylesheet" href="css/livi-ia.css?v=livi-ia-4">
 </head>
 <body>
@@ -441,53 +441,10 @@
       <div id="settings-actions"></div>
     </div>
   </div>
-  <!-- Modal pago -->
-  <div id="crypto-modal" hidden role="dialog" aria-modal="true">
-    <div id="crypto-modal-box">
-      <button type="button" id="crypto-modal-close">✕</button>
-      <div id="crypto-modal-icon"><img src="images/favicon.png" alt="HASH"></div>
-      <h3>Activar HASH Pro</h3>
-      <p id="crypto-modal-desc">Elegí cómo querés pagar tu plan.</p>
 
-      <!-- Selector de método -->
-      <div id="payment-method-selector">
-        <button type="button" class="pay-method-btn active" data-method="usdt">₮ USDT</button>
-        <button type="button" class="pay-method-btn" data-method="paypal">PayPal</button>
-        <button type="button" class="pay-method-btn" data-method="mp">Mercado Pago</button>
-      </div>
-
-      <!-- USDT -->
-      <div id="pay-panel-usdt" class="pay-panel">
-        <img id="crypto-qr" src="images/trc20.png" alt="QR USDT TRC20">
-        <div id="crypto-address-row">
-          <span id="crypto-address" data-real="TDPfrfpipHtENAANT2zkgLZNFmZE6MaJRw">TDPfrfpipHtENAANT2zkgLZNFmZE6MaJRw</span>
-          <button type="button" id="crypto-copy-btn">Copiar</button>
-        </div>
-        <p id="crypto-note">Solo red Tron (TRC20). Enviá exactamente 10 USDT.</p>
-      </div>
-
-      <!-- PayPal -->
-      <div id="pay-panel-paypal" class="pay-panel" hidden>
-        <p class="pay-desc">Pagá $10 USD de forma segura con PayPal.</p>
-        <div id="paypal-container-VPXEFLL833YWN"></div>
-      </div>
-
-      <!-- Mercado Pago -->
-      <div id="pay-panel-mp" class="pay-panel" hidden>
-        <p class="pay-desc">Pagá con Mercado Pago. Aceptamos tarjetas y saldo.</p>
-        <button type="button" id="mp-pay-btn">Pagar con Mercado Pago</button>
-      </div>
-
-      <a id="crypto-support-link" href="https://t.me/hashsupp_bot" target="_blank">¿Problemas? Contactá soporte</a>
-    </div>
-  </div>
-
-  <!-- PayPal SDK -->
-  <script src="https://www.paypal.com/sdk/js?client-id=BAA_RwSSwEfH3wEm_UCqcLBLdWJkjJI8TyXlrXjjHKXWfrMZ6xqeiL7BbLFokKtxclmxqPyqsE1CnW9Kuo&components=hosted-buttons&disable-funding=venmo&currency=USD"></script>
-  
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="js/app.js?v=dashboard-release-20261209-60"></script>
+<script src="js/app.js?v=dashboard-release-20261209-61"></script>
   <script src="js/boot.js?v=boot-20261208-01"></script>
 </body>
 </html>
