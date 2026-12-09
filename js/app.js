@@ -364,7 +364,11 @@ function renderOperationalDashboard(snapshot) {
     const text = [item.driverIdForCarrier, item.driverUserId, item.firstName, item.lastName, vehicle.domain, vehicle.model, vehicle.mark].join(' ').toLowerCase();
     return (!search || text.includes(search)) && operationalFilterMatches(item, activeFilter);
   });
-  const countByState = state => filtered.filter(item => operationalStateLabel(item) === state).length;
+  // Las tarjetas resumen toda la operación: no dependen del filtro ni del buscador.
+  const isAvailableNow = item => operationalStateLabel(item) === 'DISPONIBLE' && item.sessionActive === true;
+  const gpsActive = items.filter(item => item.sessionActive === true).length;
+  const availableNow = items.filter(isAvailableNow).length;
+  const onTrip = items.filter(item => operationalStateLabel(item) === 'EN VIAJE').length;
   const activity = snapshot.activity || {};
   const tripStatuses = activity.trips?.by_status_and_type || {};
   const countTripStatus = statuses => Object.entries(tripStatuses)
@@ -375,10 +379,10 @@ function renderOperationalDashboard(snapshot) {
   const whatsappRequests = activity.whatsapp?.trip_requests;
   const crmRequests = activity.crm?.trip_requests;
   const kpis = [
-    ['Choferes visibles', filtered.length, 'operational-kpi--primary', 'Cuentas activas en esta vista'],
-    ['Disponibles', countByState('DISPONIBLE'), '', 'Listos para recibir viaje'],
-    ['En viaje', countByState('EN VIAJE'), '', 'Viaje activo no terminal'],
-    ['Sesión GPS activa', filtered.filter(item => item.sessionActive === true).length, '', 'Choferes con sesión activa'],
+    ['Choferes totales', items.length, 'operational-kpi--primary', 'Cuentas de choferes de la empresa'],
+    ['Disponibles', availableNow, '', 'Estado disponible y GPS activo'],
+    ['En viaje', onTrip, '', 'Viaje activo no terminal'],
+    ['Sesión GPS activa', gpsActive, '', 'Choferes con sesión GPS activa'],
     ['Viajes realizados', completedTrips, '', 'Viajes finalizados'],
     ['Cancelados', cancelledTrips, '', 'Viajes cancelados'],
     ['Pedidos WhatsApp', whatsappRequests ?? '—', '', 'Pedidos registrados por WhatsApp'],
@@ -387,7 +391,9 @@ function renderOperationalDashboard(snapshot) {
   document.getElementById('operational-kpis').innerHTML = kpis.map(([label, amount, modifier, note]) =>
     `<article class="operational-kpi ${modifier}"><span>${crmEscape(label)}</span><strong>${crmEscape(amount)}</strong><small>${crmEscape(note)}</small></article>`
   ).join('');
-  const rows = filtered.map(item => {
+  const TABLE_LIMIT = 50;
+  const shown = filtered.slice(0, TABLE_LIMIT);
+  const rows = shown.map(item => {
     const vehicle = item.vehicle || {};
     const name = [item.firstName, item.lastName].filter(Boolean).join(' ').trim() || item.driverName || '—';
     const state = stateLabel(item);
@@ -397,7 +403,7 @@ function renderOperationalDashboard(snapshot) {
     const statusOptions = Object.entries(OPERATIONAL_STATUS_LABELS).map(([value, label]) => `<option value="${value}" ${item.operationalStatus === value ? 'selected' : ''}>${label}</option>`).join('');
     return `<tr><td><strong>${crmEscape(name)}</strong><small>${crmEscape(item.driverIdForCarrier ?? item.driverUserId ?? '—')}</small></td><td>${crmEscape(vehicle.plate || vehicle.domain || '—')}<small>${crmEscape(`${vehicle.mark || ''} ${vehicle.model || ''}`.trim())}</small></td><td><span class="vehicle-state vehicle-state--${stateClass}">${state}</span></td><td><span class="vehicle-state vehicle-state--${gpsClass}">${gpsLabel}</span><small>${crmEscape(item.lastSee || 'Sin registro')}</small></td><td><select class="operational-status-control" data-driver-user-id="${crmEscape(item.driverUserId)}" aria-label="Estado operativo">${statusOptions}</select></td></tr>`;
   }).join('');
-  document.getElementById('operational-drivers').innerHTML = `<div class="operational-table-scroll"><table><thead><tr><th>Chofer</th><th>Vehículo</th><th>Estado</th><th>GPS</th><th>Actualizar estado</th></tr></thead><tbody>${rows || '<tr><td colspan="5">No hay choferes para este filtro.</td></tr>'}</tbody></table></div><small>Mostrando ${filtered.length} de ${items.length} choferes.</small>`;
+  document.getElementById('operational-drivers').innerHTML = `<div class="operational-table-scroll"><table><thead><tr><th>Chofer</th><th>Vehículo</th><th>Estado</th><th>GPS</th><th>Actualizar estado</th></tr></thead><tbody>${rows || '<tr><td colspan="5">No hay choferes para este filtro.</td></tr>'}</tbody></table></div><small>Mostrando ${shown.length} de ${filtered.length} choferes que coinciden${filtered.length > TABLE_LIMIT ? ' (usá el buscador o los filtros para ver más)' : ''}.</small>`;
   document.querySelectorAll('.operational-status-control').forEach(control => control.addEventListener('change', event => changeOperationalDriverStatus(control.dataset.driverUserId, event.target.value, control)));
   const filters = [['TODOS', items.length], ['DISPONIBLE', items.filter(i => operationalFilterMatches(i, 'DISPONIBLE')).length], ['NO DISPONIBLE', items.filter(i => stateLabel(i) === 'NO DISPONIBLE').length], ['FUERA DE SERVICIO', items.filter(i => stateLabel(i) === 'FUERA DE SERVICIO').length], ['EN VIAJE', items.filter(i => stateLabel(i) === 'EN VIAJE').length]];
   const filterNode = document.getElementById('operational-status-filters');
