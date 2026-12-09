@@ -3840,9 +3840,9 @@ document.addEventListener('DOMContentLoaded', () => {
         button.style.setProperty('width', desktop ? 'auto' : '100%', 'important');
         button.style.setProperty('min-height', desktop ? '40px' : '40px', 'important');
         button.style.setProperty('padding', desktop ? '8px 12px' : '8px 6px', 'important');
-        button.style.setProperty('background', desktop ? 'var(--surface, #ffffff)' : '#242832', 'important');
-        button.style.setProperty('color', desktop ? 'var(--text, #20242b)' : '#f5f7fa', 'important');
-        button.style.setProperty('border', desktop ? '1px solid var(--border, #d8dce3)' : '1px solid var(--border)', 'important');
+        button.style.setProperty('background', '#242832', 'important');
+        button.style.setProperty('color', '#f5f7fa', 'important');
+        button.style.setProperty('border', '1px solid var(--border)', 'important');
         button.style.setProperty('border-radius', '10px', 'important');
         button.style.setProperty('font-size', '.68rem', 'important');
         button.style.setProperty('font-weight', '600', 'important');
