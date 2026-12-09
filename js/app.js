@@ -361,6 +361,14 @@ function applyUiScale(px) {
   document.documentElement.style.fontSize = value + 'px';
 }
 
+const OPERATIONAL_EMPTY_TEXT = {
+  'EN VIAJE': 'Ningún chofer en viaje ahora.',
+  'DISPONIBLE': 'Ningún chofer disponible con GPS activo ahora.',
+  'NO DISPONIBLE': 'Ningún chofer marcado como no disponible.',
+  'FUERA DE SERVICIO': 'Ningún chofer fuera de servicio.',
+  'TODOS': 'Todavía no hay choferes que usen la app hoy.',
+};
+
 function renderOperationalDashboard(snapshot) {
   operationalSnapshot = snapshot;
   const dashboard = snapshot.drivers || snapshot.drivers_by_vehicle || snapshot.driver_statuses || [];
@@ -406,14 +414,20 @@ function renderOperationalDashboard(snapshot) {
     const statusOptions = Object.entries(OPERATIONAL_STATUS_LABELS).map(([value, label]) => `<option value="${value}" ${item.operationalStatus === value ? 'selected' : ''}>${label}</option>`).join('');
     return `<tr><td><strong>${crmEscape(name)}</strong><small>${crmEscape(item.lastSee ? 'Visto: ' + formatArgentinaTime(new Date(item.lastSee)) : 'Sin registro')}</small></td><td>${crmEscape(vehicle.plate || vehicle.domain || '—')}<small>${crmEscape(`${vehicle.mark || ''} ${vehicle.model || ''}`.trim())}</small></td><td><span class="vehicle-state vehicle-state--${stateClass}">${state}</span></td><td><span class="vehicle-state vehicle-state--${gpsClass}">${gpsLabel}</span><small>${crmEscape(item.lastSee || 'Sin registro')}</small></td><td><select class="operational-status-control" data-driver-user-id="${crmEscape(item.driverUserId)}" aria-label="Estado operativo">${statusOptions}</select></td></tr>`;
   }).join('');
-  document.getElementById('operational-drivers').innerHTML = `<div class="operational-table-scroll"><table><thead><tr><th>Chofer</th><th>Vehículo</th><th>Estado</th><th>GPS</th><th>Actualizar estado</th></tr></thead><tbody>${rows || '<tr><td colspan="5">No hay choferes para este filtro.</td></tr>'}</tbody></table></div><small>Mostrando ${shown.length} de ${filtered.length} choferes que coinciden${filtered.length > TABLE_LIMIT ? ' (usá el buscador o los filtros para ver más)' : ''}.</small>`;
+  document.getElementById('operational-drivers').innerHTML = `<div class="operational-table-scroll"><table><thead><tr><th>Chofer</th><th>Vehículo</th><th>Estado</th><th>GPS</th><th>Actualizar estado</th></tr></thead><tbody>${rows || `<tr><td colspan="5">${OPERATIONAL_EMPTY_TEXT[activeFilter] || 'No hay choferes para este filtro.'}</td></tr>`}</tbody></table></div><small>Mostrando ${shown.length} de ${filtered.length} choferes que coinciden${filtered.length > TABLE_LIMIT ? ' (usá el buscador o los filtros para ver más)' : ''}.</small>`;
   document.querySelectorAll('.operational-status-control').forEach(control => control.addEventListener('change', event => changeOperationalDriverStatus(control.dataset.driverUserId, event.target.value, control)));
   const filters = [['EN VIAJE', items.filter(i => stateLabel(i) === 'EN VIAJE').length], ['DISPONIBLE', items.filter(i => operationalFilterMatches(i, 'DISPONIBLE')).length], ['NO DISPONIBLE', items.filter(i => stateLabel(i) === 'NO DISPONIBLE').length], ['FUERA DE SERVICIO', items.filter(i => stateLabel(i) === 'FUERA DE SERVICIO').length], ['TODOS', items.length]];
   const filterNode = document.getElementById('operational-status-filters');
   filterNode.innerHTML = filters.map(([label, count]) => `<button type="button" data-filter="${label}" class="${label === activeFilter ? 'active' : ''}">${label}<b>${crmEscape(count)}</b></button>`).join('');
   filterNode.querySelectorAll('button').forEach(button => button.addEventListener('click', () => { operationalStatusFilter = button.dataset.filter || 'EN VIAJE'; filterNode.querySelectorAll('button').forEach(b => b.classList.remove('active')); button.classList.add('active'); renderOperationalDashboard(operationalSnapshot); }));
   // El mapa sigue al filtro elegido: lo que ves en la lista es lo que aparece en el mapa.
-  renderOperationalMap(items.filter(item => operationalFilterMatches(item, activeFilter)));
+  const mapItems = items.filter(item => operationalFilterMatches(item, activeFilter));
+  renderOperationalMap(mapItems);
+  const withoutLocation = mapItems.filter(item => !isLiveMapLocation(item)).length;
+  const note = document.getElementById('operational-map-note');
+  if (note) note.textContent = withoutLocation
+    ? `${withoutLocation} chofer${withoutLocation === 1 ? '' : 'es'} sin ubicación reciente en este filtro (no aparecen en el mapa).`
+    : 'Todos los choferes de este filtro tienen ubicación reciente.';
 }
 
 function renderOperationalMap(items, targetId = 'operational-map') {

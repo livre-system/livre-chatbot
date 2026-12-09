@@ -672,3 +672,10 @@ html body .operational-kpi .kpi-pair { display: inline-flex; align-items: center
 html body .operational-kpi .kpi-pair b { font-size: 1.8rem; font-weight: 700; line-height: 1; }
 html body .operational-kpi .kpi-pair i { font-style: normal; color: var(--text-faint); font-size: 1.4rem; line-height: 1; }
 html body .operational-kpi .kpi-icon { width: 1.5rem; height: 1.5rem; color: var(--brand-red); flex-shrink: 0; stroke-width: 1.6; }
+
+/* Operaciones: nota del mapa y tabla de choferes más compacta */
+html body .operational-map-note { display: block; padding: 8px 2px 0; font-size: .74rem; color: var(--brand-muted); }
+html body #operational-drivers table { table-layout: auto; }
+html body #operational-drivers td, html body #operational-drivers th { padding: 8px 10px !important; font-size: .78rem !important; }
+html body #operational-drivers td:first-child strong { white-space: normal; display: block; max-width: 170px; }
+html body #operational-drivers .operational-status-control { max-width: 150px; width: 100%; }
