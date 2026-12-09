@@ -288,7 +288,7 @@ let operationalMapContainerId = null;
 let operationalMarkerGroup = null;
 let operationalMapRefreshInFlight = false;
 let mapViewerFilter = 'TODOS';
-let operationalStatusFilter = 'DISPONIBLE';
+let operationalStatusFilter = 'TODOS';
 
 function isDriverInTravel(item) {
   return ['assigned', 'arriving', 'in_progress'].includes(String(item.tripStatus || '').toLowerCase());
@@ -374,10 +374,6 @@ function renderOperationalDashboard(snapshot) {
     return (!search || text.includes(search)) && operationalFilterMatches(item, activeFilter);
   });
   // Las tarjetas resumen toda la operación: no dependen del filtro ni del buscador.
-  const isAvailableNow = item => operationalStateLabel(item) === 'DISPONIBLE' && item.sessionActive === true;
-  const gpsActive = items.filter(item => item.sessionActive === true).length;
-  const availableNow = items.filter(isAvailableNow).length;
-  const onTrip = items.filter(item => operationalStateLabel(item) === 'EN VIAJE').length;
   const activity = snapshot.activity || {};
   const tripStatuses = activity.trips?.by_status_and_type || {};
   const countTripStatus = statuses => Object.entries(tripStatuses)
@@ -389,13 +385,9 @@ function renderOperationalDashboard(snapshot) {
   const crmRequests = activity.crm?.trip_requests;
   const kpis = [
     ['Viajes en curso', countTripStatus(['assigned', 'arriving', 'in_progress']), 'operational-kpi--primary', 'Asignados, en camino o en viaje'],
-    ['Disponibles', availableNow, '', 'Estado disponible y GPS activo'],
-    ['En viaje', onTrip, '', 'Viaje activo no terminal'],
-    ['En línea ahora', gpsActive, '', 'Con la app abierta y ubicación en los últimos 2 min'],
     ['Viajes realizados', completedTrips, '', 'Viajes finalizados'],
-    ['Cancelados', cancelledTrips, '', 'Viajes cancelados'],
-    ['Pedidos WhatsApp', whatsappRequests ?? '—', '', 'Pedidos registrados por WhatsApp'],
-    ['Pedidos CRM', crmRequests ?? '—', '', 'Pedidos creados desde el dashboard'],
+    ['Viajes cancelados', cancelledTrips, '', 'Viajes cancelados'],
+    ['Pedidos', `${whatsappRequests ?? 0} · ${crmRequests ?? 0}`, '', '💬 WhatsApp · 🖥️ CRM'],
   ];
   document.getElementById('operational-kpis').innerHTML = kpis.map(([label, amount, modifier, note]) =>
     `<article class="operational-kpi ${modifier}"><span>${crmEscape(label)}</span><strong>${crmEscape(amount)}</strong><small>${crmEscape(note)}</small></article>`
@@ -414,10 +406,10 @@ function renderOperationalDashboard(snapshot) {
   }).join('');
   document.getElementById('operational-drivers').innerHTML = `<div class="operational-table-scroll"><table><thead><tr><th>Chofer</th><th>Vehículo</th><th>Estado</th><th>GPS</th><th>Actualizar estado</th></tr></thead><tbody>${rows || '<tr><td colspan="5">No hay choferes para este filtro.</td></tr>'}</tbody></table></div><small>Mostrando ${shown.length} de ${filtered.length} choferes que coinciden${filtered.length > TABLE_LIMIT ? ' (usá el buscador o los filtros para ver más)' : ''}.</small>`;
   document.querySelectorAll('.operational-status-control').forEach(control => control.addEventListener('change', event => changeOperationalDriverStatus(control.dataset.driverUserId, event.target.value, control)));
-  const filters = [['DISPONIBLE', items.filter(i => operationalFilterMatches(i, 'DISPONIBLE')).length], ['NO DISPONIBLE', items.filter(i => stateLabel(i) === 'NO DISPONIBLE').length], ['FUERA DE SERVICIO', items.filter(i => stateLabel(i) === 'FUERA DE SERVICIO').length], ['EN VIAJE', items.filter(i => stateLabel(i) === 'EN VIAJE').length]];
+  const filters = [['TODOS', items.length], ['DISPONIBLE', items.filter(i => operationalFilterMatches(i, 'DISPONIBLE')).length], ['NO DISPONIBLE', items.filter(i => stateLabel(i) === 'NO DISPONIBLE').length], ['FUERA DE SERVICIO', items.filter(i => stateLabel(i) === 'FUERA DE SERVICIO').length], ['EN VIAJE', items.filter(i => stateLabel(i) === 'EN VIAJE').length]];
   const filterNode = document.getElementById('operational-status-filters');
   filterNode.innerHTML = filters.map(([label, count]) => `<button type="button" data-filter="${label}" class="${label === activeFilter ? 'active' : ''}">${label}<b>${crmEscape(count)}</b></button>`).join('');
-  filterNode.querySelectorAll('button').forEach(button => button.addEventListener('click', () => { operationalStatusFilter = button.dataset.filter || 'DISPONIBLE'; filterNode.querySelectorAll('button').forEach(b => b.classList.remove('active')); button.classList.add('active'); renderOperationalDashboard(operationalSnapshot); }));
+  filterNode.querySelectorAll('button').forEach(button => button.addEventListener('click', () => { operationalStatusFilter = button.dataset.filter || 'TODOS'; filterNode.querySelectorAll('button').forEach(b => b.classList.remove('active')); button.classList.add('active'); renderOperationalDashboard(operationalSnapshot); }));
   // El mapa sigue al filtro elegido: lo que ves en la lista es lo que aparece en el mapa.
   renderOperationalMap(items.filter(item => operationalFilterMatches(item, activeFilter)));
 }
