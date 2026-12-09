@@ -288,7 +288,7 @@ let operationalMapContainerId = null;
 let operationalMarkerGroup = null;
 let operationalMapRefreshInFlight = false;
 let mapViewerFilter = 'TODOS';
-let operationalStatusFilter = 'EN VIAJE';
+let operationalStatusFilter = 'DISPONIBLE';
 
 function isDriverInTravel(item) {
   return ['assigned', 'arriving', 'in_progress'].includes(String(item.tripStatus || '').toLowerCase());
@@ -352,6 +352,12 @@ async function changeOperationalDriverStatus(driverUserId, status, control) {
   }
 }
 
+// Escala toda la interfaz (objetos, textos, espacios) a partir de 16 px = 100 %.
+function applyUiScale(px) {
+  const value = Number(px) || 16;
+  document.documentElement.style.zoom = String(value / 16);
+}
+
 function renderOperationalDashboard(snapshot) {
   operationalSnapshot = snapshot;
   const dashboard = snapshot.drivers || snapshot.drivers_by_vehicle || snapshot.driver_statuses || [];
@@ -379,7 +385,7 @@ function renderOperationalDashboard(snapshot) {
   const whatsappRequests = activity.whatsapp?.trip_requests;
   const crmRequests = activity.crm?.trip_requests;
   const kpis = [
-    ['Choferes totales', items.length, 'operational-kpi--primary', 'Cuentas de choferes de la empresa'],
+    ['Viajes en curso', countTripStatus(['assigned', 'arriving', 'in_progress']), 'operational-kpi--primary', 'Asignados, en camino o en viaje'],
     ['Disponibles', availableNow, '', 'Estado disponible y GPS activo'],
     ['En viaje', onTrip, '', 'Viaje activo no terminal'],
     ['Sesión GPS activa', gpsActive, '', 'Choferes con sesión GPS activa'],
@@ -405,11 +411,12 @@ function renderOperationalDashboard(snapshot) {
   }).join('');
   document.getElementById('operational-drivers').innerHTML = `<div class="operational-table-scroll"><table><thead><tr><th>Chofer</th><th>Vehículo</th><th>Estado</th><th>GPS</th><th>Actualizar estado</th></tr></thead><tbody>${rows || '<tr><td colspan="5">No hay choferes para este filtro.</td></tr>'}</tbody></table></div><small>Mostrando ${shown.length} de ${filtered.length} choferes que coinciden${filtered.length > TABLE_LIMIT ? ' (usá el buscador o los filtros para ver más)' : ''}.</small>`;
   document.querySelectorAll('.operational-status-control').forEach(control => control.addEventListener('change', event => changeOperationalDriverStatus(control.dataset.driverUserId, event.target.value, control)));
-  const filters = [['TODOS', items.length], ['DISPONIBLE', items.filter(i => operationalFilterMatches(i, 'DISPONIBLE')).length], ['NO DISPONIBLE', items.filter(i => stateLabel(i) === 'NO DISPONIBLE').length], ['FUERA DE SERVICIO', items.filter(i => stateLabel(i) === 'FUERA DE SERVICIO').length], ['EN VIAJE', items.filter(i => stateLabel(i) === 'EN VIAJE').length]];
+  const filters = [['DISPONIBLE', items.filter(i => operationalFilterMatches(i, 'DISPONIBLE')).length], ['NO DISPONIBLE', items.filter(i => stateLabel(i) === 'NO DISPONIBLE').length], ['FUERA DE SERVICIO', items.filter(i => stateLabel(i) === 'FUERA DE SERVICIO').length], ['EN VIAJE', items.filter(i => stateLabel(i) === 'EN VIAJE').length]];
   const filterNode = document.getElementById('operational-status-filters');
   filterNode.innerHTML = filters.map(([label, count]) => `<button type="button" data-filter="${label}" class="${label === activeFilter ? 'active' : ''}">${label}<b>${crmEscape(count)}</b></button>`).join('');
-  filterNode.querySelectorAll('button').forEach(button => button.addEventListener('click', () => { operationalStatusFilter = button.dataset.filter || 'EN VIAJE'; filterNode.querySelectorAll('button').forEach(b => b.classList.remove('active')); button.classList.add('active'); renderOperationalDashboard(operationalSnapshot); }));
-  renderOperationalMap(items);
+  filterNode.querySelectorAll('button').forEach(button => button.addEventListener('click', () => { operationalStatusFilter = button.dataset.filter || 'DISPONIBLE'; filterNode.querySelectorAll('button').forEach(b => b.classList.remove('active')); button.classList.add('active'); renderOperationalDashboard(operationalSnapshot); }));
+  // El mapa sigue al filtro elegido: lo que ves en la lista es lo que aparece en el mapa.
+  renderOperationalMap(items.filter(item => operationalFilterMatches(item, activeFilter)));
 }
 
 function renderOperationalMap(items, targetId = 'operational-map') {
@@ -3490,14 +3497,14 @@ function initApp() {
 
   const fontRange = document.getElementById('settings-font-size');
   const fontLabel = document.getElementById('settings-font-label');
-  const savedFont = localStorage.getItem('hash_font_size') || '18';
+  const savedFont = localStorage.getItem('hash_font_size') || '16';
   fontRange.value = savedFont;
-  fontLabel.textContent = savedFont + 'px';
-  document.documentElement.style.setProperty('--font-size-base', savedFont + 'px');
+  fontLabel.textContent = Math.round(Number(savedFont) / 16 * 100) + '%';
+  applyUiScale(savedFont);
   fontRange.addEventListener('input', () => {
     const val = fontRange.value;
-    fontLabel.textContent = val + 'px';
-    document.documentElement.style.setProperty('--font-size-base', val + 'px');
+    fontLabel.textContent = Math.round(Number(val) / 16 * 100) + '%';
+    applyUiScale(val);
     localStorage.setItem('hash_font_size', val);
   });
   const hamburger = document.getElementById('hamburger');
@@ -3964,8 +3971,8 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('theme-toggle')?.setAttribute('aria-pressed', String(next === 'dark'));
     });
   }
-  const savedFont = localStorage.getItem('hash_font_size') || '18';
-  document.documentElement.style.setProperty('--font-size-base', savedFont + 'px');
+  const savedFont = localStorage.getItem('hash_font_size') || '16';
+  applyUiScale(savedFont);
   document.querySelectorAll('#main-navigation .main-nav-item').forEach(btn => {
     btn.addEventListener('click', event => {
       document.querySelectorAll('#main-navigation .main-nav-item').forEach(item => item.classList.remove('main-nav-item--active'));

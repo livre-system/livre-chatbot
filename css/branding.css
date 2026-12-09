@@ -479,3 +479,6 @@ html body .travel-page-heading h2 {
   font-weight: 800 !important;
   letter-spacing: -.035em !important;
 }
+
+/* Logo de la barra lateral: tamaño legible */
+html body #sidebar #app-logo { height: 50px !important; width: auto !important; max-width: 100% !important; }
