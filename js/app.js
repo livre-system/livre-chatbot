@@ -509,7 +509,6 @@ async function loadMapViewer() {
   if (operationalMapRefreshInFlight) return;
   operationalMapRefreshInFlight = true;
   if (refresh) refresh.disabled = true;
-  status.textContent = 'Cargando ubicaciones...';
   try {
     const snapshot = await apiCrm('operational');
     const items = snapshot.drivers || snapshot.drivers_by_vehicle || snapshot.driver_statuses || [];
@@ -534,12 +533,12 @@ async function loadMapViewer() {
       filterNode.querySelectorAll('button').forEach(item => item.classList.toggle('active', item === button));
       const filtered = list.filter(item => operationalFilterMatches(item, mapViewerFilter));
       renderOperationalMap(filtered, 'map-view-map');
-      status.textContent = `Última actualización (Argentina): ${formatArgentinaTime()}. ${filtered.length} vehículo(s) informados.`
+      status.textContent = `Actualizado ${formatArgentinaTime()} · ${filtered.length} vehículo(s)`
     }));
     const filtered = list.filter(item => operationalFilterMatches(item, mapViewerFilter));
     renderOperationalMap(filtered, 'map-view-map');
     operationalMap?.invalidateSize();
-    status.textContent = `Última actualización (Argentina): ${formatArgentinaTime()}. ${filtered.length} vehículo(s) informados.`;
+    status.textContent = `Actualizado ${formatArgentinaTime()} · ${filtered.length} vehículo(s)`;
   } catch (error) {
     status.textContent = 'No se pudieron cargar las ubicaciones.';
     console.error(error);
