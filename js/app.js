@@ -1924,6 +1924,12 @@ async function createTravelFromForm(event) {
   const destination = normalizeTravelAddress(travelFullValue(form.elements.destination));
   const originSuggestion = findTravelSuggestion('origin', origin);
   const destinationSuggestion = findTravelSuggestion('destination', destination);
+  // Toda dirección necesita localidad (Bahía Blanca, Cerri, Ingeniero White o Grünbein): si no, no se cotiza.
+  const LOCALITY_RE = /bah[ií]a blanca|cerri|ingeniero white|gr[uü]nbein/i;
+  if (!LOCALITY_RE.test(origin) || !LOCALITY_RE.test(destination)) {
+    if (status) status.textContent = 'Elegí cada dirección de la lista para que incluya la localidad.';
+    return;
+  }
   if (originSuggestion) applyTravelSuggestion('origin');
   if (destinationSuggestion) applyTravelSuggestion('destination');
   const programmed = form.elements.programmed.checked;
