@@ -1759,6 +1759,10 @@ async function loadTravelPassengers() {
 
 function showTravelForm() {
   hideTravelHistory();
+  document.getElementById('active-front-name').textContent = 'Crear un viaje';
+  document.getElementById('active-front-description').textContent = 'Ingresá las direcciones de origen y destino.';
+  document.getElementById('active-front-name').hidden = false;
+  document.getElementById('active-front-description').hidden = false;
   const lockScreen = document.getElementById('lock-screen');
   const app = document.getElementById('app');
   const view = document.getElementById('travel-form-view');
