@@ -1941,7 +1941,7 @@ async function createTravelFromForm(event) {
   const passengerIdentity = passengerSelect?.value?.trim() || 'web-test';
   travelPassenger = {
     whatsapp_user: passengerIdentity,
-    name: passengerOption?.dataset.name || 'Pasajero web',
+    name: passengerOption?.dataset.name || document.getElementById('travel-passenger-search')?.value?.trim() || 'Pasajero web',
     phone: passengerOption?.dataset.phone || '',
   };
   const scheduledAt = programmed ? `${date}T${time}:00-03:00` : null;
