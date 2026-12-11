@@ -883,3 +883,43 @@ html body #travel-management-view .travel-management-table td {
   border-top: 1px solid var(--brand-line) !important;
 }
 html body #travel-management-view .travel-management-table tbody tr:first-child { background: transparent !important; }
+
+/* Choferes, vehículos, propietarios y clientes: mismas tarjetas, letras y etiquetas que Operaciones */
+html body .driver-management-table,
+html body .vehicle-management-table,
+html body .crm-table-wrap {
+  background: var(--brand-surface) !important;
+  border: 1px solid var(--brand-line) !important;
+  border-radius: var(--brand-radius) !important;
+  box-shadow: var(--brand-shadow) !important;
+  font-family: var(--brand-font) !important;
+  overflow: hidden;
+}
+html body .driver-management-table th,
+html body .vehicle-management-table th,
+html body .crm-table-wrap th {
+  background: transparent !important;
+  color: var(--brand-muted) !important;
+  font-size: .72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+}
+html body .driver-management-table td,
+html body .vehicle-management-table td,
+html body .crm-table-wrap td {
+  color: var(--brand-ink) !important;
+  font-size: .84rem !important;
+  border-top: 1px solid var(--brand-line) !important;
+}
+html body .vehicle-management-toolbar input,
+html body .crm-toolbar input,
+html body .crm-toolbar select {
+  background: var(--brand-surface) !important;
+  color: var(--brand-ink) !important;
+  border: 1px solid var(--brand-line) !important;
+  border-radius: 10px !important;
+  font-family: var(--brand-font) !important;
+  font-size: .86rem !important;
+  min-height: 38px !important;
+}
