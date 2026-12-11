@@ -3620,7 +3620,7 @@ const TRAVEL_HISTORY_COLUMNS = [
   ['tracking_vehicle_model', 'Vehículo'], ['service_type_name', 'Servicio'],
   ['origen', 'Origen'], ['destino', 'Destino'], ['status', 'Estado'],
   ['gross_amount', 'Total'], ['driver_amount', 'Conductor'],
-  ['commission_amount', 'Comisión Livre'], ['commission_percentage', '%'],
+  ['commission_amount', 'Comisión Livre'], ['commission_percentage', '%'], ['commission_settled', 'Liquidación'],
   ['payment_status', 'Pago'], ['payment_method', 'Medio de pago'], ['payment_provider', 'Proveedor'], ['paid_at', 'Pagado el'],
 ];
 
@@ -3629,6 +3629,7 @@ function formatHistoryValue(value, key) {
   if (typeof value === 'object') return JSON.stringify(value);
   if (key === 'gross_amount' || key === 'driver_amount' || key === 'commission_amount') return formatHistoryAmount(value);
   if (key === 'commission_percentage') return `${value}%`;
+  if (key === 'commission_settled') return value ? 'Liquidada' : 'Pendiente';
   if (key === 'payment_method') return ({ cash: 'Efectivo', visa: 'Tarjeta Visa', master: 'Tarjeta Mastercard', amex: 'Tarjeta American Express', account_money: 'Mercado Pago' }[String(value)] || String(value));
   if (key === 'payment_status') return ({ paid: 'Pagado', approved: 'Aprobado', pay_on_trip: 'Pago en el viaje', pending: 'Pendiente', rejected: 'Rechazado' }[String(value)] || String(value));
   if (key === 'created_at' || key === 'updated_at' || key === 'paid_at') {
@@ -3883,7 +3884,19 @@ async function loadPassengerChat() {
     renderPassengerChatPage();
   } catch (error) { status.textContent = error.message === 'Failed to fetch' ? 'No se pudo conectar con Livre Cloud.' : error.message; }
 }
-document.addEventListener('click', event => {
+document.addEventListener('click', async event => {
+  if (event.target.closest('#history-settle-button')) {
+    const button = event.target.closest('#history-settle-button');
+    const status = document.getElementById('history-status');
+    button.disabled = true;
+    try {
+      const data = await apiCrm('agency-commissions/settle', { method: 'POST' });
+      await loadTravelHistory();
+      status.textContent = `Liquidación actualizada · ${data.settled_count ?? 0} viaje(s) nuevos liquidados.`;
+    } catch (error) { status.textContent = 'No se pudieron liquidar los pendientes.'; console.error(error); }
+    finally { button.disabled = false; }
+    return;
+  }
   if (event.target.closest('#travel-conversations-button')) { showPassengerChat(); return; }
   if (event.target.closest('#passenger-chat-prev')) { passengerChatPage -= 1; renderPassengerChatPage(); }
   if (event.target.closest('#passenger-chat-next')) { passengerChatPage += 1; renderPassengerChatPage(); }

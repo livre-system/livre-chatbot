@@ -1025,3 +1025,6 @@ html body #settings-modal-box button {
 
 /* Gestión de viajes: acceso a Conversaciones arriba a la derecha */
 html body #travel-management-view .travel-management-actions { display: flex; justify-content: flex-end; padding: 6px 0 4px; }
+
+/* Histórico: botón de liquidación con el mismo estilo que Operaciones */
+html body .history-settle-row { display: flex; justify-content: flex-end; margin: 8px 0; }
