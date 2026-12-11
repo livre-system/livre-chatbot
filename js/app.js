@@ -2662,6 +2662,7 @@ function selectFront(chatId) {
 // ── Render ─────────────────────────────────────────────────────────────────
 
 function renderLoginScreen() {
+  document.body.classList.add('login-mode');
   document.getElementById('app').setAttribute('hidden', '');
   const screen = document.getElementById('lock-screen');
   screen.removeAttribute('hidden');
@@ -3551,6 +3552,7 @@ async function bootApp() {
   const lockScreen = document.getElementById('lock-screen');
   lockScreen.setAttribute('hidden', '');
   lockScreen.style.removeProperty('display');
+  document.body.classList.remove('login-mode');
   document.getElementById('app').removeAttribute('hidden');
   try {
     initApp();
