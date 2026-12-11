@@ -1028,3 +1028,88 @@ html body #travel-management-view .travel-management-actions { display: flex; ju
 
 /* Histórico: botón de liquidación con el mismo estilo que Operaciones */
 html body .history-settle-row { display: flex; justify-content: flex-end; margin: 8px 0; }
+
+/* ---------- Ajustes: estética de Operaciones completa (fuente, títulos, colores, controles) ---------- */
+html body #settings-modal-box,
+html body #settings-modal-box * {
+  font-family: var(--brand-font) !important;
+}
+html body #settings-modal-box {
+  width: min(440px, calc(100vw - 32px)) !important;
+  border-radius: 20px !important;
+  border-top: 3px solid var(--brand-red) !important;
+  padding: 22px 22px 18px !important;
+  box-shadow: 0 20px 50px rgba(16, 24, 32, .18) !important;
+  color: var(--brand-ink) !important;
+}
+html body #settings-modal-box h3 {
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -.02em !important;
+  margin: 0 0 14px !important;
+  color: var(--brand-ink) !important;
+}
+html body #settings-modal-box h4,
+html body #settings-modal-box .settings-section-title,
+html body #settings-modal-box label,
+html body #settings-modal-box .settings-label {
+  color: var(--brand-muted) !important;
+  font-size: .72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 6px !important;
+}
+html body #settings-modal-box p,
+html body #settings-modal-box small,
+html body #settings-modal-box .settings-hint,
+html body #settings-modal-box .settings-muted {
+  color: var(--brand-muted) !important;
+  font-size: .82rem !important;
+  line-height: 1.45 !important;
+}
+html body #settings-modal-box hr,
+html body #settings-modal-box .settings-divider {
+  border: 0 !important;
+  border-top: 1px solid var(--brand-line) !important;
+  margin: 16px 0 !important;
+}
+html body #settings-modal-box input[type="range"] {
+  accent-color: var(--brand-red) !important;
+  width: 100% !important;
+}
+html body #settings-modal-box select,
+html body #settings-modal-box input[type="file"] {
+  color: var(--brand-ink) !important;
+  font-size: .9rem !important;
+}
+html body #settings-modal-box button,
+html body #settings-modal-box .settings-preview {
+  min-height: 38px !important;
+  padding: 8px 18px !important;
+  border-radius: 999px !important;
+  font-size: .82rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--brand-ink) !important;
+  background: var(--brand-surface) !important;
+  border: 1px solid var(--brand-line) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .06) !important;
+  transition: border-color .15s, color .15s;
+}
+html body #settings-modal-box button:hover:not(:disabled) {
+  border-color: var(--brand-red) !important;
+  color: var(--brand-red) !important;
+}
+html body #settings-modal-box button:disabled { opacity: .5 !important; cursor: default; }
+html body #settings-modal-box .settings-close {
+  min-height: 0 !important;
+  padding: 0 6px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--brand-muted) !important;
+  font-size: 1.4rem !important;
+  box-shadow: none !important;
+}
+html body #settings-modal-box .settings-close:hover { color: var(--brand-red) !important; }
