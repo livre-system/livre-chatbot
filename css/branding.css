@@ -753,3 +753,5 @@ html body .travel-map-panel small { background: var(--graphite) !important; colo
 html body .travel-form-actions .livre-button-primary { border-radius: 12px !important; }
 /* Fechas y hora solo cuando "Programar viaje" está tildado */
 html body .travel-schedule-fields[hidden] { display: none !important; }
+/* El título ya está en el encabezado, como en Operaciones: no se repite dentro de la página */
+html body #travel-form-view .travel-page-heading { display: none !important; }
