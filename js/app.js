@@ -64,7 +64,7 @@ const CRM_LABELS = { passengers: 'Clientes', drivers: 'Choferes', vehicles: 'Veh
 const CRM_FIELD_LABELS = {
   id: 'ID', passengerUserId: 'ID del cliente', driverUserId: 'ID del conductor', vehicleId: 'ID del vehículo', travelId: 'ID del viaje',
   code: 'Código', dni: 'DNI', firstName: 'Nombre', name: 'Nombre', lastName: 'Apellido', surname: 'Apellido',
-  phone: 'Teléfono', phoneNumber: 'Phone Number', cellphone: 'Celular', email: 'Correo electrónico', passengerUserEmail: 'Passenger User Email', city: 'Ciudad', address: 'Domicilio', country: 'País',
+  phone: 'Teléfono', phoneNumber: 'Teléfono', cellphone: 'Teléfono', email: 'Correo electrónico', passengerUserEmail: 'Correo electrónico', city: 'Ciudad', address: 'Domicilio', country: 'País',
   rate: 'Tarifa', family: 'Familia', paxNote: 'Observaciones', isPaxVip: 'Cliente VIP',
   state: 'Estado', status: 'Estado', origin: 'Origen', destination: 'Destino', channel: 'Canal', travelDate: 'Fecha del viaje',
   creationDate: 'Fecha de creación', driverId: 'ID del conductor', passengerId: 'ID del cliente', vehicle: 'Vehículo',
@@ -199,18 +199,15 @@ function normalizeCrmPassenger(item) {
 function crmColumns(resource, items) {
   const available = new Set(items.flatMap(item => [...Object.keys(item.raw_payload || {}), ...Object.keys(item)]));
   if (resource === 'passengers') {
+    // Columnas fijas de Clientes: una sola por dato, sin campos técnicos ni repetidos.
     const clientFields = [
-      ['firstName'],
-      ['lastName'],
-      ['passengerUserEmail', 'email'],
-      ['phoneNumber', 'phone', 'cellphone'],
-      ['whatsappUser', 'whatsapp_user'],
+      ['id'],
+      ['firstName', 'name'],
+      ['lastName', 'surname'],
+      ['phone', 'phoneNumber', 'cellphone'],
+      ['email', 'passengerUserEmail'],
     ];
-    const preferred = clientFields.map(keys => keys.find(key => available.has(key))).filter(Boolean);
-    const hidden = CRM_HIDDEN_FIELDS.passengers || new Set();
-    return [...preferred, ...available]
-      .filter((key, index, all) => all.indexOf(key) === index && !hidden.has(key))
-      .slice(0, 12);
+    return clientFields.map(keys => keys.find(key => available.has(key))).filter(Boolean);
   }
   if (resource === 'travels') ['state', 'travelDate', 'passengerId', 'driverId'].forEach(key => available.add(key));
   const preferred = CRM_FIELD_ORDER[resource] || [];
