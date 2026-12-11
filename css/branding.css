@@ -723,3 +723,33 @@ html body .map-legend i { width: .6rem; height: .6rem; border-radius: 50%; displ
 
 /* Direcciones cortas en la tabla de viajes: no se pisan con Acciones */
 body .travel-table-scroll td.travel-addr { max-width: 18rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Crear un viaje: mismo estilo de tarjetas que Operaciones */
+html body .travel-form {
+  background: var(--graphite) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 28px rgba(16,24,32,.08) !important;
+  color: var(--text-dim) !important;
+  padding: 18px !important;
+}
+html body .travel-form label { color: var(--text-dim) !important; font-size: .78rem !important; }
+html body .travel-form input,
+html body .travel-form select {
+  background: var(--black) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  font-size: .85rem !important;
+  min-height: 34px !important;
+}
+html body .travel-map-panel {
+  background: var(--graphite) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 28px rgba(16,24,32,.08) !important;
+}
+html body .travel-map-panel small { background: var(--graphite) !important; color: var(--text-faint) !important; }
+html body .travel-form-actions .livre-button-primary { border-radius: 12px !important; }
+/* Fechas y hora solo cuando "Programar viaje" está tildado */
+html body .travel-schedule-fields[hidden] { display: none !important; }
