@@ -755,3 +755,36 @@ html body .travel-form-actions .livre-button-primary { border-radius: 12px !impo
 html body .travel-schedule-fields[hidden] { display: none !important; }
 /* El título ya está en el encabezado, como en Operaciones: no se repite dentro de la página */
 html body #travel-form-view .travel-page-heading { display: none !important; }
+
+/* Crear un viaje: mismas tarjetas, colores y letras que Operaciones (variables de marca) */
+html body #travel-form-view .travel-create-layout { gap: 16px; }
+html body .travel-form,
+html body .travel-map-panel {
+  background: var(--brand-surface) !important;
+  border: 1px solid var(--brand-line) !important;
+  border-radius: var(--brand-radius) !important;
+  box-shadow: var(--brand-shadow) !important;
+  font-family: var(--brand-font) !important;
+}
+html body .travel-form { padding: 18px !important; gap: 12px !important; }
+html body .travel-form label,
+html body .travel-field > label {
+  color: var(--brand-muted) !important;
+  font-size: .72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+}
+html body .travel-form input,
+html body .travel-form select {
+  background: var(--brand-surface) !important;
+  color: var(--brand-ink) !important;
+  border: 1px solid var(--brand-line) !important;
+  border-radius: 10px !important;
+  font-family: var(--brand-font) !important;
+  font-size: .9rem !important;
+  min-height: 40px !important;
+}
+html body .travel-form .travel-schedule-toggle { color: var(--brand-ink) !important; font-size: .88rem !important; text-transform: none !important; letter-spacing: 0 !important; }
+html body .travel-map-panel small { background: var(--brand-surface) !important; color: var(--brand-muted) !important; font-family: var(--brand-font) !important; }
+html body .travel-form-actions .livre-button-primary { min-height: 44px !important; font-family: var(--brand-font) !important; font-weight: 700 !important; border-radius: 10px !important; }
