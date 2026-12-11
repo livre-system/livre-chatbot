@@ -29,7 +29,7 @@
   <script src="js/theme-init.js?v=light-default-20261118-01"></script>
   <link rel="stylesheet" href="css/livre-tokens.css">
   <link rel="stylesheet" href="css/style.css?v=dashboard-release-20261209-76">
-  <link rel="stylesheet" href="css/branding.css?v=dashboard-release-20261211-05">
+  <link rel="stylesheet" href="css/branding.css?v=dashboard-release-20261211-06">
   <link rel="stylesheet" href="css/livi-ia.css?v=livi-ia-4">
 </head>
 <body>
@@ -210,7 +210,9 @@
         </div>
         <div id="passenger-chat-view" hidden aria-label="Conversaciones de pasajeros">
           <div class="crm-dashboard-header"><div><h2 hidden>Conversaciones de pasajeros</h2><p hidden>Consulta el chat del viaje. Las respuestas desde el CRM quedan pendientes de canal autorizado.</p></div><button type="button" id="passenger-chat-refresh">Actualizar</button></div>
+          <div class="passenger-chat-toolbar"><input id="passenger-chat-search" type="search" placeholder="Buscar por pasajero, viaje, dirección o mensaje..." autocomplete="off"></div>
           <div id="passenger-chat-list" class="passenger-chat-list" aria-live="polite"></div>
+          <div id="passenger-chat-pager" class="passenger-chat-pager"></div>
           <p id="passenger-chat-status" class="crm-status" role="status"></p>
         </div>
         <div class="crm-toolbar">
@@ -451,7 +453,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="js/app.js?v=dashboard-release-20261211-81"></script>
+<script src="js/app.js?v=dashboard-release-20261211-82"></script>
   <script src="js/boot.js?v=boot-20261208-01"></script>
 </body>
 </html>

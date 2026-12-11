@@ -3841,8 +3841,37 @@ function showPassengerChat() {
   document.querySelector('.crm-toolbar').hidden = true;
   loadPassengerChat();
 }
-async function loadPassengerChat() {
+const PASSENGER_CHAT_PAGE_SIZE = 10;
+let passengerChatGroups = [];
+let passengerChatPage = 1;
+let passengerChatQuery = '';
+function passengerChatMatches(rows, query) {
+  if (!query) return true;
+  const haystack = rows.map(item => [item.passenger_key, item.trip_id, item.trip_status, item.origen, item.destino, item.body, item.driver_name].join(' ')).join(' ').toLowerCase();
+  return query.split(/\s+/).every(term => haystack.includes(term));
+}
+function renderPassengerChatPage() {
   const list = document.getElementById('passenger-chat-list');
+  const status = document.getElementById('passenger-chat-status');
+  const pager = document.getElementById('passenger-chat-pager');
+  const filtered = passengerChatGroups.filter(rows => passengerChatMatches(rows, passengerChatQuery));
+  const pages = Math.max(1, Math.ceil(filtered.length / PASSENGER_CHAT_PAGE_SIZE));
+  passengerChatPage = Math.min(Math.max(1, passengerChatPage), pages);
+  const from = (passengerChatPage - 1) * PASSENGER_CHAT_PAGE_SIZE;
+  const visible = filtered.slice(from, from + PASSENGER_CHAT_PAGE_SIZE);
+  list.innerHTML = visible.map(rows => {
+    const first = rows[rows.length - 1];
+    const passenger = first.passenger_key || 'Pasajero sin teléfono';
+    const messages = rows.slice().reverse().map(item => `<article class="passenger-chat-message ${item.sender_role === 'passenger' ? 'is-passenger' : 'is-other'}"><small>${crmEscape(item.sender_role === 'passenger' ? passenger : (item.driver_name || item.sender_role))} · ${crmEscape(item.created_at || '')}</small><p>${crmEscape(item.body || 'Audio sin transcripción')}</p></article>`).join('');
+    return `<section class="passenger-chat-card"><header><div><strong>Viaje #${crmEscape(String(first.trip_id))}</strong><small>${crmEscape(passenger)} · ${crmEscape(first.trip_status || '')}</small></div><span>${crmEscape(first.origen || '—')} → ${crmEscape(first.destino || '—')}</span></header><div class="passenger-chat-transcript">${messages}</div></section>`;
+  }).join('') || '<p class="empty-state">No hay conversaciones de pasajeros.</p>';
+  pager.innerHTML = filtered.length > PASSENGER_CHAT_PAGE_SIZE
+    ? `<button type="button" id="passenger-chat-prev" ${passengerChatPage <= 1 ? 'disabled' : ''}>Anterior</button><span>Página ${passengerChatPage} de ${pages}</span><button type="button" id="passenger-chat-next" ${passengerChatPage >= pages ? 'disabled' : ''}>Siguiente</button>`
+    : '';
+  const total = filtered.length;
+  status.textContent = `${total} conversación${total === 1 ? '' : 'es'} encontrada${total === 1 ? '' : 's'}. Solo lectura.`;
+}
+async function loadPassengerChat() {
   const status = document.getElementById('passenger-chat-status');
   try {
     const response = await fetch(HASH_CLOUD_URL + '/mobility/crm/passenger-messages', { headers: { Authorization: 'Bearer ' + getToken() }, cache: 'no-store' });
@@ -3850,15 +3879,21 @@ async function loadPassengerChat() {
     const items = await response.json();
     const groups = new Map();
     items.forEach(item => { const key = String(item.trip_id); if (!groups.has(key)) groups.set(key, []); groups.get(key).push(item); });
-    list.innerHTML = [...groups.values()].map(rows => {
-      const first = rows[rows.length - 1];
-      const passenger = first.passenger_key || 'Pasajero sin teléfono';
-      const messages = rows.slice().reverse().map(item => `<article class="passenger-chat-message ${item.sender_role === 'passenger' ? 'is-passenger' : 'is-other'}"><small>${crmEscape(item.sender_role === 'passenger' ? passenger : (item.driver_name || item.sender_role))} · ${crmEscape(item.created_at || '')}</small><p>${crmEscape(item.body || 'Audio sin transcripción')}</p></article>`).join('');
-      return `<section class="passenger-chat-card"><header><div><strong>Viaje #${crmEscape(String(first.trip_id))}</strong><small>${crmEscape(passenger)} · ${crmEscape(first.trip_status || '')}</small></div><span>${crmEscape(first.origen || '—')} → ${crmEscape(first.destino || '—')}</span></header><div class="passenger-chat-transcript">${messages}</div></section>`;
-    }).join('') || '<p class="empty-state">No hay conversaciones de pasajeros.</p>';
-    status.textContent = `${groups.size} conversación${groups.size === 1 ? '' : 'es'} encontrada${groups.size === 1 ? '' : 's'}. Solo lectura.`;
+    passengerChatGroups = [...groups.values()];
+    renderPassengerChatPage();
   } catch (error) { status.textContent = error.message === 'Failed to fetch' ? 'No se pudo conectar con Livre Cloud.' : error.message; }
 }
+document.addEventListener('click', event => {
+  if (event.target.closest('#passenger-chat-prev')) { passengerChatPage -= 1; renderPassengerChatPage(); }
+  if (event.target.closest('#passenger-chat-next')) { passengerChatPage += 1; renderPassengerChatPage(); }
+});
+document.addEventListener('input', event => {
+  if (event.target && event.target.id === 'passenger-chat-search') {
+    passengerChatQuery = event.target.value.trim().toLowerCase();
+    passengerChatPage = 1;
+    renderPassengerChatPage();
+  }
+});
 function showBaseHandie() {
   setChatWorkspaceVisible(false);
   document.getElementById('travel-form-view').hidden = true;
