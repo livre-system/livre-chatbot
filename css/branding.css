@@ -788,3 +788,98 @@ html body .travel-form select {
 html body .travel-form .travel-schedule-toggle { color: var(--brand-ink) !important; font-size: .88rem !important; text-transform: none !important; letter-spacing: 0 !important; }
 html body .travel-map-panel small { background: var(--brand-surface) !important; color: var(--brand-muted) !important; font-family: var(--brand-font) !important; }
 html body .travel-form-actions .livre-button-primary { min-height: 44px !important; font-family: var(--brand-font) !important; font-weight: 700 !important; border-radius: 10px !important; }
+
+/* LIVI IA: mismas tarjetas, letras y etiquetas que Operaciones */
+html body #chat-history {
+  background: var(--brand-surface) !important;
+  border-right: 1px solid var(--brand-line) !important;
+  font-family: var(--brand-font) !important;
+}
+html body #chat-history .chat-history-header strong {
+  color: var(--brand-muted) !important;
+  font-size: .72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+}
+html body #chat-history .chat-history-actions button,
+html body #chat-new-button,
+html body #chat-delete-all-button {
+  border: 1px solid var(--brand-line) !important;
+  border-radius: 999px !important;
+  background: var(--brand-surface) !important;
+  color: var(--brand-ink) !important;
+  font-family: var(--brand-font) !important;
+  font-size: .78rem !important;
+  font-weight: 600 !important;
+}
+html body #composer .input-wrapper {
+  background: var(--brand-surface) !important;
+  border: 1px solid var(--brand-line) !important;
+  border-radius: var(--brand-radius) !important;
+  box-shadow: var(--brand-shadow) !important;
+}
+html body #message-input {
+  font-family: var(--brand-font) !important;
+  color: var(--brand-ink) !important;
+  background: transparent !important;
+}
+
+/* Gestión de viajes: mismas tarjetas, letras y etiquetas que Operaciones */
+html body #travel-management-view .travel-management-filters label {
+  color: var(--brand-muted) !important;
+  font-size: .72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+}
+html body #travel-management-view .travel-management-filters input {
+  background: var(--brand-surface) !important;
+  color: var(--brand-ink) !important;
+  border: 1px solid var(--brand-line) !important;
+  border-radius: 10px !important;
+  font-family: var(--brand-font) !important;
+  font-size: .86rem !important;
+  min-height: 38px !important;
+}
+html body #travel-management-view .travel-status-tabs {
+  background: var(--brand-surface) !important;
+  border: 1px solid var(--brand-line) !important;
+  border-radius: var(--brand-radius) !important;
+  box-shadow: var(--brand-shadow) !important;
+  font-family: var(--brand-font) !important;
+}
+html body #travel-management-view .travel-status-tabs button {
+  color: var(--brand-muted) !important;
+  font-size: .8rem !important;
+  font-weight: 600 !important;
+  border-radius: 999px !important;
+}
+html body #travel-management-view .travel-status-tabs button.active {
+  color: var(--brand-red) !important;
+  background: transparent !important;
+  box-shadow: inset 0 -2px 0 var(--brand-red) !important;
+}
+html body #travel-management-view .travel-management-table,
+html body #travel-management-view .travel-distribution {
+  background: var(--brand-surface) !important;
+  border: 1px solid var(--brand-line) !important;
+  border-radius: var(--brand-radius) !important;
+  box-shadow: var(--brand-shadow) !important;
+  font-family: var(--brand-font) !important;
+}
+html body #travel-management-view .travel-distribution { padding: 16px !important; margin-top: 16px !important; }
+html body #travel-management-view .travel-management-table th {
+  background: transparent !important;
+  color: var(--brand-muted) !important;
+  font-size: .72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+}
+html body #travel-management-view .travel-management-table td {
+  color: var(--brand-ink) !important;
+  font-size: .84rem !important;
+  border-top: 1px solid var(--brand-line) !important;
+}
+html body #travel-management-view .travel-management-table tbody tr:first-child { background: transparent !important; }
