@@ -3834,8 +3834,8 @@ function showPassengerChat() {
   document.getElementById('crm-cards').hidden = true;
   ['driver-management-view', 'vehicle-management-view', 'owner-management-view', 'agency-commissions-view', 'tariff-view', 'travel-management-view', 'operational-view', 'map-view', 'base-handie-view', 'passenger-chat-view'].forEach(id => { const node = document.getElementById(id); if (node) node.hidden = true; });
   document.getElementById('passenger-chat-view').hidden = false;
-  document.getElementById('active-front-name').textContent = 'Pasajeros';
-  document.getElementById('active-front-description').textContent = 'Conversaciones de pasajeros';
+  document.getElementById('active-front-name').textContent = 'Conversaciones';
+  document.getElementById('active-front-description').textContent = 'Chats de los viajes con pasajeros y conductores.';
   document.getElementById('active-front-name').hidden = false;
   document.getElementById('active-front-description').hidden = false;
   document.querySelector('.crm-toolbar').hidden = true;
@@ -3884,6 +3884,7 @@ async function loadPassengerChat() {
   } catch (error) { status.textContent = error.message === 'Failed to fetch' ? 'No se pudo conectar con Livre Cloud.' : error.message; }
 }
 document.addEventListener('click', event => {
+  if (event.target.closest('#travel-conversations-button')) { showPassengerChat(); return; }
   if (event.target.closest('#passenger-chat-prev')) { passengerChatPage -= 1; renderPassengerChatPage(); }
   if (event.target.closest('#passenger-chat-next')) { passengerChatPage += 1; renderPassengerChatPage(); }
 });

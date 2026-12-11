@@ -1022,3 +1022,6 @@ html body #settings-modal-box button {
   font-size: .8rem !important;
   font-weight: 600 !important;
 }
+
+/* Gestión de viajes: acceso a Conversaciones arriba a la derecha */
+html body #travel-management-view .travel-management-actions { display: flex; justify-content: flex-end; padding: 6px 0 4px; }

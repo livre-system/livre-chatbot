@@ -29,7 +29,7 @@
   <script src="js/theme-init.js?v=light-default-20261118-01"></script>
   <link rel="stylesheet" href="css/livre-tokens.css">
   <link rel="stylesheet" href="css/style.css?v=dashboard-release-20261209-76">
-  <link rel="stylesheet" href="css/branding.css?v=dashboard-release-20261211-06">
+  <link rel="stylesheet" href="css/branding.css?v=dashboard-release-20261211-07">
   <link rel="stylesheet" href="css/livi-ia.css?v=livi-ia-4">
 </head>
 <body>
@@ -61,7 +61,6 @@
         <button type="button" class="main-nav-item" data-view="vehicle-owners">Propietarios</button>
         <button type="button" class="main-nav-item" data-view="passengers">Clientes</button>
         <button type="button" class="main-nav-item" data-view="agency-commissions">Comisiones de agencia</button>
-        <button type="button" class="main-nav-item" data-view="passenger-chat">💬 Pasajeros</button>
         <!-- data-view histórico: mantiene el contrato de tests; el acceso está oculto del front. -->
         <button type="button" class="main-nav-item" data-view="handie" hidden aria-hidden="true" tabindex="-1">🎙️ Base / Handie</button>
         <button type="button" class="main-nav-item" data-view="tariff" id="tariff-nav-item">Tarifa</button>
@@ -166,6 +165,7 @@
           <div class="tariff-rule-card"><strong>Cómo se calcula</strong><p id="tariff-formula">—</p><small>Los viajes ya creados conservan su importe. El cambio se aplica a nuevas cotizaciones.</small></div>
         </div>
         <div id="travel-management-view" hidden aria-label="Viajes">
+          <div class="travel-management-actions"><button type="button" class="vehicle-new-button" id="travel-conversations-button">Conversaciones</button></div>
           <div class="travel-management-filters"><input id="travel-management-search" type="search" placeholder="Buscar..." autocomplete="off"><label id="travel-date-from-filter" hidden>Fecha desde <input type="date" id="travel-management-date-from"></label><label>Fecha hasta <input type="date" id="travel-management-date"></label></div>
           <div class="travel-status-tabs" role="tablist"><button class="active" type="button">Asignar <small>1</small></button><button type="button">En curso <small>3</small></button><button type="button">Programados <small>0</small></button><button type="button">En Conflicto <small>0</small></button><button type="button">Perdidas <small>0</small></button><button type="button">Cancelados <small>7</small></button><button type="button">Finalizados <small>100</small></button></div>
           <div id="travel-management-table" class="travel-management-table"></div>
@@ -453,7 +453,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="js/app.js?v=dashboard-release-20261211-82"></script>
+<script src="js/app.js?v=dashboard-release-20261211-83"></script>
   <script src="js/boot.js?v=boot-20261208-01"></script>
 </body>
 </html>
