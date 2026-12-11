@@ -923,3 +923,102 @@ html body .crm-toolbar select {
   font-size: .86rem !important;
   min-height: 38px !important;
 }
+
+/* Comisiones, Tarifa, Pasajeros y Ajustes: mismas tarjetas, letras y etiquetas que Operaciones */
+html body #agency-commissions-totals > *,
+html body .tariff-help-card,
+html body .tariff-rule-card,
+html body .tariff-form,
+html body .passenger-chat-card,
+html body #agency-commissions-table .vehicle-table-scroll,
+html body #settings-modal-box {
+  background: var(--brand-surface) !important;
+  border: 1px solid var(--brand-line) !important;
+  border-radius: var(--brand-radius) !important;
+  box-shadow: var(--brand-shadow) !important;
+  font-family: var(--brand-font) !important;
+}
+html body #agency-commissions-totals > * { padding: 16px 18px !important; }
+html body #agency-commissions-totals strong { color: var(--brand-ink) !important; font-size: 1.6rem !important; font-weight: 700 !important; }
+html body #agency-commissions-totals span { color: var(--brand-muted) !important; font-size: .72rem !important; font-weight: 600 !important; letter-spacing: .04em !important; text-transform: uppercase !important; }
+html body .agency-commissions-toolbar label,
+html body .tariff-form > label,
+html body #settings-modal-box label,
+html body #settings-modal-box h4,
+html body #settings-modal-box .settings-section-title {
+  color: var(--brand-muted) !important;
+  font-size: .72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  font-family: var(--brand-font) !important;
+}
+html body .agency-commissions-toolbar input,
+html body .agency-commissions-toolbar select,
+html body .tariff-form input,
+html body .passenger-chat-toolbar input,
+html body #settings-modal-box select {
+  background: var(--brand-surface) !important;
+  color: var(--brand-ink) !important;
+  border: 1px solid var(--brand-line) !important;
+  border-radius: 10px !important;
+  font-family: var(--brand-font) !important;
+  font-size: .9rem !important;
+  min-height: 40px !important;
+}
+html body .tariff-form { padding: 18px !important; display: grid; gap: 12px; }
+html body .tariff-help-card,
+html body .tariff-rule-card { padding: 16px 18px !important; }
+html body .tariff-help-card strong,
+html body .tariff-rule-card strong { color: var(--brand-ink) !important; font-weight: 700 !important; }
+html body .tariff-help-card p,
+html body .tariff-rule-card p,
+html body .tariff-rule-card small,
+html body .tariff-hint { color: var(--brand-muted) !important; font-family: var(--brand-font) !important; }
+html body .tariff-form-actions { display: flex; align-items: center; gap: 12px; }
+html body .tariff-form-actions .vehicle-new-button { border-radius: 10px !important; font-weight: 700 !important; }
+html body #agency-commissions-table .vehicle-table-scroll { overflow: hidden !important; }
+html body #agency-commissions-table th {
+  background: transparent !important;
+  color: var(--brand-muted) !important;
+  font-size: .72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+}
+html body #agency-commissions-table td {
+  color: var(--brand-ink) !important;
+  font-size: .84rem !important;
+  border-top: 1px solid var(--brand-line) !important;
+}
+html body .passenger-chat-card header strong { color: var(--brand-ink) !important; font-weight: 700 !important; }
+html body .passenger-chat-card header small,
+html body .passenger-chat-card header span { color: var(--brand-muted) !important; font-family: var(--brand-font) !important; }
+html body .passenger-chat-message { border: 1px solid var(--brand-line) !important; border-radius: 12px !important; background: var(--brand-surface) !important; }
+html body .passenger-chat-message p { color: var(--brand-ink) !important; font-family: var(--brand-font) !important; }
+html body .passenger-chat-toolbar { margin-bottom: 14px; }
+html body .passenger-chat-toolbar input { width: 100%; max-width: 520px; }
+html body .passenger-chat-pager { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 16px 0 8px; color: var(--brand-muted); font-family: var(--brand-font); font-size: .82rem; }
+html body .passenger-chat-pager button {
+  border: 1px solid var(--brand-line) !important;
+  border-radius: 999px !important;
+  background: var(--brand-surface) !important;
+  color: var(--brand-ink) !important;
+  padding: 7px 16px !important;
+  font-family: var(--brand-font) !important;
+  font-size: .8rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+html body .passenger-chat-pager button:disabled { opacity: .45; cursor: default; }
+html body #settings-modal-box { padding: 18px 20px !important; }
+html body #settings-modal-box h3 { font-family: var(--brand-font) !important; font-weight: 800 !important; letter-spacing: -.03em !important; color: var(--brand-ink) !important; }
+html body #settings-modal-box button {
+  border: 1px solid var(--brand-line) !important;
+  border-radius: 999px !important;
+  background: var(--brand-surface) !important;
+  color: var(--brand-ink) !important;
+  font-family: var(--brand-font) !important;
+  font-size: .8rem !important;
+  font-weight: 600 !important;
+}
