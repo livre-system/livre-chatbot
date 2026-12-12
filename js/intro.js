@@ -34,6 +34,6 @@
     if (typeof toggleLiveLiviCall === 'function') toggleLiveLiviCall();
   });
 
-  show();
+  // No aparece al cargar: recargar la página reinicia el conteo de 5 minutos.
   setInterval(show, INTERVAL_MS);
 })();
