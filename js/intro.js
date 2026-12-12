@@ -1,10 +1,39 @@
-/* ===== Bienvenida (primera visita) ===== */
-    (function(){
-      const KEY='livre.dashboard.introSeen';
-      if(localStorage.getItem(KEY))return;
-      const intro=document.getElementById('liviIntro'),text=document.getElementById('liviIntroText');
-      intro.classList.remove('hidden');
-      const msg='Hola, soy Livi. Desde acá podés ver las operaciones, los conductores y los viajes en vivo.';
-      let i=0;(function tick(){text.textContent=msg.slice(0,i++);if(i<=msg.length)setTimeout(tick,28)})();
-      document.getElementById('liviIntroGo').addEventListener('click',()=>{localStorage.setItem(KEY,'1');intro.classList.add('hidden')});
+/* ===== Bienvenida con Livi: aparece al entrar y cada 5 minutos ===== */
+(function () {
+  const INTERVAL_MS = 5 * 60 * 1000;
+  const intro = document.getElementById('liviIntro');
+  const text = document.getElementById('liviIntroText');
+  const goButton = document.getElementById('liviIntroGo');
+  const talkButton = document.getElementById('liviIntroTalk');
+  if (!intro || !text || !goButton || !talkButton) return;
+  const msg = 'Hola, soy Livi. Desde acá podés ver las operaciones, los conductores y los viajes en vivo.';
+  let typing = null;
+
+  function typeMessage() {
+    clearTimeout(typing);
+    let i = 0;
+    text.textContent = '';
+    (function tick() {
+      text.textContent = msg.slice(0, i++);
+      if (i <= msg.length) typing = setTimeout(tick, 28);
     })();
+  }
+  function show() {
+    if (!intro.classList.contains('hidden')) return;
+    intro.classList.remove('hidden');
+    typeMessage();
+  }
+  function hide() {
+    intro.classList.add('hidden');
+    clearTimeout(typing);
+  }
+
+  goButton.addEventListener('click', hide);
+  talkButton.addEventListener('click', () => {
+    hide();
+    if (typeof toggleLiveLiviCall === 'function') toggleLiveLiviCall();
+  });
+
+  show();
+  setInterval(show, INTERVAL_MS);
+})();
