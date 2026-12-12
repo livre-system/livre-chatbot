@@ -1,10 +1,19 @@
 /* Recorrido guiado de primer ingreso (dashboard Operaciones). Archivo externo por CSP. */
 (function () {
   const STEPS = [
-    { target: '#main-navigation', text: 'Este menú te lleva a cada sección: operaciones, conductores, viajes y más.' },
-    { target: '#crm-search', text: 'Buscador: escribí un nombre, una patente o un número de viaje para encontrarlo.' },
-    { target: '#header-livi-call', text: 'Livi: tocá el micrófono y pedile por voz lo que necesités (choferes, viajes, cotizaciones).' },
-    { target: '#sidebar-settings', text: 'Configuración: tema, tamaño de letra y cerrar sesión. Desde acá podés volver a ver este recorrido.' }
+    { target: '#main-navigation [data-view="control"]', text: 'Operaciones: el panel del día, con viajes, choferes y alertas en vivo.' },
+    { target: '#main-navigation [data-view="map-view"]', text: 'Visor de mapa: ves en el mapa dónde están los choferes.' },
+    { target: '#main-navigation [data-view="livi"]', text: 'LIVI IA: hablale o escribile para consultar o cambiar cosas (choferes, viajes, cotizaciones).' },
+    { target: '#header-livi-call', text: 'Livi también está arriba a la derecha: tocá el micrófono para hablarle desde cualquier pantalla.' },
+    { target: '#main-navigation [data-view="crear-viaje"]', text: 'Crear un viaje: cargá origen, destino y pasajero para crear uno nuevo.' },
+    { target: '#main-navigation [data-view="travels"]', text: 'Gestión de viajes: buscá, revisá y cancelá viajes.' },
+    { target: '#main-navigation [data-view="drivers"]', text: 'Choferes: altas, datos y estado de cada chofer.' },
+    { target: '#main-navigation [data-view="vehicles"]', text: 'Vehículos: patentes, marcas y a quién pertenecen.' },
+    { target: '#main-navigation [data-view="vehicle-owners"]', text: 'Propietarios: los dueños de los vehículos y sus datos.' },
+    { target: '#main-navigation [data-view="passengers"]', text: 'Clientes: los pasajeros registrados y sus viajes.' },
+    { target: '#main-navigation [data-view="handie"]', text: 'Base / Handie: hablale a los choferes por radio desde la base.' },
+    { target: '#main-navigation [data-view="tariff"]', text: 'Tarifa: los precios por kilómetro y los servicios.' },
+    { target: '#sidebar-settings', text: 'Ajustes: tema, tamaño de letra y cerrar sesión. Desde acá podés volver a ver este recorrido.' },
   ];
   let idx = 0, persist = false, active = false, pollTimer = null;
   const $t = (id) => document.getElementById(id);
@@ -31,7 +40,7 @@
     $t('tourCount').textContent = (idx + 1) + ' de ' + steps.length;
     $t('tourNext').textContent = idx === steps.length - 1 ? 'Terminar' : 'Siguiente';
     $t('tourPrev').disabled = idx === 0;
-    if (r.height > 200) {
+    if (r.height > 200 || (r.left < 300 && r.width < 320)) {
       // Elemento alto (ej. menú lateral): la tarjeta va a la derecha y la flecha apunta hacia la izquierda.
       arrow.className = 'tour-arrow left';
       arrow.style.transform = 'translateY(-50%)';
