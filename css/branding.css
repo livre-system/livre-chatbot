@@ -1115,7 +1115,8 @@ html body #settings-modal-box .settings-close {
 html body #settings-modal-box .settings-close:hover { color: var(--brand-red) !important; }
 
 /* Botón de llamada de Livi: micrófono blanco sobre círculo rojo, igual que pasajeros. */
-html body #livi-floating-button.livi-fab-brand {
+html body #livi-floating-button.livi-fab-brand,
+html body #header-livi-call.livi-fab-brand {
   width: 3.625rem !important;
   min-width: 3.625rem !important;
   max-width: 3.625rem !important;
@@ -1129,7 +1130,8 @@ html body #livi-floating-button.livi-fab-brand {
   display: grid !important;
   place-items: center !important;
 }
-html body #livi-floating-button.livi-fab-brand svg {
+html body #livi-floating-button.livi-fab-brand svg,
+html body #header-livi-call.livi-fab-brand svg {
   stroke: #fff !important;
   color: #fff !important;
 }
