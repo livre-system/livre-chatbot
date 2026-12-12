@@ -454,5 +454,51 @@
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script src="js/app.js?v=dashboard-release-20261211-88"></script>
   <script src="js/boot.js?v=boot-20261208-01"></script>
+<style>
+.livi-intro-emoji{font-size:72px;line-height:1;animation:liviBlink 4.5s infinite}
+.livi-intro{position:fixed;inset:0;z-index:2147483600;background:#fff;color:#0f1923;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+.livi-intro.hidden{display:none}
+.livi-intro-stage{position:relative;width:180px;height:180px;display:grid;place-items:center}
+.livi-intro-ring{position:absolute;inset:0;border-radius:50%;border:2px solid #e8003d;opacity:0;animation:liviRing 2.6s ease-out infinite}
+.livi-intro-ring:nth-child(2){animation-delay:.87s}
+.livi-intro-ring:nth-child(3){animation-delay:1.74s}
+.livi-intro-mascot{width:150px;height:150px;border-radius:50%;background:#e8003d;display:grid;place-items:center;box-shadow:0 14px 40px #e8003d40;animation:liviPop .8s cubic-bezier(.34,1.56,.64,1) both,liviFloat 3.2s ease-in-out .8s infinite}
+.livi-intro-mascot svg{animation:liviBlink 4.5s infinite}
+.livi-intro-bubble{margin-top:22px;max-width:320px;font-size:18px;line-height:1.45;color:#0f1923;min-height:54px;animation:liviFade .6s ease .4s both}
+.livi-intro-actions{margin-top:28px;display:grid;gap:12px;width:min(320px,100%)}
+.livi-intro-actions button{height:52px;border-radius:12px;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;border:1px solid #e8003d;transition:transform .15s ease,box-shadow .15s ease;animation:liviUp .6s cubic-bezier(.2,.8,.2,1) both}
+.livi-intro-actions button:nth-child(1){animation-delay:1s}
+.livi-intro-actions button:nth-child(2){animation-delay:1.15s}
+.livi-intro-actions button:hover{transform:translateY(-2px);box-shadow:0 8px 20px #e8003d33}
+.livi-intro-actions button:active{transform:scale(.97)}
+.livi-intro-actions .primary{background:#e8003d;color:#fff}
+.livi-intro-actions .secondary{background:#fff;color:#e8003d}
+@keyframes liviRing{0%{transform:scale(.9);opacity:.6}100%{transform:scale(1.9);opacity:0}}
+@keyframes liviPop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes liviFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes liviBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes liviFade{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes liviUp{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){.livi-intro *{animation:none!important}}
+</style>
+<div id="liviIntro" class="livi-intro hidden" role="dialog" aria-label="Bienvenida a Operaciones">
+  <div class="livi-intro-stage"><span class="livi-intro-ring"></span><span class="livi-intro-ring"></span><span class="livi-intro-ring"></span><div class="livi-intro-mascot"><span class="livi-intro-emoji" aria-hidden="true">🧭</span></div></div>
+  <p class="livi-intro-bubble" id="liviIntroText"></p>
+  <div class="livi-intro-actions">
+    <button type="button" class="primary" id="liviIntroGo">Entrar al dashboard</button>
+  </div>
+</div>
+<script>
+    /* ===== Bienvenida (primera visita) ===== */
+    (function(){
+      const KEY='livre.dashboard.introSeen';
+      if(localStorage.getItem(KEY))return;
+      const intro=document.getElementById('liviIntro'),text=document.getElementById('liviIntroText');
+      intro.classList.remove('hidden');
+      const msg='Hola, soy Livi. Desde acá podés ver las operaciones, los conductores y los viajes en vivo.';
+      let i=0;(function tick(){text.textContent=msg.slice(0,i++);if(i<=msg.length)setTimeout(tick,28)})();
+      document.getElementById('liviIntroGo').addEventListener('click',()=>{localStorage.setItem(KEY,'1');intro.classList.add('hidden')});
+    })();
+</script>
 </body>
 </html>
