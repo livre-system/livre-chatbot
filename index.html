@@ -26,6 +26,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="css/tour.css?v=tour-20261212-01">
   <script src="js/theme-init.js?v=light-default-20261118-01"></script>
   <link rel="stylesheet" href="css/livre-tokens.css">
   <link rel="stylesheet" href="css/style.css?v=dashboard-release-20261211-88">
@@ -446,6 +447,7 @@
         </div>
       </div>
 
+      <button id="tour-replay" class="tour-replay" type="button">Ver recorrido de nuevo</button>
       <div id="settings-actions"></div>
     </div>
   </div>
@@ -489,6 +491,20 @@
     <button type="button" class="secondary" id="liviIntroTalk">Hablar con Livi</button>
   </div>
 </div>
+<div id="tourOverlay" class="tour-overlay hidden" aria-live="polite">
+  <div id="tourHighlight" class="tour-highlight"></div>
+  <div id="tourArrow" class="tour-arrow down"></div>
+  <div id="tourCard" class="tour-card">
+    <div class="tour-count" id="tourCount"></div>
+    <p id="tourText"></p>
+    <div class="tour-actions">
+      <button id="tourSkip" class="tour-btn" type="button">Saltar</button>
+      <button id="tourPrev" class="tour-btn" type="button">Atrás</button>
+      <button id="tourNext" class="tour-btn tour-primary" type="button">Siguiente</button>
+    </div>
+  </div>
+</div>
 <script src="js/intro.js?v=20261212-5min"></script>
+  <script src="js/tour.js?v=tour-20261212-01"></script>
 </body>
 </html>
