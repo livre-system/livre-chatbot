@@ -516,11 +516,11 @@ html body #main-header #header-livi-call:hover { background: var(--brand-red-dar
 
 /* Botón flotante de Livi: mismo tamaño y color de marca que el del encabezado */
 html body #livi-floating-button {
-  width: 3rem !important;
-  min-width: 3rem !important;
-  max-width: 3rem !important;
-  height: 3rem !important;
-  max-height: 3rem !important;
+  width: 3.625rem !important;
+  min-width: 3.625rem !important;
+  max-width: 3.625rem !important;
+  height: 3.625rem !important;
+  max-height: 3.625rem !important;
   padding: 0 !important;
   border: 0 !important;
   border-radius: 50% !important;
