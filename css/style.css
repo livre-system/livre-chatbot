@@ -4800,3 +4800,15 @@ html[data-theme="dark"] {
   #crm-table-wrap tbody td::before, #driver-management-table tbody td::before { content: attr(data-label); flex: 0 0 40%; color: var(--text-dim); font-size: .7rem; font-weight: 700; text-align: left; }
   #crm-table-wrap .crm-table-footer { flex-wrap: wrap; gap: 6px; }
 }
+
+/* Móvil: menos aire arriba en Gestión de viajes y en el panel CRM. */
+@media (max-width: 760px) {
+  #app > #main > #crm-dashboard { padding-top: 6px !important; }
+  #travel-management-view .travel-management-actions { margin-bottom: 12px !important; }
+  #travel-management-view { padding-top: 4px !important; }
+}
+
+/* Móvil en Livi IA: el micrófono flotante más chico, por encima del compositor. */
+@media (max-width: 760px) {
+  body.chat-mode-active #header-livi-call { right: 12px !important; bottom: 96px !important; width: 48px !important; height: 48px !important; min-width: 48px !important; font-size: 1.1rem !important; }
+}
