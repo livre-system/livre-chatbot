@@ -4784,3 +4784,19 @@ html[data-theme="dark"] {
   body:not(.chat-mode-active) #header-livi-call { right: 12px !important; bottom: 12px !important; width: 48px !important; height: 48px !important; min-width: 48px !important; font-size: 1.1rem !important; }
   #app > #main > #crm-dashboard { padding-bottom: 84px !important; }
 }
+
+/* Las secciones con atributo hidden tienen que ocultarse siempre: una regla de display del CSS no puede dejar visible el contenido de la sección anterior. */
+[hidden] { display: none !important; }
+/* Refuerzo: secciones del panel CRM con hidden siempre ocultas (gana a reglas por id con display !important). */
+#app #crm-dashboard [hidden], #crm-dashboard > [hidden] { display: none !important; }
+
+/* Móvil: Clientes y Choferes también como tarjetas (misma regla que Vehículos y Propietarios). */
+@media (max-width: 760px) {
+  #crm-table-wrap .crm-table-scroll, #driver-management-table .driver-table-scroll, #driver-management-table .vehicle-table-scroll { overflow: visible !important; }
+  #crm-table-wrap table, #driver-management-table table { min-width: 0 !important; width: 100% !important; }
+  #crm-table-wrap thead, #driver-management-table thead { display: none !important; }
+  #crm-table-wrap tbody tr, #driver-management-table tbody tr { display: block !important; margin: 0 0 8px !important; padding: 8px 10px !important; border: 1px solid var(--border) !important; border-radius: 12px !important; background: transparent !important; }
+  #crm-table-wrap tbody td, #driver-management-table tbody td { display: flex !important; justify-content: space-between !important; align-items: center !important; gap: 10px !important; padding: 4px 0 !important; border: 0 !important; text-align: right !important; white-space: normal !important; max-width: none !important; overflow: visible !important; }
+  #crm-table-wrap tbody td::before, #driver-management-table tbody td::before { content: attr(data-label); flex: 0 0 40%; color: var(--text-dim); font-size: .7rem; font-weight: 700; text-align: left; }
+  #crm-table-wrap .crm-table-footer { flex-wrap: wrap; gap: 6px; }
+}
