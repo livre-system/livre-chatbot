@@ -258,7 +258,7 @@ function renderCrmTable(data) {
       ...(item.passenger_id !== undefined ? { passengerId: item.passenger_id } : {}),
       ...(item.driver_id !== undefined ? { driverId: item.driver_id } : {}),
     };
-    return `<tr><td>${crmEscape(item.id ?? item.id, 'id')}</td>${columns.map(key => `<td title="${crmEscape(payload[key], key)}">${renderCrmCell(payload[key], key)}</td>`).join('')}</tr>`;
+    return `<tr><td data-label="ID">${crmEscape(item.id ?? item.id, 'id')}</td>${columns.map(key => `<td data-label="${crmEscape(crmFieldLabel(key))}" title="${crmEscape(payload[key], key)}">${renderCrmCell(payload[key], key)}</td>`).join('')}</tr>`;
   });
   const total = Number(data.total) || 0;
   const size = Number(data.size) || crmPageSize;
