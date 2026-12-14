@@ -4747,3 +4747,40 @@ html[data-theme="dark"] {
 
   body.chat-mode-active #mobile-active-chat-name { flex:1 1 auto !important; }
 }
+
+/* Móvil: el panel CRM scrollea dentro de la pantalla (antes #main medía más que el viewport y cortaba las secciones). */
+@media (max-width: 760px) {
+  #app { height: 100dvh !important; min-height: 0 !important; overflow: hidden !important; }
+  #app > #main { height: 100dvh !important; min-height: 0 !important; max-height: 100dvh !important; overflow: hidden !important; display: flex !important; flex-direction: column !important; }
+  #app > #main > #crm-dashboard { flex: 1 1 auto !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow-y: auto !important; overflow-x: hidden !important; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+}
+
+/* Móvil: botón flotante de Livi más chico y pegado abajo a la derecha. */
+@media (max-width: 760px) {
+  #livi-floating-panel { right: 10px !important; bottom: 10px !important; width: auto !important; }
+  #livi-floating-button { width: 56px !important; min-width: 56px !important; max-width: 56px !important; height: 56px !important; max-height: 56px !important; border-width: 0 !important; box-shadow: 0 6px 16px rgba(0,0,0,.32) !important; }
+  #livi-floating-state { font-size: .68rem; }
+}
+
+/* Botón de Livi del compositor: sin aureola, emoji más grande y pegado al círculo. */
+#composer #livi-composer-button { width: 46px !important; height: 46px !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; background: transparent !important; }
+#composer #livi-composer-button::before { display: none !important; content: none !important; }
+#composer #livi-composer-button img { width: 46px !important; height: 46px !important; transform: none !important; }
+
+/* Móvil: Vehículos y Propietarios como tarjetas (sin tabla que se corre para el costado). */
+@media (max-width: 760px) {
+  #owner-management-table .vehicle-table-scroll, #vehicle-management-table .vehicle-table-scroll { overflow: visible !important; }
+  #owner-management-table table, #vehicle-management-table table { min-width: 0 !important; width: 100% !important; }
+  #owner-management-table thead, #vehicle-management-table thead { display: none !important; }
+  #owner-management-table tbody tr, #vehicle-management-table tbody tr { display: block !important; margin: 0 0 8px !important; padding: 8px 10px !important; border: 1px solid var(--border) !important; border-radius: 12px !important; background: transparent !important; }
+  #owner-management-table tbody td, #vehicle-management-table tbody td { display: flex !important; justify-content: space-between !important; align-items: center !important; gap: 10px !important; padding: 4px 0 !important; border: 0 !important; text-align: right !important; white-space: normal !important; max-width: none !important; overflow: visible !important; }
+  #owner-management-table tbody td::before, #vehicle-management-table tbody td::before { content: attr(data-label); flex: 0 0 40%; color: var(--text-dim); font-size: .7rem; font-weight: 700; text-align: left; }
+  #owner-management-table tbody td[data-label="Acciones"], #vehicle-management-table tbody td[data-label="Acciones"] { justify-content: flex-end !important; }
+  #owner-management-table .vehicle-table-footer, #vehicle-management-table .vehicle-table-footer { flex-wrap: wrap; gap: 6px; }
+}
+
+/* Móvil: el micrófono de Livi (CRM) más chico y más abajo; el último contenido del panel queda por encima. */
+@media (max-width: 760px) {
+  body:not(.chat-mode-active) #header-livi-call { right: 12px !important; bottom: 12px !important; width: 48px !important; height: 48px !important; min-width: 48px !important; font-size: 1.1rem !important; }
+  #app > #main > #crm-dashboard { padding-bottom: 84px !important; }
+}

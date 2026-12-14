@@ -1415,6 +1415,8 @@ function showVehicleOwnerManagement() {
   crmMode = 'owners';
   document.getElementById('crm-title').textContent = 'Propietarios';
   document.getElementById('crm-subtitle').textContent = 'Propietarios registrados y disponibles para asignar.';
+  document.getElementById('active-front-name').textContent = 'Propietarios';
+  document.getElementById('active-front-description').textContent = 'Propietarios registrados y disponibles para asignar.';
   document.getElementById('crm-cards').hidden = true;
   document.getElementById('travel-management-view').hidden = true;
   document.getElementById('driver-management-view').hidden = true;
