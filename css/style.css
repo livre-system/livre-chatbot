@@ -4812,3 +4812,9 @@ html[data-theme="dark"] {
 @media (max-width: 760px) {
   body.chat-mode-active #header-livi-call { right: 12px !important; bottom: 96px !important; width: 48px !important; height: 48px !important; min-width: 48px !important; font-size: 1.1rem !important; }
 }
+
+/* Móvil: el mapa de ubicación de vehículos vuelve a verse en Operaciones. */
+@media (max-width: 760px) {
+  #operational-view .operational-map-section { display: block !important; }
+  #operational-view .operational-map { height: 320px !important; min-height: 320px !important; }
+}
