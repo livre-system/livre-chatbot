@@ -3168,6 +3168,7 @@ async function toggleLiveLiviCall() {
       signedUrl: token.signed_url,
       connectionType: 'websocket',
       clientTools: liviDashboardClientTools(),
+      dynamicVariables: { livi_voice_speed: currentLiviSpeed() },
       onConnect: () => { button.classList.remove('is-connecting'); button.classList.add('is-active'); button.setAttribute('aria-label', 'Finalizar llamada con Livi'); },
       onDisconnect: details => { console.info('Livi call disconnected', details); liveLiviConversation = null; button.classList.remove('is-active', 'is-connecting'); button.setAttribute('aria-label', 'Llamar a Livi'); const reason = details?.reason ? `${details.reason}${details.message ? ': ' + details.message : ''}` : 'sin motivo informado'; setSyncStatus('error', `La llamada con Livi se cortó (${reason}).`); },
       onError: error => { console.error('Livi call error:', error); button.classList.remove('is-active', 'is-connecting'); setSyncStatus('error', `Error en la llamada con Livi: ${error?.message || error}`); },
@@ -4520,7 +4521,18 @@ function currentLiviSpeed() { return localStorage.getItem(LIVI_SPEED_KEY) || '1'
 
 function initVoiceChat() {
   const speed = document.getElementById('livi-voice-speed');
-  if (speed) { speed.value = currentLiviSpeed(); speed.addEventListener('change', () => localStorage.setItem(LIVI_SPEED_KEY, ['1','1.15','1.2'].includes(speed.value) ? speed.value : '1')); }
+  if (speed) {
+    speed.value = currentLiviSpeed();
+    speed.addEventListener('change', async () => {
+      localStorage.setItem(LIVI_SPEED_KEY, ['1','1.15','1.2'].includes(speed.value) ? speed.value : '1');
+      // La velocidad se fija al abrir la llamada: si hay una llamada activa, se reinicia con la nueva velocidad.
+      if (liveLiviConversation) {
+        try { await liveLiviConversation.endSession(); } catch (error) { console.error('Livi speed restart end failed:', error); }
+        liveLiviConversation = null;
+        await toggleLiveLiviCall();
+      }
+    });
+  }
   const btn = document.getElementById('voice-btn');
   if (!btn) return;
   btn.addEventListener('click', () => {
