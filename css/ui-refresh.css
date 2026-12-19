@@ -198,3 +198,30 @@ html body .operational-kpi span:first-child { font-size: 13px !important; color:
 html body #main-header #active-front-name { font-size: 26px !important; letter-spacing: -.02em; }
 html body .operational-section h3,
 html body .operational-section h2 { font-size: 18px !important; letter-spacing: -.01em; }
+
+/* ═══ Estilo de la presentación: oscuro neutro y títulos anchos ═══ */
+:root { --display: "Archivo", "Inter", system-ui, sans-serif; }
+html[data-theme="dark"] {
+  --black: #0a0b0d; --graphite: #121418; --graphite-soft: #1b1e24; --border: #262a31; --border-soft: #333842;
+  --text: #f2f3f5; --text-dim: #a3a8b0; --text-faint: #6f747d;
+  --surface-0: #0a0b0d; --surface-1: #121418; --surface-2: #1b1e24;
+  --ui-seg-bg: #1b1e24; --ui-seg-thumb: #2a2e36;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] body #main,
+html[data-theme="dark"] body #main-header { background: #0a0b0d !important; }
+html[data-theme="dark"] body #sidebar { background: #000 !important; border-right: 1px solid #1b1e24 !important; }
+html[data-theme="dark"] body #app #operational-view .operational-section,
+html[data-theme="dark"] body .operational-kpi { background: #121418 !important; border-color: #262a31 !important; box-shadow: none !important; }
+html body #main-header #active-front-name,
+html body .operational-kpi strong,
+html body .operational-kpi b,
+html body .travel-page-heading h2 {
+  font-family: var(--display) !important; font-variation-settings: "wdth" 115; font-weight: 800 !important;
+}
+html[data-theme="dark"] body #main input,
+html[data-theme="dark"] body #main select { background: #1b1e24 !important; border-color: #262a31 !important; color: #f2f3f5 !important; }
+html[data-theme="dark"] body .leaflet-control-zoom a { background: #121418 !important; color: #f2f3f5 !important; border-color: #262a31 !important; }
+html[data-theme="dark"] body .leaflet-control-attribution { background: rgba(0,0,0,.6) !important; color: #8a8f98 !important; }
+html[data-theme="dark"] body #operational-view::before { background: rgba(232,0,61,.14) !important; color: #ff5c82 !important; }
+html body #app .travel-submit.livre-button-primary:not(.travel-cancel-submit) { background: var(--ui-red) !important; border-color: var(--ui-red) !important; color: #fff !important; box-shadow: 0 10px 24px rgba(232, 0, 61, .3) !important; font-size: 15px !important; min-height: 48px; text-transform: none !important; letter-spacing: 0 !important; }
