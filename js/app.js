@@ -4670,3 +4670,20 @@ async function sendVoiceMessage() {
     setSyncStatus('error', err?.message || 'No se pudo enviar el audio.');
   }
 }
+
+
+// ── Sonido al tocar los botones (js/livre-sound.js). Viene prendido; se apaga desde Ajustes. ──
+(function initTapSoundSetting() {
+  const KEY = 'livre.dashboard.tapSound';
+  window.LivreSound?.configure({ tapEnabled: () => localStorage.getItem(KEY) !== 'off' });
+  const bind = () => {
+    const box = document.getElementById('settings-tap-sound');
+    if (!box) return;
+    box.checked = localStorage.getItem(KEY) !== 'off';
+    box.addEventListener('change', () => {
+      localStorage.setItem(KEY, box.checked ? 'on' : 'off');
+      if (box.checked) window.LivreSound?.play('tap', 0.8);
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
+})();
