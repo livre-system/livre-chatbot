@@ -169,3 +169,32 @@ html body #operational-view > .operational-section::before { display: none !impo
 html[data-theme="dark"] body #sidebar .main-nav-item:not(.main-nav-item--active) { border-color: transparent !important; background: transparent !important; box-shadow: none !important; }
 html[data-theme="dark"] body #sidebar .main-nav-item:not(.main-nav-item--active):hover { background: rgba(255, 255, 255, .06) !important; }
 html body [id$="-modal-box"] label { text-transform: none !important; letter-spacing: 0 !important; font-weight: 600 !important; }
+
+/* ═══ Más presencia (como la presentación) ═══ */
+/* Botón principal del encabezado */
+html body #app #main-header #header-new-trip:not(#hamburger):not(#header-livi-call) {
+  min-height: 38px; padding: 0 16px !important; margin-left: 8px; border: 1px solid var(--ui-red) !important; border-radius: 10px !important; box-shadow: 0 6px 16px rgba(232,0,61,.25) !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; cursor: pointer;
+  background: var(--ui-red) !important; border-color: var(--ui-red) !important; color: #fff !important; font-weight: 600 !important;
+}
+html body #app #main-header #header-new-trip:not(#hamburger):not(#header-livi-call):hover { filter: brightness(1.06); background: var(--ui-red) !important; }
+@media (max-width: 900px) { html body #header-new-trip { display: none !important; } }
+
+/* Menú: opción elegida como pastilla roja */
+html body #sidebar .main-nav-item--active,
+html[data-theme="dark"] body #sidebar .main-nav-item--active {
+  background: var(--ui-red) !important; color: #fff !important; border-color: var(--ui-red) !important;
+  box-shadow: 0 8px 20px rgba(232, 0, 61, .28) !important;
+}
+html body #sidebar .main-nav-item--active::before { display: none !important; }
+
+/* Indicadores grandes */
+html body .operational-kpi { padding: 18px 20px !important; }
+html body .operational-kpi strong,
+html body .operational-kpi b,
+html body .operational-kpi .operational-kpi-value { font-size: 40px !important; line-height: 1.05 !important; font-weight: 700 !important; letter-spacing: -.03em; }
+html body .operational-kpi span:first-child { font-size: 13px !important; color: var(--text-dim) !important; font-weight: 600 !important; }
+
+/* Títulos de sección más firmes */
+html body #main-header #active-front-name { font-size: 26px !important; letter-spacing: -.02em; }
+html body .operational-section h3,
+html body .operational-section h2 { font-size: 18px !important; letter-spacing: -.01em; }
