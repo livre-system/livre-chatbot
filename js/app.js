@@ -284,6 +284,27 @@ let operationalMap = null;
 let operationalMapContainerId = null;
 let operationalMarkerGroup = null;
 let operationalMapRefreshInFlight = false;
+// Mapas: oscuros en tema oscuro (como la presentación), con nombres de calles encima.
+const DASHBOARD_TILE_LAYERS = [];
+function dashboardTileUrl(dark) {
+  return dark
+    ? 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'
+    : 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}';
+}
+function dashboardTileLayer(options) {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  const base = L.tileLayer(dashboardTileUrl(dark), options);
+  const labels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, pane: 'overlayPane', opacity: dark ? 1 : 0 });
+  const originalAddTo = base.addTo.bind(base);
+  base.addTo = target => { originalAddTo(target); labels.addTo(target); return base; };
+  DASHBOARD_TILE_LAYERS.push({ base, labels });
+  return base;
+}
+function applyDashboardMapTheme(theme) {
+  const dark = theme === 'dark';
+  DASHBOARD_TILE_LAYERS.forEach(({ base, labels }) => { try { base.setUrl(dashboardTileUrl(dark)); labels.setOpacity(dark ? 1 : 0); } catch (_) {} });
+}
+
 let mapViewerFilter = 'EN VIAJE';
 const FILTER_CHIP_LABELS = { 'EN VIAJE': 'En viaje', 'DISPONIBLE': 'Disponible', 'NO DISPONIBLE': 'No disponible', 'FUERA DE SERVICIO': 'Fuera de servicio', 'GPS PERDIDO': 'GPS perdido', 'TODOS': 'Todos' };
 function filterChipLabel(label) { return FILTER_CHIP_LABELS[label] || label; }
@@ -439,7 +460,7 @@ function renderOperationalMap(items, targetId = 'operational-map', options = {})
     if (operationalMap) operationalMap.remove();
     operationalMap = L.map(node).setView([-38.7183, -62.2663], 12);
     operationalMapContainerId = targetId;
-    const base = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+    const base = dashboardTileLayer({
       maxZoom: 19,
       attribution: '© Esri, HERE, Garmin, © OpenStreetMap contributors',
     }).addTo(operationalMap);
@@ -1518,7 +1539,7 @@ function initTravelMap() {
   if (!container || !window.L) return;
   if (!travelMap) {
     travelMap = L.map(container).setView([-38.7183, -62.2663], 12);
-    travelTileLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+    travelTileLayer = dashboardTileLayer({
       maxZoom: 19,
       maxNativeZoom: 19,
       detectRetina: true,
@@ -3721,6 +3742,7 @@ function initThemeToggle() {
     document.documentElement.dataset.theme = next;
     document.documentElement.style.colorScheme = next;
     if (meta) meta.content = next === 'dark' ? '#111216' : '#ffffff';
+    applyDashboardMapTheme(next);
     button.setAttribute('aria-pressed', String(next === 'dark'));
     button.textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
   };
