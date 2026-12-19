@@ -478,7 +478,7 @@ function renderOperationalMap(items, targetId = 'operational-map', options = {})
   const points = items.filter(item => isLiveMapLocation(item) || (item.gpsLostToday && lastKnownCoords(item))).map(item => ({ item, lat: Number(item.lastPlace?.latitude), lng: Number(item.lastPlace?.longitude) })).filter(point => Number.isFinite(point.lat) && Number.isFinite(point.lng));
   const uniquePoints = new Map();
   points.forEach(point => {
-    const identity = String(point.item.driverId ?? point.item.driver_id ?? point.item.driver?.id ?? point.item.vehicleId ?? point.item.vehicle_id ?? point.item.vehicle?.id ?? `${point.lat.toFixed(6)}:${point.lng.toFixed(6)}`);
+    const identity = String(point.item.driverUserId ?? point.item.driverId ?? point.item.driver_id ?? point.item.driver?.id ?? point.item.vehicleId ?? point.item.vehicle_id ?? point.item.vehicle?.id ?? `${point.lat.toFixed(6)}:${point.lng.toFixed(6)}`);
     const previous = uniquePoints.get(identity);
     if (!previous || new Date(point.item.lastSee || 0) > new Date(previous.item.lastSee || 0)) uniquePoints.set(identity, point);
   });
@@ -506,8 +506,12 @@ function passengerVehicleIcon(item = {}) {
   }
   spreadPoints.forEach(({ item, lat, lng }) => {
     const gpsLabel = item.sessionActive === true ? 'GPS activo' : 'Última ubicación conocida';
-    L.marker([lat, lng], { icon: passengerVehicleIcon(item) }).bindPopup(`<strong>${crmEscape(item.driverName || [item.firstName, item.lastName].filter(Boolean).join(' ') || 'Conductor')}</strong><br>${crmEscape(item.vehicle?.plate || item.vehicle?.domain || 'Sin vehículo')}<br><strong>${crmEscape(operationalStateLabel(item))}</strong><br><strong>${gpsLabel}</strong><br><small>Último dato (Argentina): ${crmEscape(item.lastSee ? formatArgentinaDate(item.lastSee) : '—')}</small>`).addTo(operationalMarkerGroup);
+    L.marker([lat, lng], { icon: passengerVehicleIcon(item) }).bindPopup(`<strong>${crmEscape(firstNameOnly(item.firstName || item.driverName) || 'Conductor')}</strong><br>${crmEscape(item.vehicle?.plate || item.vehicle?.domain || 'Sin vehículo')}<br><strong>${crmEscape(operationalStateLabel(item))}</strong><br><strong>${gpsLabel}</strong><br><small>Último dato (Argentina): ${crmEscape(item.lastSee ? formatArgentinaDate(item.lastSee) : '—')}</small>`).addTo(operationalMarkerGroup);
   });
+}
+
+function firstNameOnly(value) {
+  return String(value || '').trim().split(/\s+/)[0] || '';
 }
 
 function lastKnownCoords(item) {
@@ -1060,7 +1064,7 @@ function renderTravelManagement(data, summary) {
     if (p.status === 'completed' || p.status === 'done') p.state = 'DONE';
     if (p.status === 'cancelled') p.state = 'CANCELLED';
     const state = pick(p, ['state', 'status', 'travelStatus']);
-    const driver = [p.driverFirstName, p.driverLastName].filter(Boolean).join(' ') || p.driverName || p.driver || p.tracking_driver_name || (p.assigned_driver_user_id ? `ID ${p.assigned_driver_user_id}` : '—');
+    const driver = firstNameOnly(p.driverFirstName || p.driverName || p.driver || p.tracking_driver_name) || (p.assigned_driver_user_id ? `ID ${p.assigned_driver_user_id}` : '—');
     const passenger = [p.passengerFirstName, p.passengerLastName].filter(Boolean).join(' ') || p.passengerName || p.passenger || '—';
     const readableState = state.split('-').map(value => stateLabels[value] || value).join(' · ');
     const travelId = p.travelId ?? p.id ?? item.id;
@@ -3796,7 +3800,7 @@ function notifyNewHandie(sessionId, driver, row) {
 }
 function renderHandieWindow(sessionId, rows) {
   const root = document.getElementById('base-handie-windows');
-  const driver = rows[0]?.driver_name || `Chofer ${rows[0]?.driver_user_id || ''}`;
+  const driver = firstNameOnly(rows[0]?.driver_name) || `Chofer ${rows[0]?.driver_user_id || ''}`;
   const transcript = rows.slice().reverse().map(item => {
     const mine = item.sender_role === 'base';
     const speaker = item.sender_role === 'assistant' ? 'Livi' : mine ? 'Base' : crmEscape(driver);
@@ -3827,7 +3831,7 @@ async function loadBaseHandie() {
     const archived = [...groups.entries()].filter(([key, rows]) => key === 'base' || new Date(rows[0]?.created_at || 0).getTime() < cutoff || !rows[0]?.session_id);
     const seen = handieSeen();
     windows.innerHTML = active.map(([sessionId, rows]) => {
-      const driver = rows[0].driver_name || `Chofer ${rows[0].driver_user_id || ''}`;
+      const driver = firstNameOnly(rows[0].driver_name) || `Chofer ${rows[0].driver_user_id || ''}`;
       const last = rows[0];
       const unread = rows.filter(item => item.sender_role === 'driver' && new Date(item.created_at || 0).getTime() > (seen[sessionId] || 0)).length;
       notifyNewHandie(sessionId, driver, last);
@@ -3835,7 +3839,7 @@ async function loadBaseHandie() {
     }).join('');
     list.innerHTML = `<section class="base-archive"><header><strong>Base Barrajandi</strong><small>Historial de más de 12 horas</small></header>${archived.flatMap(([, rows]) => rows).map(item => {
       const safeAudio = typeof item.media_data === 'string' && item.media_data.startsWith('data:audio/') && /^[A-Za-z0-9+/=]+$/.test(item.media_data.split(',')[1] || '') ? item.media_data : '';
-      const driver = item.driver_name || (item.sender_role === 'driver' ? `Chofer ${item.driver_user_id || ''}` : item.sender_role === 'assistant' ? 'Livi' : 'Base');
+      const driver = firstNameOnly(item.driver_name) || (item.sender_role === 'driver' ? `Chofer ${item.driver_user_id || ''}` : item.sender_role === 'assistant' ? 'Livi' : 'Base');
       return `<article class="base-handie-item"><header><strong>${crmEscape(driver)}</strong><small>${crmEscape(item.created_at || '')}</small></header><p>${safeAudio ? `<audio controls preload="metadata" src="${safeAudio}"></audio>` : crmEscape(item.body)}</p></article>`;
     }).join('') || '<p>No hay mensajes archivados.</p>'}</section>`;
     windows.querySelectorAll('[data-session-id]').forEach(button => button.addEventListener('click', () => {
