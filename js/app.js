@@ -429,7 +429,7 @@ function renderOperationalDashboard(snapshot) {
   const shown = filtered.slice(0, TABLE_LIMIT);
   const rows = shown.map(item => {
     const vehicle = item.vehicle || {};
-    const name = [item.firstName, item.lastName].filter(Boolean).join(' ').trim() || item.driverName || '—';
+    const name = String(item.firstName || item.driverName || '').trim().split(/\s+/)[0] || '—';
     const state = stateLabel(item);
     const stateClass = state === 'DISPONIBLE' ? 'available' : state === 'EN VIAJE' ? 'travel' : state === 'FUERA DE SERVICIO' ? 'out-of-service' : 'unavailable';
     const gpsLabel = item.sessionActive === true ? 'ACTIVO' : 'SIN SEÑAL';

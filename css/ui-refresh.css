@@ -225,3 +225,36 @@ html[data-theme="dark"] body .leaflet-control-zoom a { background: #121418 !impo
 html[data-theme="dark"] body .leaflet-control-attribution { background: rgba(0,0,0,.6) !important; color: #8a8f98 !important; }
 html[data-theme="dark"] body #operational-view::before { background: rgba(232,0,61,.14) !important; color: #ff5c82 !important; }
 html body #app .travel-submit.livre-button-primary:not(.travel-cancel-submit) { background: var(--ui-red) !important; border-color: var(--ui-red) !important; color: #fff !important; box-shadow: 0 10px 24px rgba(232, 0, 61, .3) !important; font-size: 15px !important; min-height: 48px; text-transform: none !important; letter-spacing: 0 !important; }
+
+/* ═══ Celular ═══ */
+/* El botón "Conversaciones" de LIVI IA no debe verse en otras pantallas */
+html body:not(.chat-mode-active) #mobile-chat-toggle { display: none !important; }
+
+@media (max-width: 760px) {
+  /* Estado de choferes: cada chofer es una tarjeta */
+  html body #operational-drivers .operational-table-scroll { overflow: visible !important; border: 0 !important; background: transparent !important; }
+  html body #operational-drivers table, html body #operational-drivers tbody { display: block !important; width: 100% !important; min-width: 0 !important; border: 0 !important; }
+  html body #operational-drivers thead { display: none !important; }
+  html body #operational-drivers tr {
+    display: grid !important; grid-template-columns: 1fr auto; gap: 8px 10px; align-items: center;
+    margin: 0 0 8px; padding: 14px !important; border-radius: 18px; border: 1px solid var(--line, #262a31) !important;
+    background: var(--surface2, #1b1e24) !important;
+  }
+  html body #operational-drivers td { display: block !important; padding: 0 !important; border: 0 !important; background: transparent !important; min-width: 0; }
+  html body #operational-drivers td[colspan] { grid-column: 1 / -1; text-align: center; color: var(--text-dim, #8a8f98); }
+  html body #operational-drivers td:nth-child(1) { grid-column: 1; grid-row: 1; }
+  html body #operational-drivers td:nth-child(1) strong { display: block; font-size: 16px; }
+  html body #operational-drivers td:nth-child(3) { grid-column: 2; grid-row: 1; justify-self: end; }
+  html body #operational-drivers td:nth-child(2) { grid-column: 1; grid-row: 2; font-weight: 700; }
+  html body #operational-drivers td:nth-child(4) { grid-column: 2; grid-row: 2; justify-self: end; }
+  html body #operational-drivers td:nth-child(4) small { display: none !important; }
+  html body #operational-drivers td:nth-child(5) { grid-column: 1 / -1; grid-row: 3; }
+  html body #operational-drivers td small { display: block; font-size: 12px; color: var(--text-dim, #8a8f98); font-weight: 500; }
+  html body #operational-drivers .operational-status-control { width: 100% !important; height: 42px; border-radius: 12px !important; }
+  html body #operational-drivers > small { display: block; margin-top: 4px; font-size: 12px; color: var(--text-dim, #8a8f98); }
+
+  /* Botones y campos cómodos para el dedo */
+  html body #main-header { position: sticky; top: 0; z-index: 40; }
+  html body .operational-filter-buttons button, html body #operational-status-filters button, html body #map-view-filters button { min-height: 36px; }
+  html body input, html body select, html body textarea { font-size: 16px !important; }
+}
