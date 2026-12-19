@@ -1,0 +1,171 @@
+/* ═══════════════════════════════════════════════════════════════
+   Livre Panel · capa visual unificada (suite Livre)
+   Se carga al final. Unifica menú, encabezado, filtros, pestañas,
+   tarjetas, ventanas y transiciones entre pantallas.
+═══════════════════════════════════════════════════════════════ */
+:root {
+  --ui-ease: cubic-bezier(.2, .8, .2, 1);
+  --ui-radius: 16px;
+  --ui-radius-sm: 10px;
+  --ui-red: #e8003d;
+  --ui-seg-bg: #eef1f5;
+  --ui-seg-thumb: #ffffff;
+  --ui-seg-shadow: 0 1px 2px rgba(18, 32, 48, .08), 0 2px 8px rgba(18, 32, 48, .06);
+}
+html[data-theme="dark"] {
+  --ui-seg-bg: #1d2126;
+  --ui-seg-thumb: #2d333a;
+  --ui-seg-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+}
+
+@keyframes uiFade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes uiRise { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+@keyframes uiPop { from { opacity: 0; transform: translateY(12px) scale(.98) } to { opacity: 1; transform: none } }
+@keyframes uiSheetUp { from { transform: translateY(100%) } to { transform: none } }
+
+/* ── Cambio de pantalla: entra con un leve ascenso ──────────── */
+html body #main > .panel-view:not([hidden]) { animation: uiRise .35s var(--ui-ease) both; }
+
+/* ── Menú lateral: texto normal, sin mayúsculas ─────────────── */
+html body #sidebar .main-nav-item {
+  text-transform: none !important; letter-spacing: 0 !important;
+  font-size: 14px !important; font-weight: 500 !important;
+  border-radius: 10px !important;
+  transition: background .2s var(--ui-ease), color .2s var(--ui-ease), padding .2s var(--ui-ease);
+}
+html body #sidebar .main-nav-item:hover { padding-left: 20px; }
+html body #sidebar .main-nav-item--active { font-weight: 600 !important; }
+
+/* ── Encabezado: acciones discretas ─────────────────────────── */
+html body #app #main-header .desktop-quick-actions button:not(#hamburger):not(#header-livi-call),
+html body #app #main-header .header-actions button:not(#hamburger):not(#header-livi-call) {
+  min-height: 38px;
+  border: 1px solid var(--border) !important; border-radius: 10px !important;
+  background: var(--graphite) !important; color: var(--text) !important;
+  box-shadow: none !important; text-transform: none !important; letter-spacing: 0 !important;
+  font-size: 13px !important; font-weight: 500 !important;
+  transition: background .2s, border-color .2s, transform .15s;
+}
+html body #app #main-header .desktop-quick-actions button:not(#hamburger):not(#header-livi-call):hover,
+html body #app #main-header .header-actions button:not(#hamburger):not(#header-livi-call):hover { background: var(--graphite-soft) !important; border-color: var(--border-soft) !important; }
+html body #app #main-header .desktop-quick-actions button:not(#hamburger):not(#header-livi-call):active,
+html body #app #main-header .header-actions button:not(#hamburger):not(#header-livi-call):active { transform: scale(.97); }
+
+/* ── Etiquetas y títulos sin mayúsculas forzadas ────────────── */
+html body .operational-kpi span:first-child,
+html body .operational-kpi > span,
+html body .travel-field label,
+html body .travel-page-heading p,
+html body .history-toolbar label,
+html body #operational-view::before { text-transform: none !important; letter-spacing: 0 !important; }
+
+/* ── Tarjetas: mismo borde, sin bordes rojos ────────────────── */
+html body #app #operational-view .operational-section,
+html body .operational-kpi {
+  border: 1px solid var(--border) !important; border-radius: var(--ui-radius) !important;
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(18,32,48,.04)) !important;
+  transition: box-shadow .25s var(--ui-ease), transform .25s var(--ui-ease);
+}
+html body .operational-kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow-md, 0 12px 30px rgba(18,32,48,.08)) !important; }
+
+/* ── Filtros de estado: chips ───────────────────────────────── */
+html body #operational-status-filters,
+html body #map-view-filters { gap: 6px !important; }
+html body #operational-status-filters button,
+html body #map-view-filters button {
+  min-height: 32px; padding: 0 12px !important;
+  border: 1px solid var(--border) !important; border-radius: 999px !important;
+  background: var(--graphite) !important; color: var(--text-dim) !important;
+  text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; font-weight: 500 !important;
+  box-shadow: none !important;
+  transition: background .2s var(--ui-ease), color .2s var(--ui-ease), border-color .2s;
+}
+html body #operational-status-filters button:hover,
+html body #map-view-filters button:hover { color: var(--text) !important; border-color: var(--border-soft) !important; }
+html body #operational-status-filters button.active,
+html body #map-view-filters button.active {
+  background: var(--text) !important; border-color: var(--text) !important; color: var(--graphite) !important;
+}
+
+/* ── Pestañas de viajes: control segmentado ─────────────────── */
+html body #travel-management-view .travel-status-tabs {
+  display: inline-flex !important; flex-wrap: nowrap; gap: 2px; max-width: 100%; overflow-x: auto;
+  padding: 4px !important; border: 0 !important; border-radius: 12px !important;
+  background: var(--ui-seg-bg) !important; box-shadow: none !important; scrollbar-width: none;
+}
+html body #travel-management-view .travel-status-tabs::-webkit-scrollbar { display: none; }
+html body #travel-management-view .travel-status-tabs button {
+  flex: none; min-height: 34px; padding: 0 14px !important;
+  border: 0 !important; border-radius: 9px !important; background: transparent !important;
+  color: var(--text-dim) !important; box-shadow: none !important;
+  font-size: 13px !important; font-weight: 500 !important; white-space: nowrap;
+  transition: background .25s var(--ui-ease), color .25s var(--ui-ease), box-shadow .25s;
+}
+html body #travel-management-view .travel-status-tabs button::after { display: none !important; }
+html body #travel-management-view .travel-status-tabs button:hover { color: var(--text) !important; }
+html body #travel-management-view .travel-status-tabs button.active {
+  background: var(--ui-seg-thumb) !important; color: var(--text) !important; box-shadow: var(--ui-seg-shadow) !important; font-weight: 600 !important;
+}
+html body #travel-management-view .travel-status-tabs button small { opacity: .6; margin-left: 4px; }
+
+/* ── Campos ─────────────────────────────────────────────────── */
+html body #main input[type="text"],
+html body #main input[type="search"],
+html body #main input[type="date"],
+html body #main input[type="time"],
+html body #main input[type="number"],
+html body #main select {
+  border-radius: var(--ui-radius-sm);
+  transition: border-color .2s, box-shadow .2s;
+}
+html body #main input:focus,
+html body #main select:focus { border-color: var(--ui-red) !important; box-shadow: 0 0 0 3px rgba(232, 0, 61, .14) !important; outline: none; }
+
+/* ── Ventanas: fondo con desenfoque y caja que aparece ──────── */
+html body [id$="-modal"]:not([hidden]):not(.hidden) { animation: uiFade .2s ease both; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+html body [id$="-modal-box"],
+html body .trip-timeline-modal__box,
+html body #settings-modal > div,
+html body #neural-modal > div,
+html body #confirm-delete-modal > div,
+html body #rename-modal > div {
+  border-radius: 20px !important;
+  box-shadow: 0 24px 60px rgba(18, 32, 48, .22) !important;
+  animation: uiPop .3s var(--ui-ease) both;
+}
+html body [id$="-modal-box"] > button[aria-label="Cerrar"],
+html body .driver-modal-close,
+html body .trip-timeline-modal__close {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0 !important;
+  border: 0 !important; border-radius: 50% !important;
+  background: var(--graphite-soft) !important; color: var(--text-dim) !important;
+  transition: transform .2s var(--ui-ease), color .2s;
+}
+html body [id$="-modal-box"] > button[aria-label="Cerrar"]:hover,
+html body .driver-modal-close:hover,
+html body .trip-timeline-modal__close:hover { color: var(--text) !important; transform: rotate(90deg); }
+
+/* ── Celular: menú lateral desliza, ventanas suben ──────────── */
+@media (max-width: 768px) {
+  html body #sidebar { transition: transform .32s var(--ui-ease), box-shadow .32s var(--ui-ease) !important; }
+  html body [id$="-modal-box"],
+  html body .trip-timeline-modal__box { animation: uiSheetUp .36s var(--ui-ease) both; }
+}
+
+/* ── Botón de Livi flotante ─────────────────────────────────── */
+html body #header-livi-call { transition: transform .2s var(--ui-ease), box-shadow .2s; }
+html body #header-livi-call:hover { transform: translateY(-2px); }
+html body #header-livi-call:active { transform: scale(.94); }
+
+@media (prefers-reduced-motion: reduce) {
+  html body *, html body *::before, html body *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* La barra roja lateral de las secciones queda fuera */
+html body #operational-view > .operational-section::before { display: none !important; }
+
+
+/* Tema oscuro: el menú sin cajas alrededor de cada opción */
+html[data-theme="dark"] body #sidebar .main-nav-item:not(.main-nav-item--active) { border-color: transparent !important; background: transparent !important; box-shadow: none !important; }
+html[data-theme="dark"] body #sidebar .main-nav-item:not(.main-nav-item--active):hover { background: rgba(255, 255, 255, .06) !important; }
+html body [id$="-modal-box"] label { text-transform: none !important; letter-spacing: 0 !important; font-weight: 600 !important; }
