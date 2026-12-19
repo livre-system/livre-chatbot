@@ -285,6 +285,8 @@ let operationalMapContainerId = null;
 let operationalMarkerGroup = null;
 let operationalMapRefreshInFlight = false;
 let mapViewerFilter = 'EN VIAJE';
+const FILTER_CHIP_LABELS = { 'EN VIAJE': 'En viaje', 'DISPONIBLE': 'Disponible', 'NO DISPONIBLE': 'No disponible', 'FUERA DE SERVICIO': 'Fuera de servicio', 'GPS PERDIDO': 'GPS perdido', 'TODOS': 'Todos' };
+function filterChipLabel(label) { return FILTER_CHIP_LABELS[label] || label; }
 let mapViewerFitNext = true;
 let operationalStatusFilter = 'EN VIAJE';
 
@@ -418,7 +420,7 @@ function renderOperationalDashboard(snapshot) {
   document.querySelectorAll('.operational-status-control').forEach(control => control.addEventListener('change', event => changeOperationalDriverStatus(control.dataset.driverUserId, event.target.value, control)));
   const filters = [['EN VIAJE', items.filter(i => stateLabel(i) === 'EN VIAJE').length], ['DISPONIBLE', items.filter(i => operationalFilterMatches(i, 'DISPONIBLE')).length], ['NO DISPONIBLE', items.filter(i => stateLabel(i) === 'NO DISPONIBLE').length], ['FUERA DE SERVICIO', items.filter(i => stateLabel(i) === 'FUERA DE SERVICIO').length], ['GPS PERDIDO', items.filter(i => operationalFilterMatches(i, 'GPS PERDIDO')).length], ['TODOS', items.length]];
   const filterNode = document.getElementById('operational-status-filters');
-  filterNode.innerHTML = filters.map(([label, count]) => `<button type="button" data-filter="${label}" class="${label === activeFilter ? 'active' : ''}">${label}<b>${crmEscape(count)}</b></button>`).join('');
+  filterNode.innerHTML = filters.map(([label, count]) => `<button type="button" data-filter="${label}" class="${label === activeFilter ? 'active' : ''}">${filterChipLabel(label)}<b>${crmEscape(count)}</b></button>`).join('');
   filterNode.querySelectorAll('button').forEach(button => button.addEventListener('click', () => { operationalStatusFilter = button.dataset.filter || 'EN VIAJE'; filterNode.querySelectorAll('button').forEach(b => b.classList.remove('active')); button.classList.add('active'); renderOperationalDashboard(operationalSnapshot); }));
   // El mapa sigue al filtro elegido: lo que ves en la lista es lo que aparece en el mapa.
   const mapItems = items.filter(item => operationalFilterMatches(item, activeFilter));
@@ -529,7 +531,7 @@ async function loadMapViewer() {
     ];
     const filterNode = document.getElementById('map-view-filters');
     if (!filters.some(([value]) => value === mapViewerFilter)) mapViewerFilter = 'EN VIAJE';
-    filterNode.innerHTML = filters.map(([value, label, count]) => `<button type="button" data-filter="${value}" class="${value === mapViewerFilter ? 'active' : ''}">${label}<b>${crmEscape(count)}</b></button>`).join('');
+    filterNode.innerHTML = filters.map(([value, label, count]) => `<button type="button" data-filter="${value}" class="${value === mapViewerFilter ? 'active' : ''}">${filterChipLabel(label)}<b>${crmEscape(count)}</b></button>`).join('');
     filterNode.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
       mapViewerFilter = button.dataset.filter || 'TODOS';
       mapViewerFitNext = true;
@@ -3943,25 +3945,9 @@ document.addEventListener('DOMContentLoaded', () => {
       mobileActions.style.setProperty('margin', desktop ? '0 0 0 auto' : '8px 0 12px', 'important');
       [...mobileActions.querySelectorAll('button')].forEach((button, index) => {
         button.style.setProperty('width', desktop ? 'auto' : '100%', 'important');
-        button.style.setProperty('min-height', desktop ? '42px' : '40px', 'important');
-        button.style.setProperty('padding', desktop ? '10px 18px' : '8px 6px', 'important');
-        const restBg = 'linear-gradient(180deg, #171a20 0%, #101217 100%)';
-        const hoverBg = 'linear-gradient(90deg, rgba(232,0,61,.3), rgba(232,0,61,.08)), #14161b';
-        button.style.setProperty('background', restBg, 'important');
-        button.style.setProperty('box-shadow', '0 0 14px rgba(232,0,61,.22), 0 6px 18px rgba(0,0,0,.2)', 'important');
-                button.style.setProperty('letter-spacing', '.04em', 'important');
-        button.style.setProperty('text-transform', 'uppercase', 'important');
-        button.style.setProperty('transition', 'background .15s, color .15s, box-shadow .15s', 'important');
-        if (!button.dataset.hoverBound) {
-          button.dataset.hoverBound = '1';
-          button.addEventListener('mouseenter', () => { button.style.setProperty('background', hoverBg, 'important'); button.style.setProperty('color', '#ff4a78', 'important'); button.style.setProperty('box-shadow', 'inset 4px 0 #e8003d, 0 6px 18px rgba(0,0,0,.2)', 'important'); });
-          button.addEventListener('mouseleave', () => { button.style.setProperty('background', restBg, 'important'); button.style.setProperty('color', '#f5f7fa', 'important'); button.style.setProperty('box-shadow', '0 0 14px rgba(232,0,61,.22), 0 6px 18px rgba(0,0,0,.2)', 'important'); });
-        }
-        button.style.setProperty('color', '#f5f7fa', 'important');
-        button.style.setProperty('border', '1px solid rgba(232,0,61,.45)', 'important');
-        button.style.setProperty('border-radius', '10px', 'important');
-        button.style.setProperty('font-size', desktop ? '.78rem' : '.68rem', 'important');
-        button.style.setProperty('font-weight', desktop ? '400' : '600', 'important');
+        button.style.setProperty('min-height', desktop ? '38px' : '40px', 'important');
+        button.style.setProperty('padding', desktop ? '0 16px' : '8px 6px', 'important');
+        // Colores y tipografía de estos botones: css/ui-refresh.css.
         button.style.setProperty('grid-column', desktop || index > 0 ? 'auto' : '1 / -1', 'important');
       });
       mobileActions.setAttribute('aria-label', 'Acciones rápidas');
