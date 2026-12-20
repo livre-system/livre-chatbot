@@ -1637,13 +1637,17 @@ async function loadTravelSuggestions(field, value) {
         option.type = 'button';
         option.className = 'travel-suggestion-option';
         option.setAttribute('role', 'option');
-        option.textContent = shortAddressText(item.formatted_address) || '';
+        const label = item.label || shortAddressText(item.formatted_address) || '';
+        const [street, ...rest] = label.split(',');
+        option.innerHTML = '<span class="travel-suggestion-pin" aria-hidden="true"></span><span class="travel-suggestion-text"><strong></strong><small></small></span>';
+        option.querySelector('strong').textContent = street.trim();
+        option.querySelector('small').textContent = rest.join(',').trim() || 'Bahía Blanca';
         option.title = item.formatted_address || '';
         option.dataset.index = String(index);
         option.addEventListener('mousedown', event => event.preventDefault());
         option.addEventListener('click', () => {
           const input = document.getElementById(`travel-${field}`);
-          input.value = shortAddressText(item.formatted_address) || item.formatted_address || '';
+          input.value = item.label || shortAddressText(item.formatted_address) || item.formatted_address || '';
           input.dataset.fullAddress = item.formatted_address || '';
           geocodeRequests[field] = (geocodeRequests[field] || 0) + 1;
           geocodePoints[field] = [Number(item.latitude), Number(item.longitude)];
@@ -1653,6 +1657,9 @@ async function loadTravelSuggestions(field, value) {
         return option;
       }));
       list.hidden = !travelSuggestions[field].length;
+      // Alineada con el campo de texto (no con el punto de color).
+      const fieldInput = document.getElementById(`travel-${field}`);
+      if (fieldInput) { list.style.left = fieldInput.offsetLeft + 'px'; list.style.right = '0'; }
     } catch (_) {
       if (requestId === travelSuggestionRequests[field]) {
         travelSuggestions[field] = [];
