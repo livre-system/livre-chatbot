@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="css/branding.css?v=dashboard-release-20261212-77">
   <link rel="stylesheet" href="css/livi-ia.css?v=livi-ia-4">
   <link rel="stylesheet" href="css/ui-refresh.css?v=ui-20261219-5">
+  <link rel="stylesheet" href="css/lv-settings.css?v=1">
 </head>
 <body>
 
@@ -412,58 +413,57 @@
     </div>
   </div>
 
-  <div id="settings-modal" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
-    <div id="settings-modal-box">
-      <h3 id="settings-title">Ajustes</h3>
+  <div id="settings-modal" class="lv-settings" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div id="settings-panel" class="lv-set-panel">
+      <header class="lv-set-head">
+        <button id="settings-back" class="lv-set-back hidden" type="button" aria-label="Volver">‹</button>
+        <h3 id="settings-title" style="flex:1;margin:0;font-size:1.15rem;font-weight:700">Ajustes</h3>
+        <button id="settings-close" class="lv-set-close" type="button" aria-label="Cerrar">×</button>
+      </header>
+      <div class="lv-set-body">
+        <nav class="lv-set-view" data-set-view="menu" data-set-title="Ajustes">
+          <button class="lv-set-row" type="button" data-set-go="general"><span><strong>Pantalla</strong><small>Tema y tamaño de los objetos</small></span><b aria-hidden="true">›</b></button>
+          <button class="lv-set-row" type="button" data-set-go="sound"><span><strong>Sonidos y Livi</strong><small>Toques de botones y velocidad de voz</small></span><b aria-hidden="true">›</b></button>
+          <button class="lv-set-row" type="button" data-set-go="memory"><span><strong>Memoria de Livi</strong><small>Cargar y descargar lo que Livi sabe</small></span><b aria-hidden="true">›</b></button>
+          <button class="lv-set-row" type="button" data-set-go="account"><span><strong>Cuenta y ayuda</strong><small>Recorrido guiado y cerrar sesión</small></span><b aria-hidden="true">›</b></button>
+          <div id="settings-actions"></div>
+        </nav>
 
-      <div class="settings-category">
-        <span class="settings-category-title">General</span>
-        <div class="settings-row">
-          <label for="settings-font-size">Tamaño de objetos</label>
-          <span id="settings-font-label">100%</span>
-        </div>
-        <input type="range" id="settings-font-size" min="12" max="22" step="1" value="16" aria-label="Tamaño de objetos">
-        <div class="settings-row">
-          <label for="livi-voice-speed">Velocidad de voz de Livi</label>
-          <select id="livi-voice-speed" aria-label="Velocidad de voz de Livi"><option value="1">1x</option><option value="1.15">1,15x</option><option value="1.2">1,20x</option></select>
-        </div>
-        <div class="settings-row">
-          <label for="settings-tap-sound">Sonido al tocar los botones</label>
-          <input type="checkbox" id="settings-tap-sound" checked>
-        </div>
+        <section class="lv-set-view" data-set-view="general" data-set-title="Pantalla" hidden>
+          <p class="lv-set-group">Tema</p>
+          <div class="lv-set-seg" id="settings-theme-seg"><button type="button" data-theme-value="dark">Oscuro</button><button type="button" data-theme-value="light">Claro</button></div>
+          <p class="lv-set-group">Tamaño</p>
+          <label class="lv-set-card lv-set-range" for="settings-font-size"><span><strong>Tamaño de objetos</strong><output id="settings-font-label">100%</output></span><input type="range" id="settings-font-size" min="12" max="22" step="1" value="16" aria-label="Tamaño de objetos"></label>
+        </section>
+
+        <section class="lv-set-view" data-set-view="sound" data-set-title="Sonidos y Livi" hidden>
+          <p class="lv-set-group">Sonidos</p>
+          <label class="lv-set-card lv-set-toggle" for="settings-tap-sound"><span><strong>Sonido al tocar los botones</strong><small>Un toque suave en cada botón</small></span><input type="checkbox" id="settings-tap-sound" class="lv-switch" checked></label>
+          <p class="lv-set-group">Velocidad de voz de Livi</p>
+          <div class="lv-set-seg" data-seg-for="livi-voice-speed"><button type="button" data-value="1">Normal</button><button type="button" data-value="1.15">1,15x</button><button type="button" data-value="1.2">1,20x</button></div>
+          <select id="livi-voice-speed" class="lv-set-native" aria-hidden="true" tabindex="-1"><option value="1">1x</option><option value="1.15">1,15x</option><option value="1.2">1,20x</option></select>
+        </section>
+
+        <section class="lv-set-view" data-set-view="memory" data-set-title="Memoria de Livi" hidden>
+          <p class="lv-set-group">Archivos</p>
+          <div class="lv-set-card"><span><strong>Cargar archivo .txt</strong><small>Suma información a la memoria de Livi</small></span><button type="button" id="settings-load-memory" class="lv-set-btn">Cargar</button></div>
+          <div class="lv-set-card"><span><strong>Exportar memoria</strong><small>Descarga todo en un archivo</small></span><button type="button" id="settings-export-memory" class="lv-set-btn">Descargar memoria</button></div>
+          <p class="lv-set-group">Documentos cargados</p>
+          <div id="memory-doc-list" class="lv-set-card" style="display:block"></div>
+        </section>
+
+        <section class="lv-set-view" data-set-view="account" data-set-title="Cuenta y ayuda" hidden>
+          <button id="tour-replay" class="lv-set-row" type="button"><span><strong>Ver recorrido de nuevo</strong><small>Te mostramos cada sección del panel</small></span><b aria-hidden="true">›</b></button>
+          <button type="button" id="settings-logout" class="lv-set-row danger"><span><strong>Cerrar sesión</strong><small>Salir de tu cuenta en este equipo</small></span><b aria-hidden="true">›</b></button>
+        </section>
       </div>
-
-      <div class="settings-category">
-        <span class="settings-category-title">Memoria</span>
-        <div class="settings-row">
-          <span class="settings-row-label">Cargar archivo .txt</span>
-          <button type="button" id="settings-load-memory">Cargar memoria</button>
-        </div>
-        <div class="settings-row">
-          <span class="settings-row-label">Exportar memoria</span>
-          <button type="button" id="settings-export-memory">Descargar memoria</button>
-        </div>
-        <div id="memory-doc-list"></div>
-      </div>
-
-      <div class="settings-category">
-        <span class="settings-category-title">Cuenta</span>
-
-        <div class="settings-row">
-          <span class="settings-row-label">Salir de tu cuenta</span>
-          <button type="button" id="settings-logout">Cerrar sesión</button>
-        </div>
-      </div>
-
-      <button id="tour-replay" class="tour-replay" type="button">Ver recorrido de nuevo</button>
-      <div id="settings-actions"></div>
     </div>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script src="js/livre-sound.js?v=2" data-base="sounds/"></script>
-<script src="js/app.js?v=dashboard-release-20261219-sonido1"></script>
+<script src="js/app.js?v=dashboard-release-20261220-ajustes1"></script>
   <script src="js/boot.js?v=boot-20261208-01"></script>
 <style>
 .livi-intro-emoji{font-size:72px;line-height:1;animation:liviBlink 4.5s infinite}

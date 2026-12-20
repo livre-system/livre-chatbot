@@ -4687,3 +4687,57 @@ async function sendVoiceMessage() {
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
 })();
+
+
+// ── Ajustes por secciones (mismo formato que "Mi cuenta" de pasajeros) ──
+(function initSectionedSettings() {
+  const start = () => {
+    const modal = document.getElementById('settings-modal');
+    if (!modal || modal.dataset.sectioned) return;
+    modal.dataset.sectioned = '1';
+    const title = document.getElementById('settings-title');
+    const back = document.getElementById('settings-back');
+    const sync = () => {
+      const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      modal.querySelectorAll('[data-theme-value]').forEach(b => b.classList.toggle('on', b.dataset.themeValue === theme));
+      modal.querySelectorAll('[data-seg-for]').forEach(seg => {
+        const select = document.getElementById(seg.dataset.segFor);
+        seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', !!select && b.dataset.value === String(select.value)));
+      });
+    };
+    const show = view => {
+      let text = 'Ajustes';
+      modal.querySelectorAll('[data-set-view]').forEach(section => {
+        const on = section.dataset.setView === view;
+        section.hidden = !on;
+        if (on) text = section.dataset.setTitle || text;
+      });
+      title.textContent = text;
+      back.classList.toggle('hidden', view === 'menu');
+      modal.querySelector('.lv-set-body')?.scrollTo(0, 0);
+      sync();
+    };
+    new MutationObserver(() => { if (!modal.hasAttribute('hidden')) show('menu'); }).observe(modal, { attributes: true, attributeFilter: ['hidden'] });
+    back.addEventListener('click', () => show('menu'));
+    document.getElementById('settings-close')?.addEventListener('click', () => modal.setAttribute('hidden', ''));
+    modal.addEventListener('click', event => {
+      const go = event.target.closest('[data-set-go]');
+      if (go) { show(go.dataset.setGo); return; }
+      const themeBtn = event.target.closest('[data-theme-value]');
+      if (themeBtn) {
+        const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+        if (themeBtn.dataset.themeValue !== current) document.getElementById('theme-toggle')?.click();
+        sync();
+        return;
+      }
+      const seg = event.target.closest('[data-seg-for] button');
+      if (seg) {
+        const select = document.getElementById(seg.closest('[data-seg-for]').dataset.segFor);
+        if (select) { select.value = seg.dataset.value; select.dispatchEvent(new Event('change', { bubbles: true })); }
+        sync();
+      }
+    });
+    show('menu');
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
