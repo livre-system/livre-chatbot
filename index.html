@@ -162,9 +162,9 @@
         <div id="tariff-view" hidden aria-label="Tarifa">
           <form id="tariff-form" class="tariff-form">
             <div class="tariff-help-card"><strong>¿Qué tenés que cambiar?</strong><p>Solo el precio por kilómetro, el costo fijo y el descuento de Livre Ahorro. El sistema calcula todo lo demás.</p></div>
-            <label>Premium · precio por km <span class="tariff-hint">Lo que se cobra por cada kilómetro.</span><input id="tariff-premium-km" type="number" min="0.01" step="0.01" required></label>
-            <label>Premium · costo fijo <span class="tariff-hint">Importe fijo que se suma al viaje.</span><input id="tariff-premium-fixed" type="number" min="0" step="0.01" required></label>
-            <label>Ahorro · descuento sobre Premium (%) <span class="tariff-hint">Ejemplo: 25 significa 25% menos que Premium.</span><input id="tariff-ahorro-discount" type="number" min="0" max="100" step="0.01" required></label>
+            <label>Express · precio por km <span class="tariff-hint">Lo que se cobra por cada kilómetro.</span><input id="tariff-premium-km" type="number" min="0.01" step="0.01" required></label>
+            <label>Express · costo fijo <span class="tariff-hint">Importe fijo que se suma al viaje.</span><input id="tariff-premium-fixed" type="number" min="0" step="0.01" required></label>
+            <label>Ahorro · descuento sobre Express (%) <span class="tariff-hint">Ejemplo: 25 significa 25% menos que Express.</span><input id="tariff-ahorro-discount" type="number" min="0" max="100" step="0.01" required></label>
             <div class="tariff-form-actions"><button type="submit" class="vehicle-new-button">Guardar tarifa</button><span id="tariff-status" class="crm-status" aria-live="polite"></span></div>
           </form>
           <div class="tariff-rule-card"><strong>Cómo se calcula</strong><p id="tariff-formula">—</p><small>Los viajes ya creados conservan su importe. El cambio se aplica a nuevas cotizaciones.</small></div>
@@ -463,7 +463,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script src="js/livre-sound.js?v=2" data-base="sounds/"></script>
-<script src="js/app.js?v=dashboard-release-20261220-sug1"></script>
+<script src="js/app.js?v=dashboard-release-20261223-express"></script>
   <script src="js/boot.js?v=boot-20261208-01"></script>
 <style>
 .livi-intro-emoji{font-size:72px;line-height:1;animation:liviBlink 4.5s infinite}

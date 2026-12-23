@@ -1070,7 +1070,7 @@ function renderTravelManagement(data, summary) {
     const travelId = p.travelId ?? p.id ?? item.id;
     const canCancel = state.split('-').some(value => cancellableStates.has(value));
     const action = canCancel ? `<button type="button" class="travel-cancel-row" data-travel-cancel="${crmEscape(travelId)}">Cancelar</button>` : '—';
-    const serviceType = p.service_type_id === 2 || String(p.service_type_id) === '2' ? 'Ahorro' : p.service_type_id === 1 || String(p.service_type_id) === '1' ? 'Premium' : p.service_type_name || p.serviceType || p.type || p.travelType || '—';
+    const serviceType = p.service_type_id === 2 || String(p.service_type_id) === '2' ? 'Ahorro' : p.service_type_id === 1 || String(p.service_type_id) === '1' ? 'Express' : p.service_type_name || p.serviceType || p.type || p.travelType || '—';
     const travelDate = p.scheduled_at || p.scheduledAt || p.travelDate || p.creationDate;
     const scheduledBanner = p.status === 'scheduled' && travelDate ? `<div class="scheduled-trip-banner"><strong>PROGRAMADO</strong><span>${crmEscape(formatArgentinaDate(travelDate))}</span><small>La búsqueda de chofer comienza con anticipación</small></div>` : '';
     return `<tr class="${p.status === 'scheduled' ? 'scheduled-trip-row' : ''}"><td>${crmEscape(serviceType)}${scheduledBanner}</td><td class="travel-addr" title="${crmEscape(p.origin || p.from || '')}">${crmEscape(shortAddressText(p.origin || p.from) || '—')}</td><td class="travel-addr" title="${crmEscape(p.destination || p.to || '')}">${crmEscape(shortAddressText(p.destination || p.to) || '—')}</td><td>${action}</td><td>${crmEscape(driver)}</td><td>${crmEscape(passenger)}</td><td>${crmEscape(travelId)}</td><td>${crmEscape(travelDate ? formatArgentinaDate(travelDate) : '—')}</td><td><span class="travel-state">${crmEscape(readableState)}</span></td></tr>`;
@@ -1248,7 +1248,7 @@ async function loadAgencyCommissions() {
       ['Comisión', totals.commission], ['Porcentaje', totals.commission_percent == null ? '—' : `${totals.commission_percent}%`],
     ].map(([label, value]) => `<article class="crm-card"><strong>${crmEscape(value)}</strong><span>${label}</span></article>`).join('');
     const rows = (data.items || []).map(row => `<tr><td>${crmEscape(row.travel_id)}</td><td>${crmEscape(row.vehicle)}</td><td>${crmEscape(row.vehicle_model)}</td><td>${crmEscape(row.owner)}</td><td>${crmEscape(row.total)}</td><td>${crmEscape(row.commission)}</td><td>${crmEscape(row.commission_percent)}%</td><td>${row.settled ? 'Liquidada' : 'Pendiente'}</td></tr>`).join('');
-    document.getElementById('agency-commissions-table').innerHTML = rows ? `<div class="vehicle-table-scroll"><table><thead><tr><th>Viaje</th><th>Vehículo</th><th>Modelo</th><th>Propietario</th><th>Total</th><th>Comisión</th><th>%</th><th>Estado</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="crm-empty">No hay viajes Premium completados para el período seleccionado.</p>';
+    document.getElementById('agency-commissions-table').innerHTML = rows ? `<div class="vehicle-table-scroll"><table><thead><tr><th>Viaje</th><th>Vehículo</th><th>Modelo</th><th>Propietario</th><th>Total</th><th>Comisión</th><th>%</th><th>Estado</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="crm-empty">No hay viajes Express completados para el período seleccionado.</p>';
     status.textContent = `${data.total || 0} liquidación(es) encontradas.`;
   } catch (error) {
     status.textContent = 'No se pudieron cargar las comisiones.';
@@ -1259,12 +1259,12 @@ async function loadAgencyCommissions() {
 async function settleAgencyCommissions() {
   const status = document.getElementById('agency-commissions-status');
   const button = document.getElementById('agency-commissions-settle');
-  if (!window.confirm('¿Liquidar únicamente viajes Premium completados pendientes?')) return;
+  if (!window.confirm('¿Liquidar únicamente viajes Express completados pendientes?')) return;
   button.disabled = true;
-  status.textContent = 'Liquidando viajes Premium...';
+  status.textContent = 'Liquidando viajes Express...';
   try {
     const data = await apiCrm('agency-commissions/settle', { method: 'POST' });
-    status.textContent = `${data.settled_count || 0} viaje(s) Premium liquidado(s).`;
+    status.textContent = `${data.settled_count || 0} viaje(s) Express liquidado(s).`;
     await loadAgencyCommissions();
   } catch (error) {
     status.textContent = 'No se pudieron liquidar las comisiones.';
@@ -1278,7 +1278,7 @@ function showTariff() {
   setChatWorkspaceVisible(false);
   crmMode = 'tariff';
   document.getElementById('crm-title').textContent = 'Tarifa';
-  document.getElementById('crm-subtitle').textContent = 'Configuración administrable de Premium y Ahorro.';
+  document.getElementById('crm-subtitle').textContent = 'Configuración administrable de Express y Ahorro.';
   ['crm-cards', 'travel-management-view', 'driver-management-view', 'vehicle-management-view', 'owner-management-view', 'agency-commissions-view', 'tariff-view', 'operational-view', 'map-view', 'crm-toolbar', 'crm-table-wrap'].forEach(id => { const node = document.getElementById(id) || document.querySelector('.' + id); if (node) node.hidden = true; });
   document.getElementById('tariff-view').hidden = false;
   document.getElementById('travel-management-view').hidden = true;
@@ -1288,7 +1288,7 @@ function showTariff() {
   document.getElementById('travel-form-view').hidden = true;
   document.getElementById('crm-dashboard').hidden = false;
   document.getElementById('active-front-name').textContent = 'Tarifa';
-  document.getElementById('active-front-description').textContent = 'Configuración administrable de Premium y Ahorro.';
+  document.getElementById('active-front-description').textContent = 'Configuración administrable de Express y Ahorro.';
   document.getElementById('active-front-name').hidden = false;
   document.getElementById('active-front-description').hidden = false;
   loadTariff();
@@ -1938,7 +1938,7 @@ function renderTravelQuotes(options) {
     return {
       option,
       id,
-      label: premium ? 'Livre Premium' : 'Livre Ahorro',
+      label: premium ? 'Livre Express' : 'Livre Ahorro',
       icon: premium ? '🚘' : '🚗',
       speed: premium ? 'Más rápido' : 'Más lento',
       selected: index === 0 ? ' checked' : '',
@@ -2071,7 +2071,7 @@ async function createTravelFromForm(event) {
       }
       renderTravelQuotes(options);
       renderTravelMapFromQuote(travelQuoteOptions[0]);
-      status.textContent = options.length ? 'Elegí Livre Premium o Livre Ahorro y confirmá el viaje.' : result;
+      status.textContent = options.length ? 'Elegí Livre Express o Livre Ahorro y confirmá el viaje.' : result;
       submit.textContent = 'Confirmar y crear viaje';
       return;
     }
@@ -3687,7 +3687,7 @@ function formatHistoryAmount(value) {
 function renderTravelHistory(items, summary = {}, commissionRule = '') {
   const root = document.getElementById('travel-history-table'); root.replaceChildren();
   const summaryRoot = document.getElementById('travel-history-summary');
-  summaryRoot.innerHTML = `<article><strong>${summary.trips ?? items.length}</strong><span>Viajes</span></article><article><strong>${formatHistoryAmount(summary.gross_amount)}</strong><span>Total facturado</span></article><article><strong>${formatHistoryAmount(summary.driver_amount)}</strong><span>Conductor</span></article><article><strong>${formatHistoryAmount(summary.commission_amount)}</strong><span>Comisión Livre</span><small>${crmEscape(commissionRule || 'Sólo Premium finalizado')}</small></article>`;
+  summaryRoot.innerHTML = `<article><strong>${summary.trips ?? items.length}</strong><span>Viajes</span></article><article><strong>${formatHistoryAmount(summary.gross_amount)}</strong><span>Total facturado</span></article><article><strong>${formatHistoryAmount(summary.driver_amount)}</strong><span>Conductor</span></article><article><strong>${formatHistoryAmount(summary.commission_amount)}</strong><span>Comisión Livre</span><small>${crmEscape(commissionRule || 'Sólo Express finalizado')}</small></article>`;
   if (!items.length) { root.innerHTML = '<p class="empty-state">No hay viajes para esos filtros.</p>'; return; }
   const available = new Set(items.flatMap(item => Object.keys(item || {})));
   const columns = TRAVEL_HISTORY_COLUMNS.filter(([key]) => available.has(key));
