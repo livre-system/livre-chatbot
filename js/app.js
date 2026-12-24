@@ -3200,15 +3200,23 @@ async function toggleLiveLiviCall() {
     const token = await tokenResponse.json();
     if (!tokenResponse.ok || !token.signed_url) throw new Error(token.detail || `No se pudo iniciar la llamada (${tokenResponse.status})`);
     const { Conversation } = await import('https://esm.sh/@elevenlabs/client@1.33.0');
-    const session = await Conversation.startSession({
-      signedUrl: token.signed_url,
-      connectionType: 'websocket',
+    // WebRTC: audio de llamada real (en Android el websocket se escuchaba desafinado al arrancar).
+    const liviConnection = token.conversation_token
+      ? { conversationToken: token.conversation_token, connectionType: 'webrtc' }
+      : { signedUrl: token.signed_url, connectionType: 'websocket' };
+    const liviOptions = {
       clientTools: liviDashboardClientTools(),
       dynamicVariables: { livi_voice_speed: currentLiviSpeed() },
       onConnect: () => { button.classList.remove('is-connecting'); button.classList.add('is-active'); button.setAttribute('aria-label', 'Finalizar llamada con Livi'); },
       onDisconnect: details => { console.info('Livi call disconnected', details); liveLiviConversation = null; button.classList.remove('is-active', 'is-connecting'); button.setAttribute('aria-label', 'Llamar a Livi'); const reason = details?.reason ? `${details.reason}${details.message ? ': ' + details.message : ''}` : 'sin motivo informado'; setSyncStatus('error', `La llamada con Livi se cortó (${reason}).`); },
       onError: error => { console.error('Livi call error:', error); button.classList.remove('is-active', 'is-connecting'); setSyncStatus('error', `Error en la llamada con Livi: ${error?.message || error}`); },
-    });
+    };
+    let session;
+    try { session = await Conversation.startSession({ ...liviConnection, ...liviOptions }); }
+    catch (error) {
+      if (!token.conversation_token) throw error;
+      session = await Conversation.startSession({ signedUrl: token.signed_url, connectionType: 'websocket', ...liviOptions });
+    }
     liveLiviConversation = session;
   } catch (error) {
     console.error('Livi call start failed:', error);
