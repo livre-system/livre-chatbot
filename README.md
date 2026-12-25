@@ -1,49 +1,61 @@
-# Livre Chatbot
+# Livre — Centro de Control
 
-Frontend del panel LIVI / Viaja Livre.
+Dashboard de la central de **Viaja Livre**: desde acá se ven y manejan los viajes, los
+choferes, los vehículos y los pasajeros, y se habla con Livi, la asistente de IA.
 
-## Arquitectura
+- Producción: https://livre-chatbot-production.up.railway.app
+- Stack: HTML + JavaScript sin frameworks · servidor Node mínimo (`server.js`) · Railway
+- Habla solo con Livre Cloud (`livre-cloud`)
+- Desarrollado por Estudio HASH
 
-- Aplicación web estática en `index.html`.
-- Lógica principal en `js/app.js`.
-- Estilos en `css/style.css`.
-- Deploy frontend: Vercel.
-- Backend CRM: FastAPI en Railway.
+## Qué tiene
 
-## Funcionalidades actuales
+- **Control operacional:** viajes en curso, buscando chofer, programados, alertas.
+- **Crear y programar viajes** para pasajeros que llaman a la central.
+- **Mapa en vivo** con la ubicación de los choferes.
+- **Viajes:** historial, filtros, detalle con línea de tiempo.
+- **Choferes, vehículos y pasajeros:** listados y fichas.
+- **Mensajes:** chat con el pasajero y con el chofer de cada viaje.
+- **Livi:** chat de texto y llamada de voz (ElevenLabs por WebRTC) que puede consultar datos y crear viajes.
+- **Tarifas y comisiones.**
+- Tema claro/oscuro, tour guiado de bienvenida, sonidos de aviso.
 
-- Login y registro propios; no usa Google OAuth.
-- Chat LIVI y formulario de creación de viajes.
-- Panel CRM con vistas separadas para:
-  - Control operacional.
-  - Viajes.
-  - Choferes.
-  - Vehículos.
-- Filtros y búsquedas conectados a los endpoints CRM.
-- Tabla genérica separada de las vistas específicas.
-- Vehículos: listado paginado de 20 registros por página.
-- La vista de Vehículos limpia y oculta la tabla genérica para evitar duplicaciones.
+## Archivos
 
-## Desarrollo local
+| Archivo | Para qué |
+|---|---|
+| `index.html` | Pantalla única de la app |
+| `js/app.js` | Toda la lógica: login, vistas, mapa, Livi, viajes |
+| `js/tour.js`, `js/intro.js` | Tour guiado y presentación |
+| `js/livre-sound.js` | Sonidos de aviso |
+| `css/` | Estilos (`style.css`, `ui-refresh.css`, `livre-tokens.css`, ...) |
+| `sw.js` | Service worker (caché de la app) |
+| `server.js` | Servidor estático de producción |
+| `sounds/`, `images/` | Recursos |
 
-Servir el directorio con cualquier servidor HTTP estático, por ejemplo:
+## Correr en local
 
 ```bash
-python -m http.server 8080
+npm start            # o: python3 -m http.server 8080
 ```
 
-Luego abrir `http://localhost:8080`.
-
-## Validaciones
+## Tests
 
 ```bash
-node --check js/app.js
-git diff --check
+npm test
 ```
 
-## Reglas del proyecto
+## Al cambiar archivos
 
-- No incluir credenciales, tokens ni respuestas sensibles.
-- Investigar antes de modificar contratos o endpoints.
-- Mantener separadas las identidades del usuario del panel y del pasajero de WhatsApp.
-- Hacer cambios mínimos y aislados.
+Subir la versión de caché: el `?v=` en `index.html` y `CACHE_NAME` en `sw.js`.
+Si no, los navegadores pueden seguir mostrando la versión vieja.
+
+## Publicar
+
+Rama desde `main` → pull request → merge. Railway publica solo al mergear a `main`.
+
+## Reglas del producto
+
+- Dice "CENTRO DE CONTROL" (sin "en vivo").
+- Pasajeros y choferes se muestran solo con el primer nombre.
+- Sin sonidos de Skype.
