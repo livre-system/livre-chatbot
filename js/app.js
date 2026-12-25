@@ -1065,7 +1065,7 @@ function renderTravelManagement(data, summary) {
     if (p.status === 'cancelled') p.state = 'CANCELLED';
     const state = pick(p, ['state', 'status', 'travelStatus']);
     const driver = firstNameOnly(p.driverFirstName || p.driverName || p.driver || p.tracking_driver_name) || (p.assigned_driver_user_id ? `ID ${p.assigned_driver_user_id}` : '—');
-    const passenger = [p.passengerFirstName, p.passengerLastName].filter(Boolean).join(' ') || p.passengerName || p.passenger || '—';
+    const passenger = p.passengerFirstName || firstNameOnly(p.passengerName || p.passenger) || '—';
     const readableState = state.split('-').map(value => stateLabels[value] || value).join(' · ');
     const travelId = p.travelId ?? p.id ?? item.id;
     const canCancel = state.split('-').some(value => cancellableStates.has(value));
@@ -3662,7 +3662,7 @@ async function loadTravelHistory() {
 }
 const TRAVEL_HISTORY_COLUMNS = [
   ['id', 'ID viaje'], ['created_at', 'Fecha'], ['whatsapp_user', 'Pasajero'],
-  ['tracking_driver_name', 'Chofer'], ['tracking_plate', 'Patente'],
+  ['driverFirstName', 'Chofer'], ['tracking_plate', 'Patente'],
   ['tracking_vehicle_model', 'Vehículo'], ['service_type_name', 'Servicio'],
   ['origen', 'Origen'], ['destino', 'Destino'], ['status', 'Estado'],
   ['gross_amount', 'Total'], ['driver_amount', 'Conductor'],
@@ -3909,7 +3909,7 @@ function renderPassengerChatPage() {
   list.innerHTML = visible.map(rows => {
     const first = rows[rows.length - 1];
     const passenger = first.passenger_key || 'Pasajero sin teléfono';
-    const messages = rows.slice().reverse().map(item => `<article class="passenger-chat-message ${item.sender_role === 'passenger' ? 'is-passenger' : 'is-other'}"><small>${crmEscape(item.sender_role === 'passenger' ? passenger : (item.driver_name || item.sender_role))} · ${crmEscape(item.created_at || '')}</small><p>${crmEscape(item.body || 'Audio sin transcripción')}</p></article>`).join('');
+    const messages = rows.slice().reverse().map(item => `<article class="passenger-chat-message ${item.sender_role === 'passenger' ? 'is-passenger' : 'is-other'}"><small>${crmEscape(item.sender_role === 'passenger' ? passenger : (firstNameOnly(item.driver_name) || item.sender_role))} · ${crmEscape(item.created_at || '')}</small><p>${crmEscape(item.body || 'Audio sin transcripción')}</p></article>`).join('');
     return `<section class="passenger-chat-card"><header><div><strong>Viaje #${crmEscape(String(first.trip_id))}</strong><small>${crmEscape(passenger)} · ${crmEscape(first.trip_status || '')}</small></div><span>${crmEscape(first.origen || '—')} → ${crmEscape(first.destino || '—')}</span></header><div class="passenger-chat-transcript">${messages}</div></section>`;
   }).join('') || '<p class="empty-state">No hay conversaciones de pasajeros.</p>';
   pager.innerHTML = filtered.length > PASSENGER_CHAT_PAGE_SIZE
