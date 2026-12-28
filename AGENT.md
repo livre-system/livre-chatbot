@@ -78,3 +78,7 @@
 - Probar visualmente el CRM con una sesión autenticada real y conversaciones reales cargadas.
 - Confirmar con el usuario el canal autorizado antes de implementar respuestas desde la bandeja de pasajeros.
 - No declarar validado el audio en todos los navegadores/dispositivos sin una prueba manual en el CRM publicado.
+
+## Viaje de la calle
+
+- Los viajes con `source='street'` se muestran como "Viaje de la calle" en Gestión de viajes y en el Histórico, sin destino hasta que terminan y después con km e importe. Las reglas están en AGENT.md de livre-cloud.

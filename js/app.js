@@ -1039,6 +1039,14 @@ function renderTravelDistribution(distribution = {}) {
   render('travel-distribution-daily', distribution.daily, label => String(label || '').slice(5));
 }
 
+// Viaje de la calle: el conductor levantó a alguien sin pedido previo y cobra lo recorrido.
+function streetTripDestination(trip) {
+  if (trip.status === 'in_progress') return 'En curso, se define al finalizar';
+  if (trip.status !== 'completed') return '—';
+  const km = Number(trip.route_distance_km);
+  return `${trip.destino || '—'}${Number.isFinite(km) && trip.route_distance_km != null ? ` · ${km.toFixed(1).replace('.', ',')} km` : ''}`;
+}
+
 function renderTravelManagement(data, summary) {
   const table = document.getElementById('travel-management-table');
   const stateLabels = {
@@ -1066,6 +1074,10 @@ function renderTravelManagement(data, summary) {
     const state = pick(p, ['state', 'status', 'travelStatus']);
     const driver = firstNameOnly(p.driverFirstName || p.driverName || p.driver || p.tracking_driver_name) || (p.assigned_driver_user_id ? `ID ${p.assigned_driver_user_id}` : '—');
     const passenger = p.passengerFirstName || firstNameOnly(p.passengerName || p.passenger) || '—';
+    const isStreet = p.source === 'street';
+    const streetFare = isStreet && p.status === 'completed' && p.original_fare != null ? ` · ${formatHistoryAmount(p.original_fare)}` : '';
+    const destinationText = isStreet ? streetTripDestination(p) + streetFare : (shortAddressText(p.destination || p.to) || '—');
+    const streetTag = isStreet ? '<br><small>Viaje de la calle</small>' : '';
     const readableState = state.split('-').map(value => stateLabels[value] || value).join(' · ');
     const travelId = p.travelId ?? p.id ?? item.id;
     const canCancel = state.split('-').some(value => cancellableStates.has(value));
@@ -1073,7 +1085,7 @@ function renderTravelManagement(data, summary) {
     const serviceType = p.service_type_id === 2 || String(p.service_type_id) === '2' ? 'Ahorro' : p.service_type_id === 1 || String(p.service_type_id) === '1' ? 'Express' : p.service_type_name || p.serviceType || p.type || p.travelType || '—';
     const travelDate = p.scheduled_at || p.scheduledAt || p.travelDate || p.creationDate;
     const scheduledBanner = p.status === 'scheduled' && travelDate ? `<div class="scheduled-trip-banner"><strong>PROGRAMADO</strong><span>${crmEscape(formatArgentinaDate(travelDate))}</span><small>La búsqueda de chofer comienza con anticipación</small></div>` : '';
-    return `<tr class="${p.status === 'scheduled' ? 'scheduled-trip-row' : ''}"><td>${crmEscape(serviceType)}${scheduledBanner}</td><td class="travel-addr" title="${crmEscape(p.origin || p.from || '')}">${crmEscape(shortAddressText(p.origin || p.from) || '—')}</td><td class="travel-addr" title="${crmEscape(p.destination || p.to || '')}">${crmEscape(shortAddressText(p.destination || p.to) || '—')}</td><td>${action}</td><td>${crmEscape(driver)}</td><td>${crmEscape(passenger)}</td><td>${crmEscape(travelId)}</td><td>${crmEscape(travelDate ? formatArgentinaDate(travelDate) : '—')}</td><td><span class="travel-state">${crmEscape(readableState)}</span></td></tr>`;
+    return `<tr class="${p.status === 'scheduled' ? 'scheduled-trip-row' : ''}"><td>${crmEscape(serviceType)}${streetTag}${scheduledBanner}</td><td class="travel-addr" title="${crmEscape(p.origin || p.from || '')}">${crmEscape(shortAddressText(p.origin || p.from) || '—')}</td><td class="travel-addr" title="${crmEscape(isStreet ? destinationText : p.destination || p.to || '')}">${crmEscape(destinationText)}</td><td>${action}</td><td>${crmEscape(driver)}</td><td>${crmEscape(passenger)}</td><td>${crmEscape(travelId)}</td><td>${crmEscape(travelDate ? formatArgentinaDate(travelDate) : '—')}</td><td><span class="travel-state">${crmEscape(readableState)}</span></td></tr>`;
   }).join('');
   const size = Number(data.size) || travelPageSize;
   const page = Number(data.page) || 1;
@@ -3140,7 +3152,7 @@ function liviDashboardClientTools() {
     origen: item.origen,
     destino: item.destino,
     estado: item.status,
-    pasajero: item.whatsapp_user || null,
+    pasajero: item.source === 'street' ? 'Pasajero de la calle' : item.whatsapp_user || null,
   });
   const fetchLiveTrips = async ({ state = '', limit = 10 } = {}) => {
     const qs = new URLSearchParams({ page: '1', size: String(Math.min(Math.max(Number(limit) || 10, 1), 20)), state });
@@ -3656,7 +3668,10 @@ async function loadTravelHistory() {
     const selected = driver.value;
     driver.innerHTML = '<option value="">Todos los choferes</option>' + (result.drivers || []).map(item => `<option value="${crmEscape(item.id)}">${crmEscape(item.name)}</option>`).join('');
     driver.value = selected;
-    renderTravelHistory(result.items || [], result.summary, result.commission_rule);
+    const items = (result.items || []).map(item => item.source !== 'street' ? item : {
+      ...item, whatsapp_user: 'Pasajero de la calle', service_type_name: `${item.service_type_name || 'Express'} · Calle`, destino: streetTripDestination(item),
+    });
+    renderTravelHistory(items, result.summary, result.commission_rule);
     status.textContent = `Histórico actualizado · ${result.total || result.items?.length || 0} viajes`;
   } catch (error) { status.textContent = 'No se pudo cargar el histórico desde Livre Cloud.'; console.error(error); }
 }
