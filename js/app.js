@@ -416,11 +416,12 @@ function renderOperationalDashboard(snapshot) {
   const crmRequests = activity.crm?.trip_requests;
   const WA_ICON_SVG = `<svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.5z"/><path d="M9 10.5c.3 1.6 1.9 3.4 3.5 3.9l1.2-1.2-1.6-.9-.7.6c-.7-.3-1.6-1.2-1.9-1.9l.6-.7-.9-1.6z"/></svg>`;
   const ADMIN_ICON_SVG = `<svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>`;
+  const STREET_ICON_SVG = `<svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4z"/><path d="M4 12h16"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg>`;
   const kpis = [
     ['Viajes en curso', countTripStatus(['assigned', 'arriving', 'in_progress']), 'operational-kpi--primary', 'Asignados, en camino o en viaje'],
     ['Viajes realizados', completedTrips, '', 'Viajes finalizados'],
     ['Viajes cancelados', cancelledTrips, '', 'Viajes cancelados'],
-    ['Pedidos', `<span class="kpi-pair">${WA_ICON_SVG}<b>${whatsappRequests ?? 0}</b><i>·</i>${ADMIN_ICON_SVG}<b>${crmRequests ?? 0}</b></span>`, '', 'WhatsApp · Dashboard'],
+    ['Pedidos', `<span class="kpi-pair">${WA_ICON_SVG}<b>${whatsappRequests ?? 0}</b><i>·</i>${ADMIN_ICON_SVG}<b>${crmRequests ?? 0}</b><i>·</i>${STREET_ICON_SVG}<b>${activity.street?.trips ?? 0}</b></span>`, '', 'WhatsApp · Dashboard · Calle'],
   ];
   document.getElementById('operational-kpis').innerHTML = kpis.map(([label, amount, modifier, note]) =>
     `<article class="operational-kpi ${modifier}"><span>${crmEscape(label)}</span><strong>${typeof amount === 'string' && amount.startsWith('<span class="kpi-pair"') ? amount : crmEscape(amount)}</strong><small>${crmEscape(note)}</small></article>`
@@ -1256,11 +1257,11 @@ async function loadAgencyCommissions() {
     ownerSelect.value = selected || data.owner_id || '';
     const totals = data.totals || {};
     document.getElementById('agency-commissions-totals').innerHTML = [
-      ['Viajes', totals.trips], ['Vehículos', totals.vehicles], ['Total liquidado', totals.total],
+      ['Viajes', totals.trips], ['De la calle', totals.street_trips ?? 0], ['Vehículos', totals.vehicles], ['Total liquidado', totals.total],
       ['Comisión', totals.commission], ['Porcentaje', totals.commission_percent == null ? '—' : `${totals.commission_percent}%`],
     ].map(([label, value]) => `<article class="crm-card"><strong>${crmEscape(value)}</strong><span>${label}</span></article>`).join('');
-    const rows = (data.items || []).map(row => `<tr><td>${crmEscape(row.travel_id)}</td><td>${crmEscape(row.vehicle)}</td><td>${crmEscape(row.vehicle_model)}</td><td>${crmEscape(row.owner)}</td><td>${crmEscape(row.total)}</td><td>${crmEscape(row.commission)}</td><td>${crmEscape(row.commission_percent)}%</td><td>${row.settled ? 'Liquidada' : 'Pendiente'}</td></tr>`).join('');
-    document.getElementById('agency-commissions-table').innerHTML = rows ? `<div class="vehicle-table-scroll"><table><thead><tr><th>Viaje</th><th>Vehículo</th><th>Modelo</th><th>Propietario</th><th>Total</th><th>Comisión</th><th>%</th><th>Estado</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="crm-empty">No hay viajes Express completados para el período seleccionado.</p>';
+    const rows = (data.items || []).map(row => `<tr><td>${crmEscape(row.travel_id)}</td><td>${row.source === 'street' ? 'Viaje de la calle' : 'Pedido'}</td><td>${crmEscape(row.vehicle)}</td><td>${crmEscape(row.vehicle_model)}</td><td>${crmEscape(row.owner)}</td><td>${crmEscape(row.total)}</td><td>${crmEscape(row.commission)}</td><td>${crmEscape(row.commission_percent)}%</td><td>${row.settled ? 'Liquidada' : 'Pendiente'}</td></tr>`).join('');
+    document.getElementById('agency-commissions-table').innerHTML = rows ? `<div class="vehicle-table-scroll"><table><thead><tr><th>Viaje</th><th>Tipo</th><th>Vehículo</th><th>Modelo</th><th>Propietario</th><th>Total</th><th>Comisión</th><th>%</th><th>Estado</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="crm-empty">No hay viajes Express completados para el período seleccionado.</p>';
     status.textContent = `${data.total || 0} liquidación(es) encontradas.`;
   } catch (error) {
     status.textContent = 'No se pudieron cargar las comisiones.';
@@ -3710,7 +3711,7 @@ function formatHistoryAmount(value) {
 function renderTravelHistory(items, summary = {}, commissionRule = '') {
   const root = document.getElementById('travel-history-table'); root.replaceChildren();
   const summaryRoot = document.getElementById('travel-history-summary');
-  summaryRoot.innerHTML = `<article><strong>${summary.trips ?? items.length}</strong><span>Viajes</span></article><article><strong>${formatHistoryAmount(summary.gross_amount)}</strong><span>Total facturado</span></article><article><strong>${formatHistoryAmount(summary.driver_amount)}</strong><span>Conductor</span></article><article><strong>${formatHistoryAmount(summary.commission_amount)}</strong><span>Comisión Livre</span><small>${crmEscape(commissionRule || 'Sólo Express finalizado')}</small></article>`;
+  summaryRoot.innerHTML = `<article><strong>${summary.trips ?? items.length}</strong><span>Viajes</span>${Number(summary.street_trips) > 0 ? `<small>${Number(summary.street_trips)} de la calle · ${formatHistoryAmount(summary.street_amount)}</small>` : ''}</article><article><strong>${formatHistoryAmount(summary.gross_amount)}</strong><span>Total facturado</span></article><article><strong>${formatHistoryAmount(summary.driver_amount)}</strong><span>Conductor</span></article><article><strong>${formatHistoryAmount(summary.commission_amount)}</strong><span>Comisión Livre</span><small>${crmEscape(commissionRule || 'Sólo Express finalizado')}</small></article>`;
   if (!items.length) { root.innerHTML = '<p class="empty-state">No hay viajes para esos filtros.</p>'; return; }
   const available = new Set(items.flatMap(item => Object.keys(item || {})));
   const columns = TRAVEL_HISTORY_COLUMNS.filter(([key]) => available.has(key));
@@ -3745,13 +3746,15 @@ async function showTripTimeline(tripId) {
     document.getElementById('trip-timeline-title').textContent = `Línea del viaje #${trip.id}`;
     const summary = document.createElement('p');
     summary.className = 'trip-timeline-summary';
-    summary.textContent = `${trip.origin || '—'} → ${trip.destination || '—'} · Estado: ${trip.status || '—'}`;
+    const isStreet = trip.source === 'street';
+    const destination = isStreet ? streetTripDestination({ ...trip, destino: trip.destination }) : trip.destination;
+    summary.textContent = `${isStreet ? 'Viaje de la calle · ' : ''}${trip.origin || '—'} → ${destination || '—'}${isStreet && trip.status === 'completed' ? ` · ${formatHistoryAmount(trip.fare)}` : ''} · Estado: ${trip.status || '—'}`;
     content.appendChild(summary);
     const list = document.createElement('ol');
     list.className = 'trip-timeline-list';
     (result.events || []).forEach(event => {
       const item = document.createElement('li');
-      const transition = event.previous_status && event.new_status ? `${event.previous_status} → ${event.new_status}` : (event.new_status || event.event_type || 'Evento');
+      const transition = event.event_type === 'street_trip_started' ? 'Viaje de la calle iniciado' : event.previous_status && event.new_status ? `${event.previous_status} → ${event.new_status}` : (event.new_status || event.event_type || 'Evento');
       item.innerHTML = `<strong>${crmEscape(transition)}</strong><span>${crmEscape(event.actor_role || 'sistema')} · ${crmEscape(formatHistoryValue(event.created_at, 'created_at'))}</span>`;
       list.appendChild(item);
     });
