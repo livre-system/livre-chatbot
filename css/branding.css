@@ -668,8 +668,8 @@ html[data-theme="dark"] body #main-header button:not(#hamburger):not(#header-liv
 }
 
 /* Pedidos: íconos SVG (WhatsApp y administrador) con su número, misma altura que el número */
-html body .operational-kpi .kpi-pair { display: inline-flex; align-items: center; gap: .45rem; font-size: 1.8rem; line-height: 1; }
-html body .operational-kpi .kpi-pair b { font-size: 1.8rem; font-weight: 700; line-height: 1; }
+html body .operational-kpi .kpi-pair { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .3rem .45rem; max-width: 100%; font-size: 1.8rem; line-height: 1; }
+html body .operational-kpi .kpi-pair b { font-size: 1.45rem; font-weight: 700; line-height: 1; }
 html body .operational-kpi .kpi-pair i { font-style: normal; color: var(--text-faint); font-size: 1.4rem; line-height: 1; }
 html body .operational-kpi .kpi-icon { width: 1.5rem; height: 1.5rem; color: var(--brand-red); flex-shrink: 0; stroke-width: 1.6; }
 
