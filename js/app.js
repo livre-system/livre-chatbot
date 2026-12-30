@@ -769,15 +769,6 @@ async function deleteManagedDriver(driverId) {
   loadCrmData();
 }
 
-async function loadDriverDetail(driverId) {
-  try {
-    const detail = await apiCrm(`drivers/${encodeURIComponent(driverId)}/detail`);
-    document.getElementById('crm-status').textContent = `Detalle cargado: ${detail.firstName || ''} ${detail.lastName || ''} · ${detail.mail || detail.driverUserEmail || 'sin email'} · ${detail.phoneNumber || 'sin teléfono'}`;
-  } catch (error) {
-    document.getElementById('crm-status').textContent = 'No se pudo cargar el detalle del chofer.';
-  }
-}
-
 function renderVehicleManagement(data) {
   const table = document.getElementById('vehicle-management-table');
   const rows = data.items.map(item => {
@@ -1651,13 +1642,6 @@ function showVehicleOwnerManagement() {
   document.getElementById('travel-form-view').hidden = true;
   document.getElementById('crm-dashboard').hidden = false;
   loadVehicleOwners().catch(error => { document.getElementById('crm-status').textContent = error.message; });
-}
-
-function hideCrm() {
-  crmVisible = false;
-  document.getElementById('crm-dashboard').hidden = true;
-  document.getElementById('message-list').hidden = false;
-  document.getElementById('composer').hidden = false;
 }
 
 function showChat() {
@@ -2630,41 +2614,6 @@ async function apiDeleteMemoryDoc(key) {
   return await res.json();
 }
 
-async function uploadMemoryTxt(file) {
-  const token = getToken();
-  if (!token) return;
-  const formData = new FormData();
-  formData.append('file', file);
-  const res = await fetch(HASH_CLOUD_URL + '/memory/upload', {
-    method: 'POST',
-    headers: { 'Authorization': 'Bearer ' + token },
-    body: formData,
-  });
-  if (!res.ok) throw new Error('Error al subir el archivo');
-  return await res.json();
-}
-
-
-
-async function uploadTextAsMemory(text) {
-  const token = getToken();
-  if (!token) return;
-  const blob = new Blob([text], { type: 'text/plain' });
-  const file = new File([blob], 'paste_' + Date.now() + '.txt', { type: 'text/plain' });
-  const formData = new FormData();
-  formData.append('file', file);
-  const uploadUrl = new URL(HASH_CLOUD_URL + '/memory/upload');
-  if (activeChatId) uploadUrl.searchParams.set('chat_id', activeChatId);
-  const res = await fetch(uploadUrl.toString(), {
-    method: 'POST',
-    headers: { 'Authorization': 'Bearer ' + token },
-    body: formData,
-  });
-  if (res.status === 403) { showUpgradeModal(); return null; }
-  if (!res.ok) throw new Error('Error al guardar en memoria');
-  return await res.json();
-}
-
 async function prepareLiviAction(reply) {
   const marker = reply.match(/LIVI_ACTION_PROPOSAL\s+(\{[^\n]*\})/);
   if (!marker) return reply;
@@ -2810,21 +2759,6 @@ async function renameFront(frontId, newName) {
   FRONTS = FRONTS.map(f => f.chat_id === frontId ? { ...f, name: newName } : f);
   renderFrontList();
   renderHeader();
-}
-
-function confirmDeleteFront(front) {
-  const modal = document.getElementById('confirm-delete-modal');
-  document.getElementById('confirm-delete-name').textContent = front.name;
-  modal.removeAttribute('hidden');
-  document.getElementById('confirm-delete-ok').onclick = async () => {
-    modal.setAttribute('hidden', '');
-    try {
-      await deleteFront(front.chat_id);
-    } catch (err) {
-      setSyncStatus('error', 'No se pudo eliminar el chat. Intentá de nuevo.');
-    }
-  };
-  document.getElementById('confirm-delete-cancel').onclick = () => modal.setAttribute('hidden', '');
 }
 
 function openRenameModal(front) {
@@ -3144,26 +3078,6 @@ async function speakMessage(btn, text) {
   speechSynthesis.speak(utterance);
 }
 
-async function playChunks(chunks, btn) {
-  try {
-    const total = chunks.reduce((s, c) => s + c.length, 0);
-    const merged = new Uint8Array(total);
-    let offset = 0;
-    for (const c of chunks) { merged.set(c, offset); offset += c.length; }
-
-    const blob = new Blob([merged], { type: 'audio/mpeg' });
-    const url = URL.createObjectURL(blob);
-    const audio = new Audio(url);
-    activeAudioCtx = { close: () => { audio.pause(); URL.revokeObjectURL(url); } };
-
-    audio.onended = () => { URL.revokeObjectURL(url); stopSpeaking(btn); };
-    audio.onerror = () => { URL.revokeObjectURL(url); stopSpeaking(btn); };
-    await audio.play();
-  } catch {
-    stopSpeaking(btn);
-  }
-}
-
 async function copyMessage(btn, text) {
   try {
     await navigator.clipboard.writeText(text);
@@ -3286,21 +3200,6 @@ function showUpgradeModal() {
 
   }
   modal.removeAttribute('hidden');
-}
-
-
-function fallbackCopy(text, statusEl) {
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0;';
-  document.body.appendChild(ta);
-  ta.focus();
-  ta.select();
-  try {
-    document.execCommand('copy');
-    if (statusEl) { statusEl.textContent = "✓ Dirección copiada"; setTimeout(() => { statusEl.textContent = ""; }, 2500); }
-  } catch(e) {}
-  document.body.removeChild(ta);
 }
 
 

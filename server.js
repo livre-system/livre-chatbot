@@ -27,7 +27,15 @@ function safePath(urlPath) {
   const decoded = decodeURIComponent(urlPath);
   const relative = decoded === '/' ? 'index.html' : decoded.replace(/^\/+/, '');
   const file = path.resolve(root, relative);
-  return file === root || file.startsWith(root + path.sep) ? file : null;
+  if (!file.startsWith(root + path.sep)) return null;
+  return isPublic(path.relative(root, file).split(path.sep)) ? file : null;
+}
+
+// Sólo se publica lo que usa el panel: ni documentos internos, ni pruebas, ni capturas.
+const PUBLIC_DIRS = new Set(['css', 'images', 'js', 'sounds']);
+const PUBLIC_FILES = new Set(['index.html', 'preview.html', 'manifest.webmanifest', 'sw.js']);
+function isPublic(parts) {
+  return parts.length === 1 ? PUBLIC_FILES.has(parts[0]) : PUBLIC_DIRS.has(parts[0]);
 }
 
 const server = http.createServer((req, res) => {
@@ -44,8 +52,8 @@ const server = http.createServer((req, res) => {
     return res.end('Bad request');
   }
   if (!file) {
-    res.writeHead(403);
-    return res.end('Forbidden');
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('Not found');
   }
 
   fs.stat(file, (statError, stats) => {
