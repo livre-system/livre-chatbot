@@ -201,7 +201,6 @@ function crmColumns(resource, items) {
   if (resource === 'passengers') {
     // Columnas fijas de Clientes: una sola por dato, sin campos técnicos ni repetidos.
     const clientFields = [
-      ['id'],
       ['firstName', 'name'],
       ['lastName', 'surname'],
       ['phone', 'phoneNumber', 'cellphone'],
@@ -258,13 +257,14 @@ function renderCrmTable(data) {
       ...(item.passenger_id !== undefined ? { passengerId: item.passenger_id } : {}),
       ...(item.driver_id !== undefined ? { driverId: item.driver_id } : {}),
     };
-    return `<tr><td data-label="ID">${crmEscape(item.id ?? item.id, 'id')}</td>${columns.map(key => `<td data-label="${crmEscape(crmFieldLabel(key))}" title="${crmEscape(payload[key], key)}">${renderCrmCell(payload[key], key)}</td>`).join('')}</tr>`;
+    return `<tr><td data-label="ID">${crmEscape(item.id ?? item.id, 'id')}</td>${columns.map(key => `<td data-label="${crmEscape(crmFieldLabel(key))}" title="${crmEscape(payload[key], key)}">${renderCrmCell(payload[key], key)}</td>`).join('')}${resource === 'passengers' ? `<td data-label="Acciones"><button type="button" class="vehicle-action" data-client-edit="${crmEscape(item.id)}" aria-label="Editar cliente" title="Editar cliente">✏️</button></td>` : ''}</tr>`;
   });
   const total = Number(data.total) || 0;
   const size = Number(data.size) || crmPageSize;
   const page = Number(data.page) || Math.floor(crmOffset / size) + 1;
   const totalPages = Math.max(1, Math.ceil(total / size));
-  wrap.innerHTML = `<div class="crm-table-scroll"><table><thead><tr><th>ID</th>${columns.map(key => `<th>${crmEscape(crmFieldLabel(key))}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div><div class="crm-table-footer"><span>Total: ${total}</span><label>Mostrar <select data-crm-size><option value="20" ${size === 20 ? 'selected' : ''}>20</option><option value="50" ${size === 50 ? 'selected' : ''}>50</option><option value="100" ${size === 100 ? 'selected' : ''}>100</option></select></label><span>Página ${page} de ${totalPages}</span><button type="button" data-crm-page="${page - 1}" ${page <= 1 ? 'disabled' : ''}>Anterior</button><button type="button" data-crm-page="${page + 1}" ${page >= totalPages ? 'disabled' : ''}>Siguiente</button></div>`;
+  wrap.innerHTML = `<div class="crm-table-scroll"><table><thead><tr><th>ID</th>${columns.map(key => `<th>${crmEscape(crmFieldLabel(key))}</th>`).join('')}${resource === 'passengers' ? '<th>Acciones</th>' : ''}</tr></thead><tbody>${rows.join('')}</tbody></table></div><div class="crm-table-footer"><span>Total: ${total}</span><label>Mostrar <select data-crm-size><option value="20" ${size === 20 ? 'selected' : ''}>20</option><option value="50" ${size === 50 ? 'selected' : ''}>50</option><option value="100" ${size === 100 ? 'selected' : ''}>100</option></select></label><span>Página ${page} de ${totalPages}</span><button type="button" data-crm-page="${page - 1}" ${page <= 1 ? 'disabled' : ''}>Anterior</button><button type="button" data-crm-page="${page + 1}" ${page >= totalPages ? 'disabled' : ''}>Siguiente</button></div>`;
+  wrap.querySelectorAll('[data-client-edit]').forEach(button => button.addEventListener('click', () => editClient(button.dataset.clientEdit)));
   wrap.querySelectorAll('.vehicle-photo-button').forEach(button => {
     button.addEventListener('click', () => openVehiclePhoto(button.dataset.photoUrl));
   });
@@ -605,6 +605,7 @@ async function refreshVisibleCrm() {
       if (!document.activeElement?.closest('#tariff-form')) await loadTariff();
     } else if (crmMode === 'agency-commissions') await loadAgencyCommissions();
     else if (crmMode === 'owners') await loadVehicleOwners();
+    else if (crmMode === 'review') await loadReview();
     else if (crmMode === 'base-handie') await loadBaseHandie();
     else await loadCrmData();
   } finally {
@@ -696,27 +697,74 @@ function renderDriverManagement(data) {
   });
 }
 
+async function crmSave(path, method, payload, fallback) {
+  const response = await fetch(`${HASH_CLOUD_URL}/crm/${path}`, { method, headers: { Authorization: 'Bearer ' + getToken(), 'Content-Type': 'application/json' }, ...(payload ? { body: JSON.stringify(payload) } : {}) });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(typeof data.detail === 'string' ? data.detail : fallback);
+  return data;
+}
+
+// Al editar no se exige lo que nunca se cargó (DNI, ciudad...): sólo nombre y contacto.
+function setDriverModalMode(driverId) {
+  const modal = document.getElementById('new-driver-modal');
+  const editing = Boolean(driverId);
+  document.getElementById('new-driver-form').reset();
+  if (editing) modal.dataset.editingId = driverId; else delete modal.dataset.editingId;
+  document.getElementById('new-driver-title').textContent = editing ? 'Editar chofer' : 'Nuevo chofer';
+  document.getElementById('new-driver-submit').textContent = editing ? 'Guardar cambios' : 'Crear chofer';
+  ['dni', 'city', 'province', 'phone', 'last-name'].forEach(field => { document.getElementById(`new-driver-${field}`).required = !editing; });
+  document.getElementById('new-driver-password').required = !editing;
+  document.getElementById('new-driver-password-hint').textContent = editing ? 'Dejala vacía para no cambiarla.' : 'Mínimo 8 caracteres. Entra a la app con su email y esta clave.';
+}
+
+async function loadDriverModalOptions() {
+  const [vehicles] = await Promise.all([apiCrm('vehicles/options'), loadVehicleOwners()]);
+  document.getElementById('new-driver-vehicle').innerHTML = '<option value="">Sin vehículo</option>' + vehicles.items.map(item =>
+    `<option value="${crmEscape(item.id)}">${crmEscape([item.plate, item.brand, item.model].filter(Boolean).join(' · '))}</option>`).join('');
+}
+
+let driverEditOriginal = null;
 async function openDriverModal(driverId) {
-  const detail = await apiCrm(`drivers/${encodeURIComponent(driverId)}/detail`);
-  const payload = detail.raw_payload || detail.rawPayload || detail;
-  const set = (id, value) => { const node = document.getElementById(id); if (node) node.value = value ?? ''; };
-  set('new-driver-first-name', detail.firstName ?? payload.firstName);
-  set('new-driver-last-name', detail.lastName ?? payload.lastName);
-  set('new-driver-email', detail.driverUserEmail ?? detail.email ?? payload.driverUserEmail);
-  set('new-driver-phone', detail.phoneNumber ?? detail.phone ?? payload.phoneNumber);
-  set('new-driver-dni', detail.dni ?? payload.dni);
-  set('new-driver-city', detail.city ?? payload.city);
-  document.getElementById('new-driver-title').textContent = 'Editar chofer';
-  document.getElementById('new-driver-submit').textContent = 'Guardar cambios';
-  document.getElementById('new-driver-modal').dataset.editingId = driverId;
+  const status = document.getElementById('new-driver-status');
+  const submit = document.getElementById('new-driver-submit');
+  setDriverModalMode(driverId);
+  status.textContent = 'Cargando datos...';
+  submit.disabled = true;
   document.getElementById('new-driver-modal').removeAttribute('hidden');
+  try {
+    const [detail] = await Promise.all([apiCrm(`drivers/${encodeURIComponent(driverId)}/form`), loadDriverModalOptions()]);
+    driverEditOriginal = detail;
+    const set = (id, value) => { document.getElementById(id).value = value ?? ''; };
+    set('new-driver-first-name', detail.firstName);
+    set('new-driver-last-name', detail.lastName);
+    set('new-driver-dni', detail.dni || '');
+    set('new-driver-cuil', detail.cuil);
+    set('new-driver-born-date', String(detail.bornDate || '').slice(0, 10));
+    set('new-driver-genre', detail.genre);
+    set('new-driver-email', detail.email);
+    set('new-driver-phone', detail.phone);
+    set('new-driver-city', detail.city);
+    set('new-driver-province', detail.province);
+    set('new-driver-country', detail.country);
+    set('new-driver-postal-code', detail.postalCode);
+    set('new-driver-street', detail.streetName);
+    set('new-driver-street-number', detail.streetNumber);
+    set('new-driver-home-type', detail.typeOfLivingPlace || 'HOUSE');
+    set('new-driver-floor', detail.floorNumber);
+    set('new-driver-travel-percentage', detail.travelPercentage);
+    set('new-driver-cost-percentage', detail.costPercentage);
+    set('new-driver-owner', detail.vehicleOwnerId);
+    set('new-driver-vehicle', detail.vehicleId);
+    status.textContent = '';
+    submit.disabled = false;
+  } catch (error) { status.textContent = 'No se pudo cargar el chofer. Cerrá y volvé a intentar.'; }
 }
 
 async function deleteManagedDriver(driverId) {
   if (!window.confirm('¿Eliminar este chofer? Esta acción no se puede deshacer.')) return;
-  const response = await fetch(`${HASH_CLOUD_URL}/crm/drivers/${encodeURIComponent(driverId)}`, { method: 'DELETE', headers: { Authorization: 'Bearer ' + getToken() } });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.detail || 'No se pudo eliminar el chofer.');
+  try {
+    await crmSave(`drivers/${encodeURIComponent(driverId)}`, 'DELETE', null, 'No se pudo eliminar el chofer.');
+  } catch (error) { window.alert(error.message); return; }
   document.getElementById('crm-status').textContent = 'Chofer eliminado correctamente.';
   loadCrmData();
 }
@@ -843,7 +891,7 @@ async function deleteVehicleOwner(ownerId) {
   fetch(`${HASH_CLOUD_URL}/crm/vehicle-owners/${encodeURIComponent(ownerId)}`, { method: 'DELETE', headers: { Authorization: 'Bearer ' + getToken() } })
     .then(async response => { const data = await response.json().catch(() => ({})); if (!response.ok) throw new Error(data.detail || 'No se pudo eliminar el propietario.'); return data; })
     .then(() => { document.getElementById('crm-status').textContent = 'Propietario eliminado correctamente.'; loadVehicleOwners(); })
-    .catch(error => { document.getElementById('crm-status').textContent = error.message; });
+    .catch(error => { window.alert(error.message); });
 }
 
 async function openOwnerModal(ownerId = null) {
@@ -887,12 +935,26 @@ async function saveVehicleOwner(event) {
 
 function closeNewClientModal() { document.getElementById('new-client-modal').setAttribute('hidden', ''); }
 
-function openNewClientModal() {
+function openClientModal(client = null) {
+  const modal = document.getElementById('new-client-modal');
   document.getElementById('new-client-form').reset();
-  document.getElementById('new-client-country').value = 'Argentina';
+  if (client) modal.dataset.editingId = client.id; else delete modal.dataset.editingId;
+  document.getElementById('new-client-title').textContent = client ? 'Editar cliente' : 'Nuevo cliente';
+  document.getElementById('new-client-submit').textContent = client ? 'Guardar cambios' : 'Crear cliente';
+  document.getElementById('new-client-last-name').required = !client;
+  document.getElementById('new-client-first-name').value = client?.firstName || '';
+  document.getElementById('new-client-last-name').value = client?.lastName || '';
+  document.getElementById('new-client-email').value = client?.email || '';
+  document.getElementById('new-client-phone').value = client?.phone || '';
+  document.getElementById('new-client-country').value = client?.country || 'Argentina';
   document.getElementById('new-client-status').textContent = '';
-  document.getElementById('new-client-modal').removeAttribute('hidden');
+  modal.removeAttribute('hidden');
   document.getElementById('new-client-first-name').focus();
+}
+function openNewClientModal() { openClientModal(); }
+async function editClient(clientId) {
+  try { openClientModal(await apiCrm(`passengers/${encodeURIComponent(clientId)}`)); }
+  catch (error) { window.alert('No se pudo cargar el cliente.'); }
 }
 
 async function createManagedClient(event) {
@@ -901,11 +963,13 @@ async function createManagedClient(event) {
   if (!form.reportValidity()) return;
   const value = id => document.getElementById(id).value.trim();
   const payload = { firstName: value('new-client-first-name'), lastName: value('new-client-last-name'), email: value('new-client-email') || null, phone: value('new-client-phone'), country: value('new-client-country') || 'Argentina' };
-  submit.disabled = true; status.textContent = 'Creando cliente...';
+  submit.disabled = true; status.textContent = 'Guardando...';
   try {
-    const response = await fetch(`${HASH_CLOUD_URL}/crm/clients`, { method: 'POST', headers: { Authorization: 'Bearer ' + getToken(), 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-    const data = await response.json(); if (!response.ok) throw new Error(data.detail || 'No se pudo crear el cliente.');
-    closeNewClientModal(); document.getElementById('crm-status').textContent = 'Cliente creado correctamente.'; loadCrmData();
+    const editingId = document.getElementById('new-client-modal').dataset.editingId;
+    await crmSave(editingId ? `clients/${encodeURIComponent(editingId)}` : 'clients', editingId ? 'PUT' : 'POST', payload, 'No se pudo guardar el cliente.');
+    closeNewClientModal();
+    document.getElementById('crm-status').textContent = editingId ? 'Cliente actualizado correctamente.' : 'Cliente creado correctamente.';
+    void refreshVisibleCrm();
   } catch (error) { status.textContent = error.message; } finally { submit.disabled = false; }
 }
 
@@ -914,9 +978,11 @@ function closeNewDriverModal() {
 }
 
 function openNewDriverModal() {
+  setDriverModalMode(null);
   document.getElementById('new-driver-status').textContent = '';
+  document.getElementById('new-driver-submit').disabled = false;
   document.getElementById('new-driver-modal').removeAttribute('hidden');
-  loadVehicleOwners().catch(() => { document.getElementById('new-driver-status').textContent = 'No se pudieron cargar los propietarios.'; });
+  loadDriverModalOptions().catch(() => { document.getElementById('new-driver-status').textContent = 'No se pudieron cargar los vehículos y propietarios.'; });
   document.getElementById('new-driver-first-name').focus();
 }
 
@@ -927,6 +993,7 @@ async function createManagedDriver(event) {
   const submit = document.getElementById('new-driver-submit');
   if (!form.reportValidity()) return;
   const value = id => document.getElementById(id).value.trim();
+  const editingId = document.getElementById('new-driver-modal').dataset.editingId;
   const bornDate = value('new-driver-born-date');
   const imageFile = document.getElementById('new-driver-image').files[0];
   const driverImage = imageFile ? await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(imageFile); }) : null;
@@ -950,8 +1017,33 @@ async function createManagedDriver(event) {
       { applyFinancing: false, isEnabled: true, paymentMethod: 'CASH' },
     ],
     vehicles: [], documents: [], vehicleOwnerId: Number(value('new-driver-owner')) || null,
+    vehicleId: Number(value('new-driver-vehicle')) || null,
+    password: document.getElementById('new-driver-password').value || undefined,
   };
-  submit.disabled = true; status.textContent = 'Creando chofer...';
+  submit.disabled = true;
+  if (editingId) {
+    status.textContent = 'Guardando...';
+    try {
+      const original = driverEditOriginal || {};
+      const changes = {
+        email: payload.driverUserEmail, phone: payload.phoneNumber, dni: payload.dni || null, vehicleId: payload.vehicleId, vehicleOwnerId: payload.vehicleOwnerId,
+        cuil: payload.cuil, bornDate: payload.bornDate, genre: payload.genre, city: payload.city, province: payload.province, country: payload.country,
+        streetName: payload.streetName, streetNumber: payload.streetNumber, typeOfLivingPlace: payload.typeOfLivingPlace, floorNumber: payload.floorNumber,
+        postalCode: payload.postalCode, travelPercentage: payload.travelPercentage, costPercentage: payload.costPercentage,
+      };
+      // El vehículo se manda sólo si cambió: algunos choferes históricos tienen más de uno.
+      if ((changes.vehicleId || null) === (original.vehicleId || null)) delete changes.vehicleId;
+      if (payload.firstName !== (original.firstName || '') || payload.lastName !== (original.lastName || '')) changes.name = `${payload.firstName} ${payload.lastName}`.trim();
+      if (driverImage) changes.driverImage = driverImage;
+      if (payload.password) changes.password = payload.password;
+      await crmSave(`drivers/${encodeURIComponent(editingId)}`, 'PUT', changes, 'No se pudo guardar el chofer.');
+      closeNewDriverModal();
+      document.getElementById('crm-status').textContent = 'Chofer actualizado correctamente.';
+      void refreshVisibleCrm();
+    } catch (error) { status.textContent = error.message; } finally { submit.disabled = false; }
+    return;
+  }
+  status.textContent = 'Creando chofer...';
   try {
     const response = await fetch(`${HASH_CLOUD_URL}/crm/drivers`, { method: 'POST', headers: { Authorization: 'Bearer ' + getToken(), 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
     const data = await response.json();
@@ -966,18 +1058,34 @@ function closeNewVehicleModal() {
   document.getElementById('new-vehicle-modal').setAttribute('hidden', '');
 }
 
+function setVehicleModalMode(vehicleId) {
+  const modal = document.getElementById('new-vehicle-modal');
+  if (vehicleId) modal.dataset.editingId = vehicleId; else delete modal.dataset.editingId;
+  modal.querySelectorAll('input').forEach(input => { input.value = ''; });
+  document.getElementById('new-vehicle-title').textContent = vehicleId ? 'Editar vehículo' : 'Nuevo vehículo';
+  document.getElementById('new-vehicle-submit').textContent = vehicleId ? 'Guardar cambios' : 'Crear vehículo';
+}
+
+async function loadVehicleModalOptions() {
+  vehicleTypesPromise = vehicleTypesPromise || apiCrm('vehicles/types');
+  let types;
+  try { types = await vehicleTypesPromise; } catch (error) { vehicleTypesPromise = null; throw error; }
+  await loadVehicleOwners();
+  document.getElementById('new-vehicle-type').innerHTML = (types.items || []).map(type => `<option value="${crmEscape(type.id)}">${crmEscape(type.name || type.description || type.id)}</option>`).join('');
+  document.getElementById('new-vehicle-owner').innerHTML = document.getElementById('new-driver-owner').innerHTML;
+}
+
 function openNewVehicleModal() {
   const modal = document.getElementById('new-vehicle-modal');
   const status = document.getElementById('new-vehicle-status');
+  setVehicleModalMode(null);
   status.textContent = 'Cargando tipos...';
+  document.getElementById('new-vehicle-submit').disabled = false;
   // Abrir primero evita que la latencia de Livre Cloud bloquee el popup.
   modal.removeAttribute('hidden');
   document.getElementById('new-vehicle-domain').focus();
-  vehicleTypesPromise = vehicleTypesPromise || apiCrm('vehicles/types');
-  vehicleTypesPromise.then(data => {
-    document.getElementById('new-vehicle-type').innerHTML = (data.items || []).map(type => `<option value="${crmEscape(type.id)}">${crmEscape(type.name || type.description || type.id)}</option>`).join('');
-    status.textContent = '';
-  }).catch(() => { status.textContent = 'No se pudieron cargar los tipos de vehículo.'; modal.removeAttribute('hidden'); });
+  loadVehicleModalOptions().then(() => { status.textContent = ''; })
+    .catch(() => { status.textContent = 'No se pudieron cargar los tipos de vehículo.'; });
 }
 
 async function createManagedVehicle() {
@@ -986,42 +1094,54 @@ async function createManagedVehicle() {
   const value = id => document.getElementById(id).value.trim();
   const card = { domain: value('new-vehicle-domain'), mark: value('new-vehicle-brand'), model: value('new-vehicle-model'), yearOfVehicle: value('new-vehicle-year'), color: value('new-vehicle-color'), vehicleTypeId: value('new-vehicle-type'), chassis: value('new-vehicle-chassis') || null, motor: value('new-vehicle-motor') || null };
   if ([card.domain, card.mark, card.model, card.yearOfVehicle, card.color, card.vehicleTypeId].some(item => !item)) { status.textContent = 'Completá todos los campos obligatorios.'; return; }
-  submit.disabled = true; status.textContent = 'Creando...';
+  submit.disabled = true; status.textContent = 'Guardando...';
   try {
     const image = document.getElementById('new-vehicle-image').files[0];
     const photo = image ? await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(image); }) : null;
-    const response = await fetch(`${HASH_CLOUD_URL}/crm/vehicles`, { method: 'POST', headers: { Authorization: 'Bearer ' + getToken(), 'Content-Type': 'application/json' }, body: JSON.stringify({ documents: [], identificationCard: card, characteristics: { haveAirConditioner: false, haveGas: false, haveDiesel: false, haveLuggage: false, haveMascotsPlace: false, kmsTraveled: 0 }, vehicleOwnerId: null, photo }) });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.detail || 'No se pudo crear el vehículo.');
+    const editingId = document.getElementById('new-vehicle-modal').dataset.editingId;
+    const vehicleOwnerId = Number(value('new-vehicle-owner')) || null;
+    if (editingId) await crmSave(`vehicles/${encodeURIComponent(editingId)}`, 'PUT', { identificationCard: card, vehicleOwnerId, photo }, 'No se pudo guardar el vehículo.');
+    else await crmSave('vehicles', 'POST', { documents: [], identificationCard: card, characteristics: { haveAirConditioner: false, haveGas: false, haveDiesel: false, haveLuggage: false, haveMascotsPlace: false, kmsTraveled: 0 }, vehicleOwnerId, photo }, 'No se pudo crear el vehículo.');
     document.getElementById('new-vehicle-modal').setAttribute('hidden', '');
-    document.getElementById('crm-status').textContent = 'Vehículo creado correctamente.';
+    document.getElementById('crm-status').textContent = editingId ? 'Vehículo actualizado correctamente.' : 'Vehículo creado correctamente.';
     loadCrmData();
   } catch (error) { status.textContent = error.message; } finally { submit.disabled = false; }
 }
 
 async function openVehicleModal(vehicleId) {
-  const data = await apiCrm(`vehicles/${encodeURIComponent(vehicleId)}`);
-  const original = data.raw_payload || data.rawPayload || {};
-  const p = Object.keys(original).length ? original : data;
-  const card = p.identificationCard || p;
-  const set = (id, value) => { const node = document.getElementById(id); if (node) node.value = value ?? ''; };
-  set('new-vehicle-domain', card.domain ?? p.plate);
-  set('new-vehicle-brand', card.mark ?? p.brand);
-  set('new-vehicle-model', card.model ?? p.model);
-  set('new-vehicle-year', card.yearOfVehicle ?? p.year ?? data.year);
-  set('new-vehicle-color', card.color ?? p.color);
-  set('new-vehicle-type', card.vehicleTypeId ?? p.vehicle_type);
-  set('new-vehicle-chassis', card.chassis ?? p.chassis);
-  set('new-vehicle-motor', card.motor ?? p.motor);
-  document.getElementById('new-vehicle-modal').dataset.editingId = vehicleId;
+  const status = document.getElementById('new-vehicle-status');
+  const submit = document.getElementById('new-vehicle-submit');
+  setVehicleModalMode(vehicleId);
+  status.textContent = 'Cargando datos...';
+  submit.disabled = true;
   document.getElementById('new-vehicle-modal').removeAttribute('hidden');
+  try {
+    const [data] = await Promise.all([apiCrm(`vehicles/${encodeURIComponent(vehicleId)}`), loadVehicleModalOptions()]);
+    const card = (data.raw_payload || {}).identificationCard || {};
+    const set = (id, value) => { document.getElementById(id).value = value ?? ''; };
+    const type = String(data.vehicle_type || card.vehicleTypeId || '');
+    const select = document.getElementById('new-vehicle-type');
+    // Los vehículos históricos usan otros nombres de tipo: se conservan.
+    if (type && ![...select.options].some(option => option.value === type)) select.add(new Option(type, type));
+    set('new-vehicle-domain', data.plate || card.domain);
+    set('new-vehicle-brand', data.brand || card.mark);
+    set('new-vehicle-model', data.model || card.model);
+    set('new-vehicle-year', data.year || card.yearOfVehicle);
+    set('new-vehicle-color', data.color || card.color);
+    set('new-vehicle-type', type);
+    set('new-vehicle-chassis', data.chassis || card.chassis);
+    set('new-vehicle-motor', data.motor || card.motor);
+    set('new-vehicle-owner', data.owner_id);
+    status.textContent = '';
+    submit.disabled = false;
+  } catch (error) { status.textContent = 'No se pudo cargar el vehículo. Cerrá y volvé a intentar.'; }
 }
 
 async function deleteManagedVehicle(vehicleId) {
   if (!window.confirm('¿Eliminar este vehículo? Esta acción no se puede deshacer.')) return;
-  const response = await fetch(`${HASH_CLOUD_URL}/crm/vehicles/${encodeURIComponent(vehicleId)}`, { method: 'DELETE', headers: { Authorization: 'Bearer ' + getToken() } });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.detail || 'No se pudo eliminar el vehículo.');
+  try {
+    await crmSave(`vehicles/${encodeURIComponent(vehicleId)}`, 'DELETE', null, 'No se pudo eliminar el vehículo.');
+  } catch (error) { window.alert(error.message); return; }
   document.getElementById('crm-status').textContent = 'Vehículo eliminado correctamente.';
   loadCrmData();
 }
@@ -1394,6 +1514,7 @@ function resetDashboardViews() {
 }
 
 function showCrm(resource) {
+  hideTravelHistory();
   resetDashboardViews();
   crmVisible = true;
   document.body.classList.remove('chat-mode-active');
@@ -1443,12 +1564,66 @@ function showCrm(resource) {
   genericTable.style.display = usesDedicatedView || crmMode === 'control' ? 'none' : '';
   if (usesDedicatedView) genericTable.replaceChildren();
   if (resource) document.getElementById('crm-resource').value = resource;
+  document.getElementById('client-new-button').hidden = resource !== 'passengers';
   document.getElementById('message-list').hidden = true;
   document.getElementById('composer').hidden = true;
   document.getElementById('chat-workspace').hidden = true;
   document.getElementById('travel-form-view').hidden = true;
   document.getElementById('crm-dashboard').hidden = false;
   loadCrmData();
+}
+
+// Datos a revisar: fichas incompletas o repetidas, con el botón para corregir cada una.
+let reviewKind = 'drivers';
+let reviewPage = 1;
+const REVIEW_LISTS = {
+  drivers: ['Choferes sin vehículo', 'Tocá Editar y elegí el vehículo que maneja.'],
+  repeated: ['Clientes repetidos', 'Tienen el mismo teléfono. Quitá la ficha que sobra: los viajes hechos se conservan.'],
+  missing: ['Clientes sin teléfono', 'Sin un teléfono completo no se los puede reconocer cuando escriben o llaman.'],
+};
+
+async function loadReview() {
+  const status = document.getElementById('crm-status');
+  try {
+    const data = await apiCrm(`review?kind=${reviewKind}&page=${reviewPage}`);
+    if (crmMode !== 'review') return;
+    if (!data.items.length && reviewPage > 1) { reviewPage -= 1; await loadReview(); return; }
+    const root = document.getElementById('review-view');
+    const tabs = Object.entries(REVIEW_LISTS).map(([kind, [label]]) => `<button type="button" role="tab" data-review-kind="${kind}" aria-selected="${kind === reviewKind}" class="${kind === reviewKind ? 'active' : ''}">${label} <small>${data.counts[kind]}</small></button>`).join('');
+    const people = data.items.map(item => {
+      const name = reviewKind === 'drivers' ? item.name : [item.first_name, item.last_name].filter(part => part && part !== '-').join(' ');
+      const remove = reviewKind === 'repeated' ? `<button type="button" class="vehicle-action vehicle-action-danger" data-review-remove="${crmEscape(item.id)}" aria-label="Quitar ficha repetida" title="Quitar ficha repetida">🗑️</button>` : '';
+      return `<tr><td data-label="Nombre">${crmEscape(name || '—')}</td>${reviewKind === 'drivers' ? '' : `<td data-label="Teléfono">${crmEscape(item.phone || '—')}</td>`}<td data-label="Email">${crmEscape(item.email || '—')}</td><td data-label="Acciones"><button type="button" class="vehicle-action" data-review-edit="${crmEscape(item.id)}" aria-label="Editar" title="Editar">✏️</button>${remove}</td></tr>`;
+    }).join('');
+    const pages = Math.max(1, Math.ceil(data.total / data.size));
+    root.innerHTML = `<div class="operational-status-filters" role="tablist">${tabs}</div><p class="review-help">${REVIEW_LISTS[reviewKind][1]}</p>
+      <div class="vehicle-management-table"><div class="vehicle-table-scroll"><table><thead><tr><th>Nombre</th>${reviewKind === 'drivers' ? '' : '<th>Teléfono</th>'}<th>Email</th><th>Acciones</th></tr></thead><tbody>${people || '<tr><td colspan="4">No hay nada para revisar.</td></tr>'}</tbody></table></div>
+      <div class="vehicle-table-footer"><span>Total: ${data.total}</span><span><button type="button" data-review-page="${data.page - 1}" ${data.page <= 1 ? 'disabled' : ''}>‹</button> ${data.page} de ${pages} <button type="button" data-review-page="${data.page + 1}" ${data.page >= pages ? 'disabled' : ''}>›</button></span></div></div>`;
+    root.querySelectorAll('[data-review-kind]').forEach(button => button.addEventListener('click', () => { reviewKind = button.dataset.reviewKind; reviewPage = 1; loadReview(); }));
+    root.querySelectorAll('[data-review-page]').forEach(button => button.addEventListener('click', () => { reviewPage = Number(button.dataset.reviewPage); loadReview(); }));
+    root.querySelectorAll('[data-review-edit]').forEach(button => button.addEventListener('click', () => (reviewKind === 'drivers' ? openDriverModal : editClient)(button.dataset.reviewEdit)));
+    root.querySelectorAll('[data-review-remove]').forEach(button => button.addEventListener('click', async () => {
+      if (!window.confirm('¿Quitar esta ficha repetida? Queda la otra con el mismo teléfono.')) return;
+      button.disabled = true;
+      try { await crmSave(`clients/${encodeURIComponent(button.dataset.reviewRemove)}`, 'DELETE', null, 'No se pudo quitar la ficha.'); await loadReview(); }
+      catch (error) { button.disabled = false; window.alert(error.message); }
+    }));
+    status.textContent = '';
+  } catch (error) { if (crmMode === 'review') status.textContent = 'No se pudieron cargar los datos a revisar.'; }
+}
+
+function showReview() {
+  hideTravelHistory();
+  resetDashboardViews();
+  crmVisible = true;
+  crmMode = 'review';
+  document.body.classList.remove('chat-mode-active');
+  setChatWorkspaceVisible(false);
+  document.getElementById('active-front-name').textContent = 'Datos a revisar';
+  document.getElementById('active-front-description').textContent = 'Fichas incompletas o repetidas.';
+  document.getElementById('crm-status').hidden = false;
+  document.getElementById('review-view').hidden = false;
+  loadReview();
 }
 
 function showVehicleOwnerManagement() {
@@ -3639,6 +3814,7 @@ document.addEventListener('keydown', event => {
 function hideTravelHistory() {
   const view = document.getElementById('travel-history-view');
   if (view) view.hidden = true;
+  document.getElementById('review-view')?.setAttribute('hidden', '');
 }
 
 function updateTravelHistoryDateConstraints() {
@@ -4064,6 +4240,8 @@ document.addEventListener('DOMContentLoaded', () => {
         showTariff();
       } else if (view === 'vehicle-owners') {
         showVehicleOwnerManagement();
+      } else if (view === 'review') {
+        showReview();
       } else if (view === 'crear-viaje') {
         showTravelForm();
       } else {

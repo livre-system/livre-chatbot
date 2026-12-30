@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="css/style.css?v=dashboard-release-20261214-94">
   <link rel="stylesheet" href="css/branding.css?v=dashboard-release-20261230-demo1">
   <link rel="stylesheet" href="css/livi-ia.css?v=livi-ia-4">
-  <link rel="stylesheet" href="css/ui-refresh.css?v=ui-20261219-5">
+  <link rel="stylesheet" href="css/ui-refresh.css?v=ui-20261230-1">
   <link rel="stylesheet" href="css/lv-settings.css?v=2">
 </head>
 <body>
@@ -65,6 +65,7 @@
         <button type="button" class="main-nav-item" data-view="vehicles">Vehículos</button>
         <button type="button" class="main-nav-item" data-view="vehicle-owners">Propietarios</button>
         <button type="button" class="main-nav-item" data-view="passengers">Clientes</button>
+        <button type="button" class="main-nav-item" data-view="review">Datos a revisar</button>
         <!-- data-view histórico: mantiene el contrato de tests; el acceso está oculto del front. -->
         <button type="button" class="main-nav-item" data-view="handie" hidden aria-hidden="true" tabindex="-1">🎙️ Base / Handie</button>
         <button type="button" class="main-nav-item" data-view="tariff" id="tariff-nav-item">Tarifa</button>
@@ -159,6 +160,7 @@
           <div id="agency-commissions-status" class="crm-status" aria-live="polite"></div>
           <div id="agency-commissions-table" class="vehicle-management-table"></div>
         </div>
+        <div id="review-view" hidden aria-label="Datos a revisar"></div>
         <div id="tariff-view" hidden aria-label="Tarifa">
           <form id="tariff-form" class="tariff-form">
             <div class="tariff-help-card"><strong>¿Qué tenés que cambiar?</strong><p>Solo el precio por kilómetro, el costo fijo y el descuento de Livre Ahorro. El sistema calcula todo lo demás.</p></div>
@@ -292,6 +294,7 @@
       <label>Chasis <input id="new-vehicle-chassis" maxlength="80" autocomplete="off"></label>
       <label>Motor <input id="new-vehicle-motor" maxlength="80" autocomplete="off"></label>
       <label>Tipo <select id="new-vehicle-type" required></select></label>
+      <label>Propietario <select id="new-vehicle-owner"><option value="">Sin propietario</option></select></label>
       <label class="vehicle-image-field">Imagen del vehículo <input id="new-vehicle-image" type="file" accept="image/*"></label>
       <p id="new-vehicle-status" aria-live="polite"></p>
       <div id="new-vehicle-actions"><button type="button" id="new-vehicle-cancel">Cancelar</button><button type="button" id="new-vehicle-submit">Crear vehículo</button></div>
@@ -328,6 +331,8 @@
           <label>Porcentaje de viaje <input id="new-driver-travel-percentage" type="number" min="0" max="100" value="15"></label>
           <label>Porcentaje de costo <input id="new-driver-cost-percentage" type="number" min="0" max="100" value="0"></label>
           <label>Propietario <select id="new-driver-owner"><option value="">Sin propietario</option></select></label>
+          <label>Vehículo que maneja <select id="new-driver-vehicle"><option value="">Sin vehículo</option></select></label>
+          <label>Clave para la app <input id="new-driver-password" type="text" minlength="8" maxlength="72" autocomplete="off" autocapitalize="none" spellcheck="false"><small id="new-driver-password-hint"></small></label>
         </div></fieldset>
         <p id="new-driver-status" aria-live="polite"></p>
         <div class="driver-form-actions"><button type="button" id="new-driver-cancel">Cancelar</button><button type="submit" id="new-driver-submit">Crear chofer</button></div>
@@ -463,7 +468,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script src="js/livre-sound.js?v=2" data-base="sounds/"></script>
-<script src="js/app.js?v=dashboard-release-20261230-demo1"></script>
+<script src="js/app.js?v=dashboard-release-20261230-datos1"></script>
   <script src="js/boot.js?v=boot-20261208-01"></script>
 <style>
 .livi-intro-emoji{font-size:72px;line-height:1;animation:liviBlink 4.5s infinite}

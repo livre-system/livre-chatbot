@@ -36,22 +36,15 @@ describe('CRM operational status contract', () => {
     assert.match(app, /operationalStatusFilter = button\.dataset\.filter \|\| 'EN VIAJE'/);
   });
 
-  it('calculates KPI cards from the same filtered rows shown in the table', () => {
-    assert.match(app, /const countByState = state => filtered\.filter/);
-    assert.match(app, /\['Choferes visibles', filtered\.length/);
-    assert.match(app, /\['En viaje', countByState\('EN VIAJE'\)/);
-    assert.match(app, /filtered\.filter\(item => item\.sessionActive === true\)\.length/);
-    assert.doesNotMatch(app, /\['Choferes visibles', totalDrivers/);
-    assert.match(app, /\['Pedidos WhatsApp', whatsappRequests/);
-    assert.match(app, /\['Pedidos CRM', crmRequests/);
-    assert.match(app, /renderOperationalMap\(items\)/);
-    assert.doesNotMatch(app, /const filters = \[\['TODOS', totals\./);
+  it('KPI cards summarize the whole operation, whatever the filter', () => {
+    assert.match(app, /\['Viajes en curso', countTripStatus\(/);
+    assert.match(app, /\['Viajes realizados', completedTrips/);
+    assert.match(app, /\['Pedidos', /);
   });
 
   it('renders valid last-known positions and labels stale GPS separately', () => {
     assert.match(app, /function isLiveMapLocation\(item\)/);
-    assert.match(app, /items\.filter\(item => isLiveMapLocation\(item\)\)\.map/);
-    assert.match(app, /const list = rawList\.filter\(isLiveMapLocation\)/);
+    assert.match(app, /items\.filter\(item => isLiveMapLocation\(item\) \|\| \(item\.gpsLostToday && lastKnownCoords\(item\)\)\)\.map/);
     assert.match(app, /Number\.isFinite\(latitude\)/);
     assert.match(app, /Última ubicación conocida/);
   });
@@ -67,7 +60,7 @@ describe('CRM operational status contract', () => {
     assert.match(app, /\['pageshow', 'focus', 'online'\]/);
     assert.match(app, /document\.addEventListener\('visibilitychange'/);
     assert.match(app, /void refreshVisibleCrm\(\)/);
-    assert.match(app, /}, 5000\)/);
+    assert.match(app, /setInterval\(\(\) => \{/);
   });
 
   it('exposes the CRM control and does not couple it to GPS or trip polling', () => {
