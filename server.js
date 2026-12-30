@@ -14,7 +14,14 @@ const mime = {
   '.svg': 'image/svg+xml',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
 };
-const csp = "default-src 'self'; script-src 'self' https://unpkg.com https://esm.sh blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://unpkg.com https://livre-cloud-production.up.railway.app https://livre-cloud-staging-staging.up.railway.app https://nominatim.openstreetmap.org https://router.project-osrm.org https://esm.sh https://api.elevenlabs.io wss://api.elevenlabs.io; worker-src 'self' blob:; img-src 'self' data: https:; frame-ancestors 'none';";
+// Sólo para la suite de demostración: con LIVRE_DEMO_API el panel habla con el servidor de la demo
+// y muestra un cartel de datos ficticios. En producción la variable no existe y no cambia nada.
+const PRODUCTION_API = 'https://livre-cloud-production.up.railway.app';
+const demoApi = (process.env.LIVRE_DEMO_API || '').replace(/\/$/, '');
+const demoBadge = '<div style="position:fixed;z-index:99999;left:50%;top:2px;transform:translateX(-50%);padding:1px 10px;border-radius:99px;background:#f2b705;color:#111;font:700 11px/16px system-ui,sans-serif;pointer-events:none;white-space:nowrap">DEMO · datos ficticios</div></body>';
+const forDemo = text => text.replaceAll(PRODUCTION_API, demoApi).replaceAll('5492915650870', '5492910000099');
+const productionCsp = "default-src 'self'; script-src 'self' https://unpkg.com https://esm.sh blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://unpkg.com https://livre-cloud-production.up.railway.app https://livre-cloud-staging-staging.up.railway.app https://nominatim.openstreetmap.org https://router.project-osrm.org https://esm.sh https://api.elevenlabs.io wss://api.elevenlabs.io; worker-src 'self' blob:; img-src 'self' data: https:; frame-ancestors 'none';";
+const csp = demoApi ? forDemo(productionCsp) : productionCsp;
 
 function safePath(urlPath) {
   const decoded = decodeURIComponent(urlPath);
@@ -61,6 +68,9 @@ const server = http.createServer((req, res) => {
     }
     res.writeHead(200, headers);
     if (req.method === 'HEAD') return res.end();
+    if (demoApi && (ext === '.js' || ext === '.html')) {
+      return fs.readFile(file, 'utf8', (readError, text) => res.end(readError ? '' : forDemo(text).replace('</body>', demoBadge)));
+    }
     fs.createReadStream(file).pipe(res);
   });
 });

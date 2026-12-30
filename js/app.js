@@ -734,9 +734,11 @@ function renderVehicleManagement(data) {
   const table = document.getElementById('vehicle-management-table');
   const rows = data.items.map(item => {
     const p = item.raw_payload || {};
-    const photo = crmPhotoUrl(p.photo || p.image || p.images);
-    const card = p.identificationCard || {};
-    const owner = p.ownerTitularDescription || p.ownerName || p.owner || p.proprietor ||
+    const photo = crmPhotoUrl(p.photo || p.image || p.images || item.image_url);
+    // La ficha original manda; si no trae el dato, valen las columnas del vehículo en Livre Cloud.
+    const raw = p.identificationCard || {};
+    const card = { ...raw, domain: raw.domain || p.domain || item.plate, mark: raw.mark || p.brand || item.brand, model: raw.model || p.model || item.model };
+    const owner = item.owner_name || p.ownerTitularDescription || p.ownerName || p.owner || p.proprietor ||
       p.vehicleOwner?.name || p.vehicleOwner?.fullName || p.vehicleOwner?.description || (p.ownerId ? `Propietario ${p.ownerId}` : '—');
     return `<tr><td data-label="Código">${crmEscape(item.id)}</td><td data-label="Dominio"><span class="vehicle-domain-cell">${photo && /^https?:\/\//i.test(photo) ? `<img src="${crmEscape(photo)}" alt="Vehículo" loading="lazy">` : '<span class="vehicle-image-empty">—</span>'}${crmEscape(card.domain || p.domain || p.plate || p.licensePlate || '—')}</span></td><td data-label="Marca">${crmEscape(card.mark || p.brand || p.make || '—')}</td><td data-label="Modelo">${crmEscape(card.model || p.model || '—')}</td><td data-label="Tipo">${crmEscape(card.transportType?.name || card.typeTraslated || p.type || p.vehicleType || 'Livre Taxi')}</td><td data-label="Propietario" class="vehicle-owner">${crmEscape(owner)}</td><td data-label="Acciones"><button type="button" class="vehicle-action" data-vehicle-detail="${crmEscape(item.id)}" aria-label="Ver vehículo" title="Ver foto del vehículo">▣</button><button type="button" class="vehicle-action" data-vehicle-edit="${crmEscape(item.id)}" aria-label="Editar vehículo" title="Editar vehículo">✏️</button><button type="button" class="vehicle-action vehicle-action-danger" data-vehicle-delete="${crmEscape(item.id)}" aria-label="Eliminar vehículo" title="Eliminar vehículo">🗑️</button></td></tr>`;
   }).join('');
@@ -999,13 +1001,14 @@ async function createManagedVehicle() {
 
 async function openVehicleModal(vehicleId) {
   const data = await apiCrm(`vehicles/${encodeURIComponent(vehicleId)}`);
-  const p = data.raw_payload || data.rawPayload || data;
+  const original = data.raw_payload || data.rawPayload || {};
+  const p = Object.keys(original).length ? original : data;
   const card = p.identificationCard || p;
   const set = (id, value) => { const node = document.getElementById(id); if (node) node.value = value ?? ''; };
   set('new-vehicle-domain', card.domain ?? p.plate);
   set('new-vehicle-brand', card.mark ?? p.brand);
   set('new-vehicle-model', card.model ?? p.model);
-  set('new-vehicle-year', card.yearOfVehicle ?? p.year);
+  set('new-vehicle-year', card.yearOfVehicle ?? p.year ?? data.year);
   set('new-vehicle-color', card.color ?? p.color);
   set('new-vehicle-type', card.vehicleTypeId ?? p.vehicle_type);
   set('new-vehicle-chassis', card.chassis ?? p.chassis);
