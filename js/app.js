@@ -4727,7 +4727,7 @@ async function sendVoiceMessage() {
       headers: { 'Authorization': 'Bearer ' + token },
       body: formData,
     });
-    if (res.status === 401) { setSyncStatus('error', 'Sesión vencida: iniciá sesión nuevamente para usar Livi.'); setState('Livi requiere sesión'); return; }
+    if (res.status === 401) { setSyncStatus('error', 'Sesión vencida: iniciá sesión nuevamente para usar Livi.'); return; }
     if (res.status === 403) { showUpgradeModal(); return; }
     if (!res.ok) throw new Error('Error ' + res.status);
 
