@@ -64,8 +64,7 @@ test('normalizes local passenger rows without losing raw client fields', () => {
   assert.equal(row.lastName, 'Pérez');
   assert.equal(row.city, 'Bahía Blanca');
   const columns = Array.from(crmColumns('passengers', [row]));
-  assert.deepEqual(columns.slice(0, 4), ['firstName', 'lastName', 'passengerUserEmail', 'phoneNumber']);
-  assert.ok(columns.includes('passengerType'));
+  assert.deepEqual(columns, ['firstName', 'lastName', 'phoneNumber', 'passengerUserEmail']);
   assert.ok(!columns.includes('city'));
 });
 

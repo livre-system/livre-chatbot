@@ -276,3 +276,16 @@ html body #operational-drivers tr { transition: border-color .2s, transform .15s
 html body #operational-drivers tr:hover { border-color: rgba(232, 0, 61, .35) !important; }
 html body .operational-kpi { transition: transform .2s var(--ui-ease, ease), border-color .2s; }
 html body .operational-kpi:hover { transform: translateY(-2px); border-color: rgba(232, 0, 61, .3) !important; }
+
+/* Datos a revisar */
+#review-view .review-help { margin: 10px 2px 14px; color: var(--text-dim); font-size: .85rem; }
+#new-driver-password-hint { display: block; margin-top: 4px; opacity: .75; }
+#review-view .operational-status-filters button.active { background: var(--lime) !important; border-color: var(--lime) !important; color: #fff !important; }
+@media (max-width: 760px) {
+  #review-view .vehicle-management-table, #review-view .vehicle-table-scroll { min-width: 0; overflow: visible; }
+  #review-view table, #review-view tbody { display: block; width: 100% !important; min-width: 0 !important; }
+  #review-view thead { display: none; }
+  #review-view tr { display: block; width: auto !important; min-width: 0 !important; padding: 10px 14px; }
+  #review-view td { display: flex !important; justify-content: space-between; gap: 14px; width: auto !important; min-width: 0 !important; max-width: none !important; padding: 7px 0 !important; border: 0 !important; white-space: normal; overflow-wrap: anywhere; text-align: right; }
+  #review-view td[colspan] { display: block !important; text-align: left; }
+}

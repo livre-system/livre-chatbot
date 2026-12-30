@@ -41,7 +41,7 @@ test('el aviso sonoro requiere activación explícita del operador', () => {
 });
 
 test('CRM separa la bandeja de pasajeros del handie', () => {
-  assert.match(html, /data-view="passenger-chat"/);
+  assert.match(html, /id="travel-conversations-button"/);
   assert.match(html, /id="passenger-chat-view"/);
   assert.match(js, /mobility\/crm\/passenger-messages/);
 });
