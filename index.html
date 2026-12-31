@@ -35,7 +35,8 @@
   <link rel="stylesheet" href="css/branding.css?v=dashboard-release-20261230-demo1">
   <link rel="stylesheet" href="css/livi-ia.css?v=livi-ia-4">
   <link rel="stylesheet" href="css/ui-refresh.css?v=ui-20261231-3d1">
-  <link rel="stylesheet" href="css/lv-settings.css?v=2">
+  <link rel="stylesheet" href="css/lv-settings.css?v=3">
+  <link rel="stylesheet" href="css/livre-ui.css?v=1">
 </head>
 <body>
 
@@ -184,7 +185,7 @@
           <div id="operational-kpis" class="operational-kpis"></div>
           <section class="operational-section operational-drivers-section">
             <div class="operational-section-header">
-              <div><h3>Estado de choferes</h3><p>Choferes que usan la app de conductor (sesión iniciada alguna vez). Disponibilidad y ubicación informadas por la app.</p></div>
+              <div><h3>Estado de choferes</h3><p>Disponibilidad informada por la app de conductor.</p></div>
 
             </div>
             <div class="operational-feed-toolbar">
@@ -194,7 +195,7 @@
             <div id="operational-drivers" class="operational-drivers"></div>
           </section>
           <section class="operational-section operational-map-section">
-            <div class="operational-section-header"><div><h3>Ubicación de vehículos</h3><p>Última ubicación recibida de cada chofer durante las últimas 24 horas.</p></div></div>
+            <div class="operational-section-header"><div><h3>Ubicación de vehículos</h3><p>Última ubicación de cada chofer en las últimas 24 horas.</p></div></div>
             <div id="operational-map" class="operational-map" aria-label="Mapa de vehículos"></div>
             <small id="operational-map-note" class="operational-map-note"></small>
           </section>
@@ -268,7 +269,7 @@
         <div id="chat-panel">
           <section id="message-list" aria-live="polite"></section>
           <footer id="composer">
-            <div class="input-wrapper"><textarea id="message-input" rows="1"></textarea><button type="button" id="voice-btn" aria-label="Transcribir audio" hidden>🎤</button><button type="button" id="livi-composer-button" aria-label="Abrir Livi" title="Abrir Livi"><img src="images/livi_reposo.svg" alt="Livi"></button><button type="button" id="message-submit">Enviar</button></div>
+            <div class="input-wrapper"><textarea id="message-input" rows="1" placeholder="Escribile a Livi…"></textarea><button type="button" id="voice-btn" aria-label="Transcribir audio" hidden>🎤</button><button type="button" id="livi-composer-button" aria-label="Abrir Livi" title="Abrir Livi"><img src="images/livi_reposo.svg" alt="Livi"></button><button type="button" id="message-submit">Enviar</button></div>
           </footer>
         </div>
       </div>
@@ -470,9 +471,9 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script src="js/livre-sound.js?v=2" data-base="sounds/"></script>
-<script src="js/livre-scene.js?v=1"></script>
-<script src="js/motion.js?v=1"></script>
-<script src="js/app.js?v=dashboard-release-20261231-3d1"></script>
+<script src="js/livre-scene.js?v=2"></script>
+<script src="js/motion.js?v=2"></script>
+<script src="js/app.js?v=dashboard-release-20261231-ui1"></script>
   <script src="js/boot.js?v=boot-20261208-01"></script>
 <style>
 .livi-intro-emoji{font-size:72px;line-height:1;animation:liviBlink 4.5s infinite}

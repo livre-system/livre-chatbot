@@ -1,0 +1,402 @@
+/* ═══════════════════════════════════════════════════════════════
+   Livre Panel · diseño vigente. Se carga último y manda sobre lo anterior.
+   Los cambios visuales nuevos van acá.
+═══════════════════════════════════════════════════════════════ */
+:root {
+  --u-bg: #f3f4f7; --u-card: #ffffff; --u-card-2: #f6f7f9; --u-line: rgba(15, 20, 30, .09); --u-line-2: rgba(15, 20, 30, .16);
+  --u-text: #12151b; --u-dim: #5b6371; --u-faint: #8b93a0; --u-hover: rgba(15, 20, 30, .045);
+  --u-red: #e8003d; --u-red-soft: rgba(232, 0, 61, .1); --u-shadow: 0 1px 2px rgba(15, 20, 30, .04), 0 12px 32px rgba(15, 20, 30, .06);
+  --u-font: "Inter", system-ui, sans-serif; --u-display: "Archivo", "Inter", system-ui, sans-serif;
+}
+html[data-theme="dark"] {
+  --u-bg: #08090c; --u-card: #101218; --u-card-2: #171a21; --u-line: rgba(255, 255, 255, .07); --u-line-2: rgba(255, 255, 255, .14);
+  --u-text: #f3f4f7; --u-dim: #a2a8b4; --u-faint: #6d7480; --u-hover: rgba(255, 255, 255, .045);
+  --u-red-soft: rgba(232, 0, 61, .16); --u-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 18px 40px rgba(0, 0, 0, .28);
+}
+
+/* ── Íconos ─────────────────────────────────────────────────── */
+.ic, html body #sidebar .main-nav-item::before, html body .mobile-sidebar-actions button::before, html body .lv-set-row[data-set-go]::before,
+html body .operational-kpi > span::before {
+  content: "" !important; flex: none; display: inline-block !important; width: 20px !important; height: 20px !important; background: currentColor !important;
+  -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat;
+  position: static !important; inset: auto !important; opacity: 1 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; transform: none !important; margin: 0 !important;
+}
+.ic { width: 17px !important; height: 17px !important; vertical-align: middle; }
+.ic-edit { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4.500 19.500l.8-3.700L15.700 5.400a2 2 0 0 1 2.900 2.900L8.200 18.700zM14 7.100l2.900 2.900%22/%3E%3C/svg%3E"); }
+.ic-trash { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4.500 7h15M9.500 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.500 7l.8 11.200a1.500 1.500 0 0 0 1.500 1.300h6.400a1.500 1.500 0 0 0 1.500-1.300L17.500 7M10.200 11v5M13.800 11v5%22/%3E%3C/svg%3E"); }
+.ic-photo { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223.500%22 y=%225%22 width=%2217%22 height=%2214%22 rx=%223%22/%3E%3Ccircle cx=%229%22 cy=%2210%22 r=%221.700%22/%3E%3Cpath d=%22m4.500 17 4.500-4 3 2.500 3.500-3.500 4.500 4%22/%3E%3C/svg%3E"); }
+#sidebar [data-view="control"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223.500%22 y=%223.500%22 width=%227%22 height=%228%22 rx=%222%22/%3E%3Crect x=%2213.500%22 y=%223.500%22 width=%227%22 height=%225%22 rx=%222%22/%3E%3Crect x=%2213.500%22 y=%2211.500%22 width=%227%22 height=%229%22 rx=%222%22/%3E%3Crect x=%223.500%22 y=%2214.500%22 width=%227%22 height=%226%22 rx=%222%22/%3E%3C/svg%3E"); }
+#sidebar [data-view="map-view"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 4.500 3.500 6.500v13L9 17.500l6 2 5.500-2v-13L15 6.500z%22/%3E%3Cpath d=%22M9 4.500v13M15 6.500v13%22/%3E%3C/svg%3E"); }
+#sidebar [data-view="livi"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3.500c.6 4.600 3.300 7.400 8 8-4.700.6-7.400 3.400-8 8-.6-4.600-3.300-7.400-8-8 4.700-.6 7.400-3.400 8-8z%22/%3E%3Cpath d=%22M19 3v4M17 5h4%22/%3E%3C/svg%3E"); }
+#sidebar [data-view="crear-viaje"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228.500%22/%3E%3Cpath d=%22M12 8.500v7M8.500 12h7%22/%3E%3C/svg%3E"); }
+#sidebar [data-view="travels"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%226%22 cy=%2218.500%22 r=%222.500%22/%3E%3Ccircle cx=%2218%22 cy=%225.500%22 r=%222.500%22/%3E%3Cpath d=%22M8.500 18.500H15a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-6h6.500%22/%3E%3C/svg%3E"); }
+#sidebar [data-view="drivers"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%228%22 r=%224%22/%3E%3Cpath d=%22M4.500 20c.8-3.800 3.800-6 7.500-6s6.700 2.200 7.500 6%22/%3E%3C/svg%3E"); }
+#sidebar [data-view="vehicles"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 16.500v-3.200c0-.9.600-1.600 1.400-1.800l1-.3 1.700-3.700A2.500 2.500 0 0 1 10.400 6h3.200a2.500 2.500 0 0 1 2.300 1.500l1.700 3.700 1 .3c.8.200 1.400.900 1.400 1.800v3.200a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z%22/%3E%3Cpath d=%22M6.500 11.200h11M7 14.500h1.500M15.500 14.500H17M6 17.500V19M18 17.500V19%22/%3E%3C/svg%3E"); }
+#sidebar [data-view="vehicle-owners"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%228%22 cy=%2215.500%22 r=%224%22/%3E%3Cpath d=%22m11 12.500 8-8M16 7.500l2.500 2.500M13.500 10l1.500 1.500%22/%3E%3C/svg%3E"); }
+#sidebar [data-view="passengers"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%229%22 cy=%228.500%22 r=%223.500%22/%3E%3Cpath d=%22M3 19.500c.6-3.300 3-5.200 6-5.200s5.400 1.900 6 5.200M15.500 5.300a3.500 3.500 0 0 1 0 6.400M17.500 14.800c1.900.8 3.100 2.400 3.500 4.700%22/%3E%3C/svg%3E"); }
+#sidebar [data-view="review"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%225%22 y=%224.500%22 width=%2214%22 height=%2216%22 rx=%223%22/%3E%3Cpath d=%22M9 4.500a3 3 0 0 1 6 0M9 13l2.200 2.200L15.500 11%22/%3E%3C/svg%3E"); }
+#sidebar [data-view="tariff"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12.300 3.500H19a1.500 1.500 0 0 1 1.500 1.500v6.700a2 2 0 0 1-.6 1.400l-6.800 6.800a2 2 0 0 1-2.800 0l-6.200-6.200a2 2 0 0 1 0-2.800l6.800-6.800a2 2 0 0 1 1.400-.6z%22/%3E%3Ccircle cx=%2216%22 cy=%228%22 r=%221.300%22/%3E%3C/svg%3E"); }
+#sidebar-settings { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%223%22/%3E%3Cpath d=%22M19.400 14.500a1.500 1.500 0 0 0 .3 1.700 1.900 1.900 0 1 1-2.700 2.700 1.500 1.500 0 0 0-2.600 1.100 1.900 1.900 0 1 1-3.800 0 1.500 1.500 0 0 0-2.600-1.100 1.900 1.900 0 1 1-2.700-2.700A1.500 1.500 0 0 0 4.200 13.600a1.900 1.900 0 1 1 0-3.800A1.500 1.500 0 0 0 5.300 7.200 1.900 1.900 0 1 1 8 4.500a1.500 1.500 0 0 0 2.600-1.100 1.900 1.900 0 1 1 3.800 0A1.500 1.500 0 0 0 17 4.500a1.900 1.900 0 1 1 2.700 2.700 1.500 1.500 0 0 0 1.100 2.600 1.900 1.900 0 1 1 0 3.800 1.500 1.500 0 0 0-1.400.9z%22/%3E%3C/svg%3E"); }
+#sidebar-logout { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M10 4.500H7A2.500 2.500 0 0 0 4.500 7v10A2.500 2.500 0 0 0 7 19.500h3M15 8l4 4-4 4M19 12H9.500%22/%3E%3C/svg%3E"); }
+.mobile-dashboard-refresh-btn { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M19.500 12a7.500 7.500 0 1 1-2.200-5.300L19.500 9M19.500 4.500V9H15%22/%3E%3C/svg%3E"); }
+.mobile-travel-history-btn { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228.500%22/%3E%3Cpath d=%22M12 7.500V12l3 2%22/%3E%3C/svg%3E"); }
+.mobile-theme-toggle { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20 14.200A8.300 8.300 0 0 1 9.800 4 8.300 8.300 0 1 0 20 14.200z%22/%3E%3C/svg%3E"); }
+.operational-kpi:nth-child(1) { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 16.500v-3.200c0-.9.600-1.600 1.400-1.800l1-.3 1.700-3.700A2.500 2.500 0 0 1 10.400 6h3.200a2.500 2.500 0 0 1 2.300 1.500l1.700 3.700 1 .3c.8.200 1.400.900 1.400 1.800v3.200a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z%22/%3E%3Cpath d=%22M6.500 11.200h11M7 14.500h1.500M15.500 14.500H17M6 17.500V19M18 17.500V19%22/%3E%3C/svg%3E"); }
+.operational-kpi:nth-child(2) { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5.500 21V4M5.500 5c4-2 8 2 13 0v9c-5 2-9-2-13 0%22/%3E%3C/svg%3E"); }
+.operational-kpi:nth-child(3) { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228.500%22/%3E%3Cpath d=%22m6 6 12 12%22/%3E%3C/svg%3E"); }
+.operational-kpi:nth-child(4) { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 13.500 6.200 6a2 2 0 0 1 1.900-1.500h7.800A2 2 0 0 1 17.800 6L20 13.500V17a2.500 2.500 0 0 1-2.500 2.500h-11A2.500 2.500 0 0 1 4 17z%22/%3E%3Cpath d=%22M4 13.500h4.500l1.200 2.500h4.600l1.200-2.500H20%22/%3E%3C/svg%3E"); }
+
+/* ── Base ───────────────────────────────────────────────────── */
+html body, html[data-theme="dark"] body, html body #app, html body #main, html[data-theme="dark"] body #main { background: var(--u-bg) !important; color: var(--u-text); font-family: var(--u-font); -webkit-font-smoothing: antialiased; }
+html body #app#app ::selection { background: rgba(232, 0, 61, .3); }
+html body #app#app * { scrollbar-width: thin; scrollbar-color: var(--u-line-2) transparent; }
+html body #app#app .panel-view { max-width: 1480px; width: 100%; margin: 0 auto !important; padding: 22px 28px 48px !important; box-sizing: border-box; background: transparent !important; }
+html body #app#app #crm-dashboard .crm-dashboard-header { margin: 0 !important; }
+html body #app#app #crm-dashboard > [id$="-view"] { padding: 0 !important; background: transparent !important; max-width: none !important; border: 0 !important; }
+
+/* ── Menú lateral ───────────────────────────────────────────── */
+html body #sidebar#sidebar, html[data-theme="dark"] body #sidebar#sidebar { background: var(--u-card) !important; border-right: 1px solid var(--u-line) !important; padding: 18px 14px !important; box-shadow: none !important; display: flex; flex-direction: column; }
+html[data-theme="dark"] body #sidebar#sidebar { background: linear-gradient(#0d0f14, #090a0e) !important; }
+html body #sidebar#sidebar #app-title { padding: 4px 10px 18px !important; margin: 0 !important; border: 0 !important; }
+html body #sidebar#sidebar #app-logo { height: 40px !important; width: auto !important; filter: none !important; box-shadow: none !important; }
+html body #sidebar#sidebar #main-navigation { display: flex !important; flex-direction: column; gap: 3px !important; padding: 0 !important; margin: 0 !important; }
+html body #app#app #sidebar .main-nav-item:not([hidden]) {
+  display: flex !important; align-items: center; gap: 12px; width: 100% !important; min-height: 44px !important; padding: 0 13px !important; margin: 0 !important;
+  border: 1px solid transparent !important; border-radius: 13px !important; background: transparent !important; box-shadow: none !important;
+  color: var(--u-dim) !important; font: 500 14px/1 var(--u-font) !important; text-align: left; letter-spacing: -.005em !important;
+  transition: background .2s, color .2s, transform .2s var(--ui-ease) !important;
+}
+html body #app#app #sidebar .main-nav-item:not(.main-nav-item--active):hover { background: var(--u-hover) !important; color: var(--u-text) !important; padding-left: 13px !important; transform: translateX(2px); }
+html body #app#app #sidebar .main-nav-item--active.main-nav-item--active { background: linear-gradient(100deg, #f5124c, #c80035) !important; color: #fff !important; font-weight: 600 !important; box-shadow: 0 10px 24px -8px rgba(232, 0, 61, .7), 0 1px 0 rgba(255, 255, 255, .22) inset !important; }
+html body #sidebar#sidebar .sidebar-account-actions { display: flex !important; flex-direction: column; gap: 3px; margin: auto 0 0 !important; padding: 12px 0 0 !important; border: 0 !important; border-top: 1px solid var(--u-line) !important; background: transparent !important; }
+html body #sidebar#sidebar .mobile-sidebar-actions { gap: 8px !important; margin: 0 0 14px !important; padding: 0 !important; }
+@media (max-width: 1100px) {
+  html body #sidebar#sidebar .mobile-sidebar-actions { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; }
+  html body #app#app #sidebar .mobile-sidebar-actions button {
+    display: grid !important; place-items: center; gap: 7px; width: 100% !important; min-width: 0; min-height: 66px !important; height: auto !important; margin: 0 !important; padding: 10px 4px !important;
+    border: 1px solid var(--u-line) !important; border-radius: 14px !important; background: var(--u-card-2) !important; box-shadow: none !important; color: var(--u-dim) !important; font: 500 11px/1.15 var(--u-font) !important; text-align: center;
+  }
+}
+
+/* ── Encabezado ─────────────────────────────────────────────── */
+html body #app#app #main-header { position: sticky; top: 0; z-index: 60; min-height: 72px; gap: 12px; padding: 14px 28px !important; background: color-mix(in srgb, var(--u-bg) 82%, transparent) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 0 !important; border-bottom: 1px solid var(--u-line) !important; box-shadow: none !important; }
+html.livre-lite body #app#app #main-header { background: var(--u-bg) !important; }
+html body #app#app #main-header #active-front-name { margin: 0 !important; color: var(--u-text) !important; font: 750 25px/1.1 var(--u-display) !important; font-variation-settings: "wdth" 112 !important; letter-spacing: -.025em !important; white-space: nowrap; }
+html body #app#app #main-header #active-front-description { margin: 3px 0 0 4px !important; color: var(--u-faint) !important; font-size: 13.5px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+html body #app#app #hamburger { display: grid !important; place-content: center; gap: 5px !important; width: 42px !important; height: 42px !important; padding: 0 !important; border: 1px solid var(--u-line) !important; border-radius: 13px !important; background: var(--u-card) !important; box-shadow: none !important; }
+html body #app#app #hamburger span { display: block; width: 17px !important; height: 2px !important; margin: 0 !important; border-radius: 2px; background: var(--u-text) !important; }
+html body #app#app #hamburger span:nth-child(2) { width: 11px !important; }
+html body #app#app #main-header .desktop-quick-actions { gap: 8px !important; }
+html body #app#app #main-header .desktop-quick-actions button { display: inline-flex !important; align-items: center; gap: 8px; min-height: 42px !important; padding: 0 14px !important; border: 1px solid var(--u-line) !important; border-radius: 13px !important; background: var(--u-card) !important; color: var(--u-dim) !important; font: 500 13px/1 var(--u-font) !important; }
+html body #app#app #main-header .desktop-quick-actions button::before { width: 17px !important; height: 17px !important; }
+html body #app#app #main-header .desktop-quick-actions button:hover { color: var(--u-text) !important; border-color: var(--u-line-2) !important; }
+
+/* ── Botones ────────────────────────────────────────────────── */
+html body #app#app #main-header #header-new-trip, html body #app#app .vehicle-new-button, html body #app#app .driver-primary-action, html body #app#app .travel-submit.livre-button-primary:not(.travel-cancel-submit), html body #app#app #message-submit, html body #app#app #history-apply,
+html body #new-vehicle-submit, html body #new-driver-submit, html body #new-owner-submit, html body #new-client-submit {
+  min-height: 42px !important; padding: 0 18px !important; border: 0 !important; border-radius: 13px !important;
+  background: linear-gradient(180deg, #fb1a54, #d60039) !important; color: #fff !important; font: 600 13.5px/1 var(--u-font) !important; letter-spacing: 0 !important; text-transform: none !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .28) inset, 0 10px 22px -8px rgba(232, 0, 61, .65) !important; transition: transform .15s, box-shadow .25s, filter .2s !important;
+}
+html body #app#app #main-header #header-new-trip:hover, html body #app#app .vehicle-new-button:hover, html body #app#app .driver-primary-action:hover, html body #app#app .travel-submit.livre-button-primary:hover, html body #app#app #message-submit:hover { transform: translateY(-1px); filter: brightness(1.07); }
+html body #app#app button:active { transform: scale(.975) !important; }
+html body #app#app .travel-submit.livre-button-primary:not(.travel-cancel-submit) { min-height: 52px !important; font-size: 15.5px !important; border-radius: 15px !important; }
+html body #app#app .livre-button-secondary, html body #app#app #history-refresh, html body #app#app #passenger-chat-refresh, html body #new-vehicle-cancel, html body #new-driver-cancel, html body #new-owner-cancel, html body #new-client-cancel { min-height: 42px !important; padding: 0 18px !important; border: 1px solid var(--u-line-2) !important; border-radius: 13px !important; background: transparent !important; color: var(--u-text) !important; font: 600 13.5px/1 var(--u-font) !important; box-shadow: none !important; }
+
+/* ── Campos ─────────────────────────────────────────────────── */
+html body #app#app #main input:not([type="checkbox"]):not([type="range"]):not([type="file"]):not([type="radio"]), html body #app#app #main select, html body #app#app #main textarea:not(#message-input),
+html body [id$="-modal-box"] input:not([type="checkbox"]):not([type="file"]), html body [id$="-modal-box"] select, html body [id$="-modal-box"] textarea {
+  min-height: 44px; border: 1px solid var(--u-line) !important; border-radius: 13px !important; background: var(--u-card-2) !important; color: var(--u-text) !important; font-family: var(--u-font) !important; font-weight: 450; box-shadow: none !important; box-sizing: border-box;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+html body #app#app #main input:focus, html body #app#app #main select:focus, html body [id$="-modal-box"] input:focus, html body [id$="-modal-box"] select:focus { border-color: var(--u-red) !important; box-shadow: 0 0 0 4px var(--u-red-soft) !important; }
+html body #app#app input::placeholder, html body #app#app textarea::placeholder { color: var(--u-faint) !important; opacity: 1; }
+html[data-theme="dark"] body input[type="date"], html[data-theme="dark"] body input[type="time"], html[data-theme="dark"] body select { color-scheme: dark; }
+html body #app#app #main label { color: var(--u-dim) !important; font-size: 13px !important; font-weight: 500 !important; text-transform: none !important; letter-spacing: 0 !important; }
+html body #app#app #main input[type="checkbox"]:not(.lv-switch) { -webkit-appearance: none; appearance: none; flex: none; position: relative; width: 44px !important; height: 26px !important; margin: 0 !important; border: 0 !important; border-radius: 99px !important; background: var(--u-line-2) !important; cursor: pointer; transition: background .2s; }
+html body #app#app #main input[type="checkbox"]:not(.lv-switch)::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0, 0, 0, .35); transition: transform .25s var(--ui-ease); }
+html body #app#app #main input[type="checkbox"]:not(.lv-switch):checked { background: var(--u-red) !important; }
+html body #app#app #main input[type="checkbox"]:not(.lv-switch):checked::after { transform: translateX(18px); }
+
+/* ── Operaciones ────────────────────────────────────────────── */
+html body #operational-view#operational-view::before { display: none !important; }
+html body #app#app #operational-view:not([hidden]) { gap: 16px !important; }
+html body #app#app .ops-hero { height: 216px; border-radius: 26px; border: 1px solid var(--u-line); }
+html body #app#app .ops-hero-copy { padding: 0 34px; background: linear-gradient(90deg, rgba(8, 9, 12, .88), rgba(8, 9, 12, .5) 34%, transparent 60%); }
+html body #app#app .ops-hero-copy strong { font-size: 40px; text-shadow: 0 2px 20px rgba(0, 0, 0, .5); }
+html body #app#app .operational-kpis { gap: 14px !important; }
+html body #app#app .operational-kpi { position: relative; min-height: 0 !important; gap: 0 !important; padding: 18px 20px !important; border: 1px solid var(--u-line) !important; border-radius: 22px !important; background: var(--u-card) !important; box-shadow: var(--u-shadow) !important; overflow: hidden; }
+html body #app#app .operational-kpi > span { display: flex !important; align-items: center; gap: 10px; color: var(--u-dim) !important; font: 500 13.5px/1.2 var(--u-font) !important; }
+html body #app#app .operational-kpi > span::before { width: 36px !important; height: 36px !important; -webkit-mask-size: 19px; mask-size: 19px; }
+html body #app#app .operational-kpi > span { position: relative; }
+html body #app#app .operational-kpi > span::after { content: ""; position: absolute; left: 0; top: 50%; width: 36px; height: 36px; margin-top: -18px; border-radius: 12px; background: currentColor; opacity: .1; }
+html body #app#app .operational-kpi:nth-child(1) > span::before { background: var(--u-red) !important; }
+html body #app#app .operational-kpi strong { margin: 14px 0 4px !important; color: var(--u-text) !important; font: 780 42px/1 var(--u-display) !important; font-variation-settings: "wdth" 108 !important; letter-spacing: -.04em; }
+html body #app#app .operational-kpi small { color: var(--u-faint) !important; font-size: 12.5px !important; }
+html body #app#app .kpi-pair { display: flex !important; flex-wrap: nowrap !important; align-items: center; gap: 7px !important; }
+html body #app#app .kpi-pair b { font: inherit !important; font-size: 28px !important; color: var(--u-text) !important; }
+html body #app#app .kpi-pair b:not(:last-child) { margin-right: 8px; }
+html body #app#app .kpi-pair i { display: none !important; }
+html body #app#app .kpi-pair svg { width: 18px !important; height: 18px !important; flex: none; color: var(--u-faint); }
+html body #app#app #operational-view .operational-section { padding: 22px !important; border: 1px solid var(--u-line) !important; border-radius: 24px !important; background: var(--u-card) !important; box-shadow: var(--u-shadow) !important; }
+html body #app#app .operational-section-header { padding: 0 !important; margin: 0 0 16px !important; border: 0 !important; background: none !important; }
+html body #app#app .operational-section-header h3 { padding: 0 !important; color: var(--u-text) !important; font: 700 19px/1.2 var(--u-display) !important; letter-spacing: -.015em; }
+html body #app#app .operational-section-header p { margin: 5px 0 0 !important; color: var(--u-faint) !important; font-size: 13px !important; line-height: 1.45; }
+html body #app#app #operational-map, html body #app#app .map-view-map, html body #app#app .travel-map-panel { border: 1px solid var(--u-line) !important; border-radius: 20px !important; overflow: hidden; margin: 0 !important; }
+html body #app#app #operational-map { min-height: 440px; width: 100% !important; }
+html body #app#app #operational-status-filters button, html body #app#app #map-view-filters button, html body #app#app #review-view .operational-status-filters button { min-height: 36px !important; padding: 0 14px !important; gap: 7px; border: 1px solid var(--u-line) !important; border-radius: 99px !important; background: var(--u-card-2) !important; color: var(--u-dim) !important; font: 500 13px/1 var(--u-font) !important; }
+html body #app#app #operational-status-filters button b, html body #app#app #map-view-filters button b { min-width: 20px; padding: 3px 6px; border-radius: 99px; background: var(--u-hover); font-size: 11.5px; text-align: center; color: inherit !important; box-sizing: border-box; }
+html body #app#app #operational-status-filters button.active, html body #app#app #map-view-filters button.active, html body #app#app #review-view .operational-status-filters button.active { background: var(--u-text) !important; border-color: var(--u-text) !important; color: var(--u-bg) !important; font-weight: 600 !important; }
+html body #app#app #operational-drivers tr { border: 1px solid var(--u-line) !important; border-radius: 18px !important; background: var(--u-card-2) !important; }
+html body #app#app #operational-drivers tr:has(td[colspan]) { padding: 34px 16px !important; border-style: dashed !important; background: transparent !important; }
+html body #app#app .vehicle-state { display: inline-flex !important; align-items: center; gap: 6px; padding: 5px 10px !important; border: 0 !important; border-radius: 99px !important; font: 600 11.5px/1 var(--u-font) !important; letter-spacing: 0 !important; text-transform: lowercase; }
+html body #app#app .vehicle-state::first-letter { text-transform: uppercase; }
+html body #app#app .map-view-map { height: calc(100vh - 230px) !important; min-height: 440px; }
+html body #app#app .map-legend { display: flex; flex-wrap: wrap; gap: 18px; padding: 0 !important; color: var(--u-dim); font-size: 13px; }
+
+/* ── Autos en el mapa ───────────────────────────────────────── */
+.lv-car { position: relative; display: grid; grid-template: 100% / 100%; place-items: center; width: 100%; height: 100%; }
+.lv-car::before { content: ""; position: absolute; inset: 2px; border-radius: 50%; border: 2px solid var(--ring); background: radial-gradient(circle, color-mix(in srgb, var(--ring) 45%, transparent), color-mix(in srgb, var(--ring) 12%, transparent) 70%); box-shadow: 0 4px 16px rgba(0, 0, 0, .35); }
+.lv-car img { position: relative; width: auto !important; height: 98% !important; max-width: none !important; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .5)); }
+html body .leaflet-marker-icon.operational-vehicle-marker { width: 56px !important; height: 56px !important; margin: -28px 0 0 -28px !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+html body .operational-cluster-marker span { display: grid !important; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .9); background: linear-gradient(#fb1a54, #c80035) !important; color: #fff; font: 700 14px/1 var(--u-font); box-shadow: 0 8px 20px rgba(0, 0, 0, .4); }
+html[data-theme="dark"] body .leaflet-container { background: #0c0e13 !important; }
+html[data-theme="dark"] body .leaflet-tile-pane { filter: brightness(.78) contrast(1.22) sepia(.3) hue-rotate(190deg) saturate(1.25) !important; }
+html body .leaflet-control-zoom { border: 1px solid var(--u-line) !important; border-radius: 14px !important; overflow: hidden; box-shadow: 0 10px 24px rgba(0, 0, 0, .25) !important; }
+html body .leaflet-control-zoom a { width: 38px !important; height: 38px !important; line-height: 38px !important; background: var(--u-card) !important; color: var(--u-text) !important; border-color: var(--u-line) !important; font-weight: 400 !important; }
+html body .leaflet-control-attribution { background: transparent !important; color: var(--u-faint) !important; font-size: 9.500px !important; }
+html body .leaflet-popup-content-wrapper, html body .leaflet-popup-tip { background: var(--u-card) !important; color: var(--u-text) !important; border-radius: 16px !important; }
+
+/* ── Listas ─────────────────────────────────────────────────── */
+html body #app#app .driver-management-table, html body #app#app .vehicle-management-table, html body #app#app .travel-management-table, html body #app#app .crm-table-wrap, html body #app#app .travel-history-table { border: 1px solid var(--u-line) !important; border-radius: 22px !important; background: var(--u-card) !important; box-shadow: var(--u-shadow) !important; overflow: hidden; }
+html body #app#app .crm-table-wrap:empty, html body #app#app .travel-history-table:empty { display: none !important; }
+html body #app#app #main table { border-collapse: separate !important; border-spacing: 0 !important; background: transparent !important; border: 0 !important; }
+@media (min-width: 761px) {
+  html body #app#app #main thead th { padding: 14px 16px !important; border: 0 !important; border-bottom: 1px solid var(--u-line) !important; background: transparent !important; color: var(--u-faint) !important; font: 600 12px/1.3 var(--u-font) !important; letter-spacing: 0 !important; text-transform: none !important; white-space: nowrap; vertical-align: top; }
+  html body #app#app #main thead th input { min-height: 34px !important; width: 100%; margin-top: 8px !important; padding: 0 11px !important; border-radius: 10px !important; font-size: 12.5px !important; font-weight: 400 !important; }
+  html body #app#app #main tbody tr, html body #app#app #main tbody tr:nth-child(even) { background: transparent !important; transition: background .15s; }
+  html body #app#app #main tbody td { padding: 12px 16px !important; border: 0 !important; border-bottom: 1px solid var(--u-line) !important; background: transparent !important; color: var(--u-text) !important; font-size: 13.5px !important; vertical-align: middle !important; }
+  html body #app#app #main tbody tr:hover td { background: var(--u-hover) !important; }
+  html body #app#app #main tbody tr:last-child td { border-bottom: 0 !important; }
+}
+html body #app#app .driver-table-footer, html body #app#app .vehicle-table-footer, html body #app#app .travel-table-footer, html body #app#app .crm-table-footer { gap: 12px; padding: 12px 16px !important; border: 0 !important; border-top: 1px solid var(--u-line) !important; background: transparent !important; color: var(--u-faint) !important; font-size: 12.5px !important; }
+html body #app#app [class$="-table-footer"] button { min-height: 34px !important; padding: 0 13px !important; border: 1px solid var(--u-line) !important; border-radius: 10px !important; background: var(--u-card-2) !important; color: var(--u-text) !important; font: 500 12.5px/1 var(--u-font) !important; }
+html body #app#app [class$="-table-footer"] button:disabled { opacity: .35; }
+html body #app#app [class$="-table-footer"] select { min-height: 34px !important; padding: 0 8px !important; border-radius: 10px !important; font-size: 12.5px !important; }
+html body #app#app .vehicle-action, html body #app#app .driver-action { display: inline-grid !important; place-items: center; width: 36px !important; height: 36px !important; min-height: 0 !important; margin: 0 5px 0 0 !important; padding: 0 !important; border: 1px solid var(--u-line) !important; border-radius: 11px !important; background: var(--u-card-2) !important; color: var(--u-dim) !important; box-shadow: none !important; opacity: 1; transition: color .2s, border-color .2s, background .2s; }
+html body #app#app .vehicle-action:hover, html body #app#app .driver-action:hover { color: var(--u-text) !important; border-color: var(--u-line-2) !important; }
+html body #app#app .vehicle-action-danger:hover, html body #app#app .driver-action-danger:hover { color: var(--u-red) !important; border-color: var(--u-red) !important; background: var(--u-red-soft) !important; }
+html body #app#app .driver-action:disabled { opacity: .3 !important; }
+html body #app#app .driver-phone { font-variant-numeric: tabular-nums; }
+html body #app#app .vehicle-owner { text-decoration: none !important; font-weight: 500 !important; }
+.person { display: inline-flex; align-items: center; gap: 12px; font-weight: 550; }
+.person-mark { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; font: 700 12.5px/1 "Inter", sans-serif; color: #fff; background: linear-gradient(145deg, var(--a), var(--b)); }
+.tone-0 { --a: #ff4d79; --b: #c80035; } .tone-1 { --a: #7b8cff; --b: #3f4bd1; } .tone-2 { --a: #2fc7a4; --b: #0b7f69; } .tone-3 { --a: #ffb053; --b: #d1690a; } .tone-4 { --a: #b57bff; --b: #6f35c9; } .tone-5 { --a: #55b8ff; --b: #1767b5; }
+html body #app#app .vehicle-domain-cell { display: inline-flex !important; align-items: center; gap: 12px; font-weight: 600; letter-spacing: .02em; }
+html body #app#app .vehicle-domain-cell img:not(.lv-car-side) { width: 62px !important; height: 40px !important; border-radius: 10px !important; object-fit: cover; }
+html body #app#app .lv-car-side { width: 74px !important; height: 44px !important; border: 0 !important; border-radius: 0 !important; object-fit: contain !important; background: none !important; }
+html body #app#app .driver-management-actions, html body #app#app .vehicle-management-toolbar, html body #app#app .crm-toolbar:not([hidden]) { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px !important; padding: 0 !important; border: 0 !important; background: none !important; }
+html body #app#app .crm-toolbar[hidden] { display: none !important; }
+html body #app#app .driver-management-actions { justify-content: flex-end; }
+html body #app#app .vehicle-management-toolbar input, html body #app#app .crm-toolbar input { flex: 0 1 420px; width: 100% !important; padding: 0 16px !important; font-size: 14px !important; }
+
+/* ── Viajes ─────────────────────────────────────────────────── */
+html body #app#app #travel-management-view:not([hidden]) { display: grid !important; grid-template-columns: 1fr auto; gap: 14px; align-items: end; }
+html body #app#app #travel-management-view > * { margin: 0 !important; grid-column: 1 / -1; min-width: 0; }
+html body #app#app .travel-management-filters { grid-column: 1 !important; grid-row: 1; padding: 0 !important; border: 0 !important; background: none !important; gap: 12px !important; align-items: flex-end !important; flex-wrap: wrap; }
+html body #app#app .travel-management-filters input[type="search"] { width: 280px !important; padding: 0 16px !important; }
+html body #app#app .travel-management-actions { grid-column: 2 !important; grid-row: 1; padding: 0 !important; border: 0 !important; }
+html body #app#app .travel-management-actions button { margin: 0 !important; }
+html body #app#app #travel-management-view .travel-status-tabs { justify-self: start; padding: 5px !important; border: 1px solid var(--u-line) !important; border-radius: 16px !important; background: var(--u-card) !important; }
+html body #app#app #travel-management-view .travel-status-tabs button { min-height: 36px !important; border-radius: 12px !important; color: var(--u-dim) !important; }
+html body #app#app #travel-management-view .travel-status-tabs button.active { background: var(--u-text) !important; color: var(--u-bg) !important; box-shadow: none !important; }
+html body #app#app .travel-distribution { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+html body #app#app .distribution-heading strong { color: var(--u-text) !important; font: 700 19px/1.2 var(--u-display) !important; }
+html body #app#app .distribution-heading small { color: var(--u-faint) !important; }
+html body #app#app .distribution-chart { padding: 20px !important; border: 1px solid var(--u-line) !important; border-radius: 22px !important; background: var(--u-card) !important; box-shadow: var(--u-shadow) !important; text-align: left !important; }
+html body #app#app .distribution-chart > strong { color: var(--u-dim) !important; font: 500 13.5px/1.2 var(--u-font) !important; }
+html body #app#app .chart-grid.distribution-bars { height: 200px !important; padding: 8px 0 0 !important; gap: 5px !important; border: 0 !important; background: none !important; box-shadow: none !important; overflow: hidden; }
+html body #app#app .distribution-bar { min-width: 0; }
+html body #app#app .distribution-bar i { width: 100% !important; max-width: 26px; border-radius: 8px 8px 3px 3px !important; background: linear-gradient(#ff2c62, #b80030) !important; box-shadow: none !important; transition: height .6s var(--ui-ease), filter .2s; }
+html body #app#app .distribution-bar.is-zero i { height: 4px !important; border-radius: 4px !important; background: var(--u-line-2) !important; }
+html body #app#app .distribution-bar.is-zero .distribution-bar-value { visibility: hidden; }
+html body #app#app .distribution-bar:hover i { filter: brightness(1.2); }
+html body #app#app .distribution-bar-value { color: var(--u-text) !important; font: 600 12px/1 var(--u-font) !important; }
+html body #app#app .distribution-bar small { color: var(--u-faint) !important; font-size: 10px !important; transform: none !important; white-space: nowrap; }
+html body #app#app #travel-distribution-hourly .distribution-bar:nth-child(even) small { visibility: hidden; }
+
+/* ── Crear un viaje ─────────────────────────────────────────── */
+html body #app#app .travel-page-heading { display: none !important; }
+html body #app#app #travel-create-form { gap: 16px !important; padding: 24px !important; border: 1px solid var(--u-line) !important; border-radius: 24px !important; background: var(--u-card) !important; box-shadow: var(--u-shadow) !important; align-content: start; }
+html body #app#app #travel-create-form .travel-field { gap: 8px !important; }
+html body #app#app #travel-create-form input[type="text"], html body #app#app #travel-create-form input[type="search"] { width: 100%; min-height: 50px !important; padding: 0 16px !important; font-size: 15px !important; }
+html body #app#app .travel-location-field { padding: 0 !important; border: 0 !important; background: none !important; }
+html body #app#app #travel-create-form .travel-location-field input[type="text"] { padding-left: 44px !important; }
+html body #app#app .travel-marker { position: absolute !important; left: 16px !important; top: 50% !important; z-index: 2; width: 12px !important; height: 12px !important; margin: -6px 0 0 !important; border: 0 !important; border-radius: 50% !important; background: var(--u-text) !important; box-shadow: 0 0 0 4px var(--u-line-2) !important; transform: none !important; }
+html body #app#app .travel-marker--destination { border-radius: 4px !important; background: var(--u-red) !important; box-shadow: 0 0 0 4px var(--u-red-soft) !important; }
+html body #app#app .travel-schedule-toggle { display: flex !important; flex-direction: row-reverse; align-items: center; justify-content: space-between !important; min-height: 54px; margin: 0 !important; padding: 0 16px !important; border: 1px solid var(--u-line) !important; border-radius: 15px !important; background: var(--u-card-2) !important; color: var(--u-text) !important; font-size: 14px !important; }
+html body #app#app .travel-map-panel { background: var(--u-card) !important; box-shadow: var(--u-shadow) !important; }
+@media (min-width: 1000px) {
+  html body #app#app .travel-create-layout { display: grid !important; grid-template-columns: minmax(360px, 440px) 1fr !important; gap: 16px !important; min-height: calc(100vh - 145px); }
+  html body #app#app .travel-map-panel { display: flex !important; flex-direction: column; min-height: 0; height: auto !important; }
+  html body #app#app #travel-map { flex: 1; height: auto !important; min-height: 420px; width: 100% !important; }
+}
+
+/* ── Livi IA ────────────────────────────────────────────────── */
+html body #app#app #chat-workspace:not([hidden]) { background: transparent !important; }
+html body #app#app #chat-history { background: var(--u-card) !important; border: 0 !important; border-right: 1px solid var(--u-line) !important; }
+html body #app#app .chat-history-header { padding: 6px 6px 14px !important; border: 0 !important; background: none !important; }
+html body #app#app .chat-history-header strong { color: var(--u-text) !important; font: 700 16px/1.2 var(--u-display) !important; letter-spacing: -.01em !important; text-transform: none !important; }
+html body #app#app .chat-history-actions button { min-height: 34px !important; padding: 0 12px !important; border: 1px solid var(--u-line) !important; border-radius: 11px !important; background: var(--u-card-2) !important; color: var(--u-dim) !important; font: 500 12.5px/1 var(--u-font) !important; }
+html body #app#app .livi-empty-state { display: grid !important; justify-items: center; align-content: center; min-height: 62vh; max-width: 620px; margin: 0 auto !important; padding: 0 !important; text-align: center; border: 0 !important; background: none !important; box-shadow: none !important; }
+html body #app#app .livi-empty-state::before { content: "" !important; display: block !important; position: static !important; width: 128px !important; height: 128px !important; margin: 0 0 26px; border: 0 !important; border-radius: 50%; background: url("../images/livi_reposo.svg") center 54% / 56% no-repeat, radial-gradient(circle at 35% 25%, #ff3c70, #c00033) !important; box-shadow: 0 0 0 14px rgba(232, 0, 61, .12), 0 0 0 32px rgba(232, 0, 61, .05), 0 30px 70px rgba(232, 0, 61, .35) !important; opacity: 1 !important; animation: liviFloat 5s ease-in-out infinite; }
+@keyframes liviFloat { 50% { transform: translateY(-8px) } }
+html body #app#app .livi-empty-kicker { display: none !important; }
+html body #app#app .livi-empty-state strong { color: var(--u-text) !important; font: 780 36px/1.1 var(--u-display) !important; font-variation-settings: "wdth" 112 !important; letter-spacing: -.03em; }
+html body #app#app .livi-empty-state p { margin: 12px 0 0 !important; color: var(--u-dim) !important; font-size: 15.5px !important; }
+html body #app#app .livi-suggestions { justify-content: center; margin-top: 24px !important; }
+html body #app#app .livi-suggestions button { min-height: 44px; padding: 0 20px !important; border: 1px solid var(--u-line-2) !important; border-radius: 99px !important; background: var(--u-card) !important; color: var(--u-text) !important; font: 500 14px/1 var(--u-font) !important; }
+html body #app#app .livi-suggestions button:hover { border-color: var(--u-red) !important; }
+html body #app#app #composer { padding: 14px 24px 20px !important; border: 0 !important; background: transparent !important; }
+html body #app#app #composer .input-wrapper { max-width: 860px; min-height: 60px; margin: 0 auto; padding: 6px 7px 6px 10px !important; align-items: center; border: 1px solid var(--u-line-2) !important; border-radius: 20px !important; background: var(--u-card) !important; box-shadow: var(--u-shadow) !important; }
+html body #app#app #message-input { min-height: 44px; padding: 12px 10px !important; border: 0 !important; background: transparent !important; color: var(--u-text) !important; font-size: 15px !important; box-shadow: none !important; }
+html body #app#app #message-submit { margin: 0 !important; min-height: 46px !important; border-radius: 15px !important; }
+
+/* ── Tarifa ─────────────────────────────────────────────────── */
+html body #app#app #tariff-form { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) !important; gap: 14px !important; width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+html body #app#app .tariff-help-card { grid-column: 1 / -1; padding: 0 0 4px !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+html body #app#app .tariff-help-card strong { color: var(--u-text) !important; font: 700 20px/1.2 var(--u-display) !important; }
+html body #app#app .tariff-help-card p, html body #app#app .tariff-rule-card p { color: var(--u-dim) !important; font-size: 14.5px !important; }
+html body #app#app #tariff-form > label { display: flex !important; flex-direction: column; gap: 4px; padding: 22px !important; border: 1px solid var(--u-line) !important; border-radius: 22px !important; background: var(--u-card) !important; box-shadow: var(--u-shadow); color: var(--u-text) !important; font-size: 14.5px !important; font-weight: 600 !important; }
+html body #app#app #tariff-form .tariff-hint { color: var(--u-faint) !important; font-size: 13px !important; font-weight: 400 !important; text-transform: none !important; letter-spacing: 0 !important; }
+html body #app#app #tariff-form > label input { min-height: 66px !important; margin-top: auto !important; padding: 0 18px !important; border-radius: 16px !important; font: 750 28px/1 var(--u-display) !important; letter-spacing: -.02em; }
+html body #app#app .tariff-form-actions { grid-column: 1 / -1; gap: 14px !important; }
+html body #app#app .tariff-rule-card { margin: 18px 0 0 !important; padding: 22px !important; border: 1px solid var(--u-line) !important; border-radius: 22px !important; background: var(--u-card) !important; box-shadow: none !important; color: var(--u-dim) !important; }
+html body #app#app .tariff-rule-card strong { color: var(--u-text) !important; }
+
+/* ── Histórico y conversaciones ─────────────────────────────── */
+html body #app#app .history-toolbar { gap: 12px !important; align-items: flex-end; margin: 0 0 16px !important; padding: 18px !important; border: 1px solid var(--u-line) !important; border-radius: 22px !important; background: var(--u-card) !important; box-shadow: none !important; }
+html body #app#app .history-toolbar input, html body #app#app .history-toolbar select { padding: 0 14px !important; }
+html body #app#app .passenger-chat-toolbar input { width: min(460px, 100%) !important; padding: 0 16px !important; }
+
+/* ── Ventanas ───────────────────────────────────────────────── */
+html body [id$="-modal"]:not([hidden]):not(.lv-settings) { background: rgba(5, 6, 9, .66) !important; }
+html body [id$="-modal-box"], html body .trip-timeline-modal__box { border: 1px solid var(--u-line) !important; border-radius: 26px !important; background: var(--u-card) !important; color: var(--u-text) !important; box-shadow: 0 40px 100px rgba(0, 0, 0, .5) !important; }
+html body [id$="-modal-box"] h3, html body .trip-timeline-modal__box h2 { color: var(--u-text) !important; font: 750 23px/1.2 var(--u-display) !important; letter-spacing: -.02em !important; }
+html body [id$="-modal-box"] label { color: var(--u-dim) !important; font: 500 13px/1.4 var(--u-font) !important; }
+html body [id$="-modal-box"] fieldset { padding: 18px !important; border: 1px solid var(--u-line) !important; border-radius: 18px !important; background: transparent !important; }
+html body [id$="-modal-box"] legend { padding: 0 8px !important; color: var(--u-text) !important; font: 650 14px/1 var(--u-font) !important; text-transform: none !important; letter-spacing: 0 !important; }
+
+/* ── Ajustes ────────────────────────────────────────────────── */
+html body #settings-modal#settings-modal, html[data-theme="light"] body #settings-modal#settings-modal { --lv-bg: var(--u-bg); --lv-card: var(--u-card); --lv-line: var(--u-line); --lv-text: var(--u-text); --lv-muted: var(--u-faint); }
+html body #settings-modal#settings-modal .lv-set-panel { height: auto !important; max-height: 88vh !important; min-height: 0; padding-bottom: 14px !important; border-radius: 28px !important; border: 1px solid var(--u-line) !important; }
+html body #settings-modal#settings-modal .lv-set-head { padding: 20px 22px 14px !important; border: 0 !important; background: transparent !important; }
+html body #settings-modal#settings-modal .lv-set-head h2, html body #settings-modal#settings-modal .lv-set-head h3 { margin: 0; font: 750 24px/1.1 var(--u-display) !important; letter-spacing: -.02em !important; }
+html body #settings-modal#settings-modal .lv-set-row, html body #settings-modal#settings-modal .lv-set-card { min-height: 68px; border-radius: 18px !important; }
+html body .lv-set-row[data-set-go]::before { width: 42px !important; height: 42px !important; -webkit-mask-size: 21px !important; mask-size: 21px !important; background: var(--u-red) !important; }
+html body .lv-set-row[data-set-go] { position: relative; justify-content: flex-start !important; gap: 14px !important; }
+html body .lv-set-row[data-set-go]::after { content: ""; position: absolute; left: 14px; top: 50%; width: 42px; height: 42px; margin-top: -21px; border-radius: 13px; background: var(--u-red-soft); }
+html body .lv-set-row[data-set-go] b { margin-left: auto; }
+@media (max-width: 899px) { html body #settings-modal#settings-modal .lv-set-panel { min-height: 100%; max-height: none !important; border-radius: 0 !important; border: 0 !important; } }
+
+/* ── Celular y ventanas angostas ────────────────────────────── */
+@media (max-width: 1100px) {
+  html body #app#app #main-header { padding: 12px 16px !important; }
+  html body #app#app #main-header #active-front-description { flex: 1; }
+  html body #app#app .panel-view { padding: 16px 16px 90px !important; }
+  html body #app#app .operational-kpis { grid-template-columns: 1fr 1fr !important; }
+}
+@media (max-width: 760px) {
+  html body #app#app #main-header { min-height: 62px; }
+  html body #app#app #main-header #active-front-name { font-size: 21px !important; }
+  html body #app#app .panel-view { padding: 12px 12px 90px !important; }
+  html body #app#app .ops-hero { height: 160px; margin: 0; border-radius: 22px; }
+  html body #app#app .ops-hero-copy { padding: 0 20px; background: linear-gradient(90deg, rgba(8, 9, 12, .85), rgba(8, 9, 12, .2) 80%); }
+  html body #app#app .ops-hero-copy strong { font-size: 27px; }
+  html body #app#app .operational-kpis { gap: 10px !important; }
+  html body #app#app .operational-kpi { padding: 14px !important; border-radius: 18px !important; }
+  html body #app#app .operational-kpi strong { font-size: 32px !important; }
+  html body #app#app .kpi-pair { gap: 4px !important; } html body #app#app .kpi-pair b { font-size: 21px !important; } html body #app#app .kpi-pair b:not(:last-child) { margin-right: 3px; } html body #app#app .kpi-pair svg { width: 14px !important; height: 14px !important; }
+  html body #app#app #operational-view .operational-section { padding: 16px !important; border-radius: 20px !important; }
+  html body #app#app #operational-map { min-height: 340px; }
+  html body #app#app .map-view-map { height: calc(100dvh - 260px) !important; min-height: 360px; }
+  html body #app#app #travel-management-view:not([hidden]) { grid-template-columns: 1fr; }
+  html body #app#app .travel-management-actions { grid-column: 1 !important; grid-row: auto; }
+  html body #app#app .travel-management-filters input[type="search"] { width: 100% !important; }
+  html body #app#app #travel-create-form { padding: 16px !important; border-radius: 20px !important; }
+  html body #app#app .livi-empty-state { min-height: 54vh; } html body #app#app .livi-empty-state strong { font-size: 28px !important; }
+  html body #app#app #composer { padding: 10px 12px 14px !important; }
+}
+.lv-set-row[data-set-go="display"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223.500%22 y=%224.500%22 width=%2217%22 height=%2211.500%22 rx=%222.500%22/%3E%3Cpath d=%22M12 16v3.500M8.500 19.500h7%22/%3E%3C/svg%3E"); }
+.lv-set-row[data-set-go="look"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223.500%22 y=%224.500%22 width=%2217%22 height=%2211.500%22 rx=%222.500%22/%3E%3Cpath d=%22M12 16v3.500M8.500 19.500h7%22/%3E%3C/svg%3E"); }
+.lv-set-row[data-set-go="sounds"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.700 7.700 0 0 1 0 11%22/%3E%3C/svg%3E"); }
+.lv-set-row[data-set-go="sound"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.700 7.700 0 0 1 0 11%22/%3E%3C/svg%3E"); }
+.lv-set-row[data-set-go="voice"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3.500c.6 4.600 3.300 7.400 8 8-4.700.6-7.400 3.400-8 8-.6-4.600-3.300-7.400-8-8 4.700-.6 7.400-3.400 8-8z%22/%3E%3Cpath d=%22M19 3v4M17 5h4%22/%3E%3C/svg%3E"); }
+.lv-set-row[data-set-go="memory"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 5.500a3 3 0 0 0-5.500 1.300A3.200 3.200 0 0 0 5 12.500a3.300 3.300 0 0 0 2.500 5A2.800 2.800 0 0 0 12 18.500zM12 5.500a3 3 0 0 1 5.500 1.300A3.200 3.200 0 0 1 19 12.500a3.300 3.300 0 0 1-2.500 5 2.800 2.800 0 0 1-4.500 1z%22/%3E%3C/svg%3E"); }
+.lv-set-row[data-set-go="account"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%228%22 r=%224%22/%3E%3Cpath d=%22M4.500 20c.8-3.800 3.800-6 7.500-6s6.700 2.200 7.500 6%22/%3E%3C/svg%3E"); }
+.lv-set-row[data-set-go="help"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228.500%22/%3E%3Cpath d=%22M9.700 9.500a2.400 2.400 0 1 1 3.500 2.200c-.8.400-1.200 1-1.200 1.800M12 16.500v.1%22/%3E%3C/svg%3E"); }
+.lv-set-row[data-set-go="trips"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%226%22 cy=%2218.500%22 r=%222.500%22/%3E%3Ccircle cx=%2218%22 cy=%225.500%22 r=%222.500%22/%3E%3Cpath d=%22M8.500 18.500H15a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-6h6.500%22/%3E%3C/svg%3E"); }
+.lv-set-row[data-set-go="general"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223.500%22 y=%224.500%22 width=%2217%22 height=%2211.500%22 rx=%222.500%22/%3E%3Cpath d=%22M12 16v3.500M8.500 19.500h7%22/%3E%3C/svg%3E"); }
+
+/* ── Ajustes finos ──────────────────────────────────────────── */
+@media (min-width: 901px) { html body #sidebar#sidebar { position: sticky !important; top: 0; align-self: flex-start; height: 100vh !important; overflow-y: auto; box-sizing: border-box; } }
+html body #app#app #operational-view #operational-driver-search { padding: 0 16px 0 44px !important; background: var(--u-card-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b93a0' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.500'/%3E%3Cpath d='m16 16 4 4'/%3E%3C/svg%3E") no-repeat 14px center / 19px !important; }
+html body #app#app #travel-create-form .travel-schedule-toggle input[type="checkbox"] { width: 44px !important; min-width: 44px !important; height: 26px !important; min-height: 26px !important; padding: 0 !important; }
+html body #app#app .travel-create-layout, html body #app#app .travel-passenger-results:empty { background: none !important; border: 0 !important; }
+html body #app#app .travel-passenger-results:empty { display: none !important; }
+html body #app#app #travel-form-status:empty, html body #app#app #travel-quote[hidden] { display: none !important; }
+html body #app#app #operational-drivers .operational-table-scroll, html body #app#app #operational-drivers table { min-height: 0 !important; height: auto !important; max-height: none; }
+html body #app#app #operational-drivers > small { margin-top: 12px !important; color: var(--u-faint) !important; }
+@media (min-width: 1000px) { html body #app#app #travel-form-view .travel-map-panel #travel-map.leaflet-container { position: relative; flex: 1 1 auto !important; height: calc(100vh - 210px) !important; min-height: 420px !important; } }
+html body #app#app #main #operational-drivers table tbody td { padding: 0 !important; border: 0 !important; background: none !important; }
+html body #app#app #main #operational-drivers table tbody tr { padding: 16px !important; transition: border-color .2s; }
+html body #app#app #main #operational-drivers table tbody tr:hover { border-color: var(--u-line-2) !important; }
+html body #app#app #main #operational-drivers .operational-status-control { width: 100% !important; margin-top: 6px; padding: 0 12px !important; font-size: 14px !important; }
+html body #app#app #operational-drivers .operational-table-scroll { background: none !important; box-shadow: none !important; }
+@media (min-width: 1000px) { html body #app#app .operational-map-section { position: sticky; top: 88px; align-self: start; } html body #app#app #operational-map { height: calc(100vh - 260px) !important; min-height: 440px !important; } }
+html[data-theme="dark"] body .vehicle-state--available { background: rgba(45, 224, 139, .14) !important; color: #4ee6a0 !important; }
+html[data-theme="dark"] body .vehicle-state--travel { background: rgba(80, 140, 255, .18) !important; color: #8db4ff !important; }
+html[data-theme="dark"] body .vehicle-state--unavailable { background: rgba(255, 255, 255, .08) !important; color: #b6bcc7 !important; }
+html[data-theme="dark"] body .vehicle-state--out-of-service { background: rgba(232, 0, 61, .18) !important; color: #ff7d9b !important; }
+html body .operational-vehicle-marker .lv-car { display: grid !important; width: 56px !important; height: 56px !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+html body #app#app #main #operational-drivers table tbody td:nth-child(5) { width: 100% !important; justify-self: stretch; }
+html, html body { overflow-x: clip !important; overflow-y: visible !important; height: auto !important; }
+html body #app#app, html body #app#app #main { overflow: visible !important; }
+@media (max-width: 1100px) {
+  html body #app#app #sidebar#sidebar .mobile-sidebar-actions { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  html body #app#app #sidebar#sidebar .mobile-sidebar-actions button:nth-child(n) { grid-column: auto !important; padding: 10px 3px !important; font-size: 10.500px !important; white-space: normal !important; overflow: hidden; }
+}
+html body #app#app .distribution-bars > .distribution-bar { flex: 1 1 0 !important; min-width: 0 !important; }
+@media (max-width: 1100px) { html body #app#app .chart-grid.distribution-bars { gap: 3px !important; } html body #app#app #travel-distribution-hourly .distribution-bar:not(:nth-child(4n+1)) small { visibility: hidden; } html body #app#app #travel-distribution-daily .distribution-bar:nth-child(even) small { visibility: hidden; } }
+@media (max-width: 760px) {
+  html body #app#app #main-header #active-front-description { display: none !important; }
+  html body #app#app #main-header { padding: 14px 14px 8px !important; }
+  html body #app#app .ops-hero { margin-bottom: 0 !important; }
+  html body #app#app #main tbody td::before { color: var(--u-faint) !important; font: 500 12.5px/1.3 var(--u-font) !important; letter-spacing: 0 !important; text-transform: none !important; }
+  html body #app#app #main tbody tr { border-color: var(--u-line) !important; }
+}
+html body #app [id$="-modal"]:not(#settings-modal), html body > [id$="-modal"]:not(#settings-modal) { z-index: 1000 !important; }
+html body [id$="-modal-box"][id] input:not([type="checkbox"]):not([type="file"]), html body [id$="-modal-box"][id] select, html body [id$="-modal-box"][id] textarea { background: var(--u-card-2) !important; border-color: var(--u-line) !important; color: var(--u-text) !important; padding: 0 14px; }
+html body [id$="-modal-box"][id] input[type="file"] { width: 100%; padding: 9px !important; border: 1px dashed var(--u-line-2) !important; border-radius: 13px !important; background: transparent !important; color: var(--u-dim) !important; font: 500 13px/1.6 var(--u-font) !important; box-sizing: border-box; }
+html body input[type="file"]::file-selector-button { margin-right: 12px; padding: 7px 13px; border: 0; border-radius: 9px; background: var(--u-line-2); color: var(--u-text); font: 600 12.5px/1.2 var(--u-font); }
+@media (min-width: 761px) {
+  html body #new-vehicle-modal #new-vehicle-modal-box { display: grid !important; grid-template-columns: 1fr 1fr; gap: 14px 16px !important; width: min(680px, calc(100vw - 40px)) !important; align-content: start; }
+  html body #new-vehicle-modal #new-vehicle-modal-box > * { margin: 0 !important; min-width: 0; } html body #new-vehicle-modal #new-vehicle-modal-box > :not(label):not(#new-vehicle-close) { grid-column: 1 / -1; }
+}
+html body [id$="-close"]:not(#settings-close) { border: 0 !important; border-radius: 13px !important; background: var(--u-card-2) !important; color: var(--u-dim) !important; }
+html body #app#app #main-header #active-front-name { flex: none !important; max-width: none !important; overflow: visible !important; }
+html body #app#app #main-header #active-front-description { flex: 0 1 auto; }
+html body #app#app .travel-history-summary { gap: 14px !important; margin: 0 0 16px !important; }
+html body #app#app .travel-history-summary > * { padding: 18px 20px !important; border: 1px solid var(--u-line) !important; border-radius: 22px !important; background: var(--u-card) !important; box-shadow: var(--u-shadow) !important; color: var(--u-dim) !important; font-size: 13px; }
+html body #app#app .travel-history-summary strong { color: var(--u-text) !important; font: 750 25px/1.2 var(--u-display) !important; letter-spacing: -.03em; }
+html body #app#app .passenger-chat-list > :only-child:not(article):not(details):not(button) { padding: 40px 20px !important; border: 1px dashed var(--u-line-2) !important; border-radius: 22px !important; background: none !important; color: var(--u-dim) !important; text-align: center; }
+html body #app#app .panel-view [role="status"], html body #app#app .panel-view [id$="-status"]:not(select):not(input) { color: var(--u-faint) !important; font-size: 13px !important; }
+@media (max-width: 760px) {
+  html body #app#app #main-header { grid-template-rows: 46px !important; column-gap: 12px !important; }
+  html body #app#app #main-header #active-front-name { grid-row: 1 !important; align-self: center !important; padding-top: 8px; }
+  html body #app#app #main-header #hamburger { grid-row: 1 !important; margin: 0 !important; }
+  html body #app#app #operational-view .operational-kpis { margin-top: 14px !important; }
+  html body #app [id$="-modal"]:not(#settings-modal), html body > [id$="-modal"]:not(#settings-modal) { padding: 8px !important; }
+  html body [id$="-modal-box"][id] { width: 100% !important; max-width: 100% !important; margin: 0 !important; }
+}
+html body #new-vehicle-modal #new-vehicle-modal-box#new-vehicle-modal-box input:not([type="file"]), html body #new-vehicle-modal #new-vehicle-modal-box#new-vehicle-modal-box select { background: var(--u-card-2) !important; border-color: var(--u-line) !important; }

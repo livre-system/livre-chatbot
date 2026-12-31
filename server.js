@@ -14,6 +14,7 @@ const mime = {
   '.mp3': 'audio/mpeg',
   '.mp4': 'video/mp4',
   '.webp': 'image/webp',
+  '.bin': 'application/octet-stream',
   '.svg': 'image/svg+xml',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
 };
@@ -82,7 +83,7 @@ const server = http.createServer((req, res) => {
       headers['Cache-Control'] = 'public, max-age=31536000, immutable';
       delete headers.Pragma;
       delete headers.Expires;
-      if (ext === '.js' && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
+      if ((ext === '.js' || ext === '.bin') && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
         res.writeHead(200, { ...headers, 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' });
         if (req.method === 'HEAD') return res.end();
         return fs.createReadStream(file).pipe(zlib.createGzip()).pipe(res);
