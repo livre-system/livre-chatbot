@@ -598,6 +598,7 @@ function setChatWorkspaceVisible(visible) {
 }
 
 async function refreshVisibleCrm() {
+  crmRefreshInFlight = true; // actualización de fondo: sin el cartel «Cargando datos...»
   try {
     if (crmMode === 'map') await loadMapViewer();
     else if (crmMode === 'tariff') {
@@ -1246,7 +1247,7 @@ async function loadCrmData() {
   crmLoadController?.abort();
   crmLoadController = new AbortController();
   const requestOptions = { signal: crmLoadController.signal };
-  status.textContent = 'Cargando datos...';
+  if (!crmRefreshInFlight) status.textContent = 'Cargando datos...';
   try {
     const resource = document.getElementById('crm-resource').value;
     const params = new URLSearchParams({ limit: resource === 'vehicles' ? '20' : '50', offset: String(crmOffset) });
@@ -4296,7 +4297,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.visibilityState === 'visible') void refreshVisibleCrm();
     const handieVisible = crmMode === 'base-handie';
     if (handieVisible && document.visibilityState === 'visible') loadBaseHandie();
-  }, 20000);
+  }, 8000);
 });
 
 // ── Red Neural ────────────────────────────────────────────────────────────────
