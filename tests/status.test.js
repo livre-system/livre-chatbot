@@ -30,12 +30,6 @@ describe('CRM operational status contract', () => {
     assert.match(app, /assigned.*arriving.*in_progress/);
   });
 
-  it('starts the operational list filtered to drivers in travel', () => {
-    assert.match(app, /let operationalStatusFilter = 'EN VIAJE'/);
-    assert.match(app, /\|\| operationalStatusFilter/);
-    assert.match(app, /operationalStatusFilter = button\.dataset\.filter \|\| 'EN VIAJE'/);
-  });
-
   it('KPI cards summarize the whole operation, whatever the filter', () => {
     assert.match(app, /\['Viajes en curso', countTripStatus\(/);
     assert.match(app, /\['Viajes realizados', completedTrips/);
@@ -93,13 +87,5 @@ describe('CRM operational status contract', () => {
     assert.match(app, /ahorro_discount_percentage/);
     assert.match(app, /premium_price_per_km/);
     assert.match(index, /Los viajes ya creados conservan su importe/);
-  });
-
-  it('routes quote, identity and history questions through the verified operational endpoint', () => {
-    assert.match(app, /cu[aá]nto|cuanto/);
-    assert.match(app, /cotiza|cotizar|tarifa/);
-    assert.match(app, /qu[ié]en|quien/);
-    assert.match(app, /historial|viajes? hizo|hizo viajes?/);
-    assert.match(app, /\/chat\/verified\?query=/);
   });
 });

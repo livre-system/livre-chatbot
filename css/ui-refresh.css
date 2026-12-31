@@ -128,7 +128,6 @@ html body [id$="-modal"]:not([hidden]):not(.hidden) { animation: uiFade .2s ease
 html body [id$="-modal-box"],
 html body .trip-timeline-modal__box,
 html body #settings-modal > div,
-html body #neural-modal > div,
 html body #confirm-delete-modal > div,
 html body #rename-modal > div {
   border-radius: 20px !important;

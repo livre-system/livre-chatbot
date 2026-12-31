@@ -31,12 +31,12 @@
   <link rel="stylesheet" href="css/tour.css?v=tour-20261212-01">
   <script src="js/theme-init.js?v=dark-default-20261219-01"></script>
   <link rel="stylesheet" href="css/livre-tokens.css">
-  <link rel="stylesheet" href="css/style.css?v=dashboard-release-20261231-95">
-  <link rel="stylesheet" href="css/branding.css?v=dashboard-release-20261230-demo1">
-  <link rel="stylesheet" href="css/livi-ia.css?v=livi-ia-4">
-  <link rel="stylesheet" href="css/ui-refresh.css?v=ui-20261231-3d1">
+  <link rel="stylesheet" href="css/style.css?v=dashboard-release-20261231-96">
+  <link rel="stylesheet" href="css/branding.css?v=dashboard-release-20261231-msg1">
+  <link rel="stylesheet" href="css/livi-ia.css?v=livi-ia-5">
+  <link rel="stylesheet" href="css/ui-refresh.css?v=ui-20261231-msg1">
   <link rel="stylesheet" href="css/lv-settings.css?v=3">
-  <link rel="stylesheet" href="css/livre-ui.css?v=1">
+  <link rel="stylesheet" href="css/livre-ui.css?v=2">
 </head>
 <body>
 
@@ -61,6 +61,7 @@
         <button type="button" class="main-nav-item main-nav-item--active" data-view="control">Operaciones</button>
         <button type="button" class="main-nav-item" data-view="map-view">Visor de mapa</button>
         <button type="button" class="main-nav-item" data-view="livi">LIVI IA</button>
+        <button type="button" class="main-nav-item" data-view="messages">Mensajes<b id="messages-nav-badge" hidden></b></button>
         <button type="button" class="main-nav-item" data-view="crear-viaje">Crear un viaje</button>
         <button type="button" class="main-nav-item" data-view="travels">Gestión de viajes</button>
         <button type="button" class="main-nav-item" data-view="drivers">Choferes</button>
@@ -68,8 +69,6 @@
         <button type="button" class="main-nav-item" data-view="vehicle-owners">Propietarios</button>
         <button type="button" class="main-nav-item" data-view="passengers">Clientes</button>
         <button type="button" class="main-nav-item" data-view="review">Datos a revisar</button>
-        <!-- data-view histórico: mantiene el contrato de tests; el acceso está oculto del front. -->
-        <button type="button" class="main-nav-item" data-view="handie" hidden aria-hidden="true" tabindex="-1">🎙️ Base / Handie</button>
         <button type="button" class="main-nav-item" data-view="tariff" id="tariff-nav-item">Tarifa</button>
       </nav>
       <div class="sidebar-account-actions">
@@ -90,7 +89,6 @@
         <div class="header-actions" aria-hidden="false">
           <button type="button" id="travel-history-btn">↺ Histórico de viajes</button>
           <button type="button" id="theme-toggle" aria-pressed="false">☼ / ◐</button>
-          <button type="button" id="neural-btn" aria-label="Ver red neural">⬡ Red neural</button>
         </div>
         <button type="button" id="header-new-trip" class="header-new-trip" onclick="document.querySelector('.main-nav-item[data-view=&quot;crear-viaje&quot;]')?.click()">+ Nuevo viaje</button>
       </header>
@@ -211,12 +209,17 @@
             <li><i style="background:#e8003d"></i>Fuera de servicio</li>
           </ul>
         </div>
-        <div id="base-handie-view" hidden aria-label="Mensajería base y handie" data-front-disabled>
-          <div class="crm-dashboard-header"><div><h2 hidden>Base / Handie</h2><p hidden>Mensajes y audios guardados de los conductores.</p></div><div class="base-handie-actions"><button type="button" id="base-handie-notifications">Activar avisos</button><button type="button" id="base-handie-refresh">Actualizar</button></div></div>
-          <div id="base-handie-list" class="base-handie-list" aria-live="polite"></div>
-          <div id="base-handie-windows" class="base-handie-windows" aria-live="polite"></div>
-          <form id="base-handie-form" class="base-handie-form"><input id="base-handie-session" type="hidden"><input id="base-handie-input" maxlength="1000" placeholder="Responder al handie…" autocomplete="off"><button type="submit">Enviar</button></form>
-          <p id="base-handie-status" class="crm-status" role="status"></p>
+        <div id="driver-chat-view" data-open="list" hidden aria-label="Mensajes con los choferes">
+          <section class="driver-chat-side">
+            <input id="driver-chat-search" type="search" placeholder="Buscar chofer o patente" autocomplete="off" aria-label="Buscar chofer o patente">
+            <div id="driver-chat-list"></div>
+          </section>
+          <section class="driver-chat-panel">
+            <header><button type="button" id="driver-chat-back" aria-label="Volver a los choferes">‹</button><div><strong id="driver-chat-name">Elegí un chofer</strong><small id="driver-chat-detail"></small></div><a id="driver-chat-call" hidden>Llamar</a></header>
+            <div id="driver-chat-messages" aria-live="polite"></div>
+            <p id="driver-chat-status" role="status"></p>
+            <form id="driver-chat-form" hidden><input id="driver-chat-input" maxlength="1000" placeholder="Escribile al chofer…" autocomplete="off" aria-label="Mensaje para el chofer"><button type="submit">Enviar</button></form>
+          </section>
         </div>
         <div id="passenger-chat-view" hidden aria-label="Conversaciones de pasajeros">
           <div class="crm-dashboard-header"><div><h2 hidden>Conversaciones de pasajeros</h2><p hidden>Consulta el chat del viaje. Las respuestas desde el CRM quedan pendientes de canal autorizado.</p></div><button type="button" id="passenger-chat-refresh">Actualizar</button></div>
@@ -253,14 +256,6 @@
         </div>
       </div>
 
-  <div id="neural-modal" hidden role="dialog" aria-modal="true">
-    <div id="neural-modal-box">
-      <button type="button" id="neural-close">✕</button>
-      
-      <canvas id="neural-canvas"></canvas>
-    </div>
-  </div>
-
       <div id="chat-workspace" hidden>
         <aside id="chat-history" aria-label="Conversaciones de LIVI IA">
           <div class="chat-history-header"><strong>Conversaciones</strong><span id="mobile-active-chat-name" aria-live="polite">Nueva conversación</span><button type="button" id="chat-history-toggle" aria-expanded="false" aria-label="Abrir conversaciones">⌄</button><div class="chat-history-actions"><button type="button" id="chat-new-button">＋ Nueva</button><button type="button" id="chat-delete-all-button" title="Eliminar todas las conversaciones">Eliminar todo</button></div></div>
@@ -269,14 +264,10 @@
         <div id="chat-panel">
           <section id="message-list" aria-live="polite"></section>
           <footer id="composer">
-            <div class="input-wrapper"><textarea id="message-input" rows="1" placeholder="Escribile a Livi…"></textarea><button type="button" id="voice-btn" aria-label="Transcribir audio" hidden>🎤</button><button type="button" id="livi-composer-button" aria-label="Abrir Livi" title="Abrir Livi"><img src="images/livi_reposo.svg" alt="Livi"></button><button type="button" id="message-submit">Enviar</button></div>
+            <div class="input-wrapper"><textarea id="message-input" rows="1" placeholder="Escribile a Livi…"></textarea><button type="button" id="livi-composer-button" aria-label="Llamar a Livi" title="Hablar con Livi"><img src="images/livi_reposo.svg" alt="Livi"></button><button type="button" id="message-submit">Enviar</button></div>
           </footer>
         </div>
       </div>
-      <div id="livi-floating-panel" class="livi-floating-panel" aria-label="Livi IA" hidden>
-      <button id="livi-floating-button" class="livi-fab-brand" type="button" aria-label="Hablar con Livi" title="Hablar con Livi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg></button>
-      <span id="livi-floating-state">Livi lista</span>
-    </div>
   </main>
   </div>
   <div id="vehicle-photo-modal" hidden role="dialog" aria-modal="true" aria-label="Foto del vehículo">
@@ -447,6 +438,7 @@
         <section class="lv-set-view" data-set-view="sound" data-set-title="Sonidos y Livi" hidden>
           <p class="lv-set-group">Sonidos</p>
           <label class="lv-set-card lv-set-toggle" for="settings-tap-sound"><span><strong>Sonido al tocar los botones</strong><small>Un toque suave en cada botón</small></span><input type="checkbox" id="settings-tap-sound" class="lv-switch" checked></label>
+          <label class="lv-set-card lv-set-toggle" for="settings-message-voice"><span><strong>Leer en voz alta los mensajes</strong><small>Dice qué chofer escribió y qué puso</small></span><input type="checkbox" id="settings-message-voice" class="lv-switch" checked></label>
           <p class="lv-set-group">Velocidad de voz de Livi</p>
           <div class="lv-set-seg" data-seg-for="livi-voice-speed"><button type="button" data-value="1">Normal</button><button type="button" data-value="1.15">1,15x</button><button type="button" data-value="1.2">1,20x</button></div>
           <select id="livi-voice-speed" class="lv-set-native" aria-hidden="true" tabindex="-1"><option value="1">1x</option><option value="1.15">1,15x</option><option value="1.2">1,20x</option></select>
@@ -473,7 +465,8 @@
 <script src="js/livre-sound.js?v=2" data-base="sounds/"></script>
 <script src="js/livre-scene.js?v=2"></script>
 <script src="js/motion.js?v=2"></script>
-<script src="js/app.js?v=dashboard-release-20261231-ui1"></script>
+<script src="js/app.js?v=dashboard-release-20261231-msg1"></script>
+<script src="js/messages.js?v=1"></script>
   <script src="js/boot.js?v=boot-20261208-01"></script>
 <style>
 .livi-intro-emoji{font-size:72px;line-height:1;animation:liviBlink 4.5s infinite}
@@ -524,6 +517,6 @@
   </div>
 </div>
 <script src="js/intro.js?v=20261212-5min"></script>
-  <script src="js/tour.js?v=tour-20261212-02"></script>
+  <script src="js/tour.js?v=tour-20261231-01"></script>
 </body>
 </html>

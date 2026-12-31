@@ -25,12 +25,6 @@ test('Historial y cierres queda unificado dentro de Histórico de viajes', () =>
   assert.match(app, /commission_rule/);
 });
 
-test('CRM muestra el canal Base / Handie en una sección propia', () => {
-  assert.match(index, /data-view="handie"/);
-  assert.match(index, /id="base-handie-view"/);
-  assert.match(app, /mobility\/base\/messages/);
-});
-
 test('driver endpoint exposes every local driver-vehicle link', () => {
   assert.match(cloudRouter, /ARRAY_AGG\(DISTINCT vehicle_label/);
   assert.match(cloudRouter, /"vehicles": vehicles/);
