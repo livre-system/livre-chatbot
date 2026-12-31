@@ -34,12 +34,13 @@
   <link rel="stylesheet" href="css/style.css?v=dashboard-release-20261231-95">
   <link rel="stylesheet" href="css/branding.css?v=dashboard-release-20261230-demo1">
   <link rel="stylesheet" href="css/livi-ia.css?v=livi-ia-4">
-  <link rel="stylesheet" href="css/ui-refresh.css?v=ui-20261231-1">
+  <link rel="stylesheet" href="css/ui-refresh.css?v=ui-20261231-3d1">
   <link rel="stylesheet" href="css/lv-settings.css?v=2">
 </head>
 <body>
 
   <div id="lock-screen" hidden>
+    <div id="lock3d" class="scene-backdrop" aria-hidden="true"></div>
     <div id="lock-box"></div>
   </div>
 
@@ -179,6 +180,7 @@
           <div class="travel-distribution"><div class="distribution-heading"><strong>Distribución total de viajes</strong><small id="travel-management-sync">Última actualización: —</small></div><div class="distribution-charts"><div class="distribution-chart"><strong>Últimas 24 hs: cantidad por hora</strong><div id="travel-distribution-hourly" class="chart-grid"><span>Sin datos de distribución</span></div></div><div class="distribution-chart"><strong>Últimos 15 días: cantidad por día</strong><div id="travel-distribution-daily" class="chart-grid"><span>Sin datos de distribución</span></div></div></div></div>
         </div>
         <div id="operational-view" hidden aria-label="Resumen operacional">
+          <div id="ops-hero" class="ops-hero"><div id="ops3d" class="scene-backdrop" aria-hidden="true"></div><div class="ops-hero-copy"><strong id="ops-hero-title">Operaciones</strong><span id="ops-hero-line">Bahía Blanca</span></div></div>
           <div id="operational-kpis" class="operational-kpis"></div>
           <section class="operational-section operational-drivers-section">
             <div class="operational-section-header">
@@ -468,7 +470,9 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script src="js/livre-sound.js?v=2" data-base="sounds/"></script>
-<script src="js/app.js?v=dashboard-release-20261231-voz2"></script>
+<script src="js/livre-scene.js?v=1"></script>
+<script src="js/motion.js?v=1"></script>
+<script src="js/app.js?v=dashboard-release-20261231-3d1"></script>
   <script src="js/boot.js?v=boot-20261208-01"></script>
 <style>
 .livi-intro-emoji{font-size:72px;line-height:1;animation:liviBlink 4.5s infinite}

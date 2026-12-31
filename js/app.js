@@ -423,9 +423,11 @@ function renderOperationalDashboard(snapshot) {
     ['Viajes cancelados', cancelledTrips, '', 'Viajes cancelados'],
     ['Pedidos', `<span class="kpi-pair">${WA_ICON_SVG}<b>${whatsappRequests ?? 0}</b><i>·</i>${ADMIN_ICON_SVG}<b>${crmRequests ?? 0}</b><i>·</i>${STREET_ICON_SVG}<b>${activity.street?.trips ?? 0}</b></span>`, '', 'WhatsApp · Dashboard · Calle'],
   ];
-  document.getElementById('operational-kpis').innerHTML = kpis.map(([label, amount, modifier, note]) =>
+  const kpiHtml = kpis.map(([label, amount, modifier, note]) =>
     `<article class="operational-kpi ${modifier}"><span>${crmEscape(label)}</span><strong>${typeof amount === 'string' && amount.startsWith('<span class="kpi-pair"') ? amount : crmEscape(amount)}</strong><small>${crmEscape(note)}</small></article>`
   ).join('');
+  window.LivreMotion ? LivreMotion.kpis(document.getElementById('operational-kpis'), kpiHtml) : (document.getElementById('operational-kpis').innerHTML = kpiHtml);
+  window.LivreMotion?.hero(items.filter(i => operationalFilterMatches(i, 'DISPONIBLE')).length, kpis[0][1]);
   const TABLE_LIMIT = 50;
   const shown = filtered.slice(0, TABLE_LIMIT);
   const rows = shown.map(item => {
