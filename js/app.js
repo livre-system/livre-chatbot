@@ -3288,6 +3288,20 @@ async function toggleLiveLiviCall() {
   button.classList.add('is-connecting');
   button.setAttribute('aria-label', 'Conectando con Livi');
   try {
+    const liviOptions = {
+      clientTools: liviDashboardClientTools(),
+      dynamicVariables: { livi_voice_speed: currentLiviSpeed() },
+      onConnect: () => { button.classList.remove('is-connecting'); button.classList.add('is-active'); button.setAttribute('aria-label', 'Finalizar llamada con Livi'); },
+      onDisconnect: details => { console.info('Livi call disconnected', details); liveLiviConversation = null; button.classList.remove('is-active', 'is-connecting'); button.setAttribute('aria-label', 'Llamar a Livi'); if (details?.reason === 'silencio') { setSyncStatus('ok', 'Livi cortó la llamada porque no hablaba nadie.'); return; } const reason = details?.reason ? `${details.reason}${details.message ? ': ' + details.message : ''}` : 'sin motivo informado'; setSyncStatus('error', `La llamada con Livi se cortó (${reason}).`); },
+      onError: error => { console.error('Livi call error:', error); button.classList.remove('is-active', 'is-connecting'); setSyncStatus('error', `Error en la llamada con Livi: ${error?.message || error}`); },
+    };
+    // Primero la voz de OpenAI; si está apagada o falla, la de ElevenLabs.
+    const { tryLive } = await import('./livi-live.js?v=1');
+    const live = await tryLive({
+      url: HASH_CLOUD_URL + '/chat/voice-live', headers: { Authorization: 'Bearer ' + getToken() },
+      body: { speed: currentLiviSpeed() }, idleCloseMs: 180000, ...liviOptions,
+    });
+    if (live) { liveLiviConversation = live; return; }
     const tokenResponse = await fetch(HASH_CLOUD_URL + '/chat/voice-token', { headers: { Authorization: 'Bearer ' + getToken() } });
     const token = await tokenResponse.json();
     if (!tokenResponse.ok || !token.signed_url) throw new Error(token.detail || `No se pudo iniciar la llamada (${tokenResponse.status})`);
@@ -3296,13 +3310,6 @@ async function toggleLiveLiviCall() {
     const liviConnection = token.conversation_token
       ? { conversationToken: token.conversation_token, connectionType: 'webrtc' }
       : { signedUrl: token.signed_url, connectionType: 'websocket' };
-    const liviOptions = {
-      clientTools: liviDashboardClientTools(),
-      dynamicVariables: { livi_voice_speed: currentLiviSpeed() },
-      onConnect: () => { button.classList.remove('is-connecting'); button.classList.add('is-active'); button.setAttribute('aria-label', 'Finalizar llamada con Livi'); },
-      onDisconnect: details => { console.info('Livi call disconnected', details); liveLiviConversation = null; button.classList.remove('is-active', 'is-connecting'); button.setAttribute('aria-label', 'Llamar a Livi'); const reason = details?.reason ? `${details.reason}${details.message ? ': ' + details.message : ''}` : 'sin motivo informado'; setSyncStatus('error', `La llamada con Livi se cortó (${reason}).`); },
-      onError: error => { console.error('Livi call error:', error); button.classList.remove('is-active', 'is-connecting'); setSyncStatus('error', `Error en la llamada con Livi: ${error?.message || error}`); },
-    };
     let session;
     try { session = await Conversation.startSession({ ...liviConnection, ...liviOptions }); }
     catch (error) {
