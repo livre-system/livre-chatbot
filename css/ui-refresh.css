@@ -291,3 +291,41 @@ html body .operational-kpi:hover { transform: translateY(-2px); border-color: rg
   #review-view td { display: flex !important; justify-content: space-between; gap: 14px; width: auto !important; min-width: 0 !important; max-width: none !important; padding: 7px 0 !important; border: 0 !important; white-space: normal; overflow-wrap: anywhere; text-align: right; }
   #review-view td[colspan] { display: block !important; text-align: left; }
 }
+
+/* Escena 3D: lienzo o video de respaldo */
+html body .livre-3d-video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Equipos sin aceleración gráfica: sin desenfoques ni sombras animadas, que son lo que más traba */
+html.livre-lite body *, html.livre-lite body *::before, html.livre-lite body *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+.scene-backdrop { position: absolute; inset: 0; z-index: 0; overflow: hidden; opacity: 0; transition: opacity 1s ease; pointer-events: none; }
+.scene-backdrop.is-ready { opacity: 1; }
+.scene-backdrop canvas { display: block; width: 100% !important; height: 100% !important; }
+
+/* Ingreso: la ciudad de fondo; al entrar, la cámara se mete en ella */
+html body #lock-screen { background: radial-gradient(80% 60% at 50% 30%, #3a0c1b, #0a0b0d 75%) !important; transition: opacity .6s ease, transform .8s var(--ui-ease), display .8s allow-discrete !important; }
+html body #lock-screen[hidden] { opacity: 0; transform: scale(1.25); pointer-events: none; }
+html body #lock-box { position: relative; z-index: 1; margin: 0 18px; background: rgba(14, 15, 19, .74) !important; border: 1px solid rgba(255, 255, 255, .1) !important; border-radius: 26px !important; -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 40px 90px rgba(0, 0, 0, .55) !important; animation: uiCardIn .9s var(--ui-ease) both; }
+html.livre-lite body #lock-box { background: rgba(14, 15, 19, .93) !important; }
+html body #lock-box input { background: rgba(255, 255, 255, .07) !important; border-color: rgba(255, 255, 255, .14) !important; color: #f2f3f5 !important; }
+@keyframes uiCardIn { from { opacity: 0; transform: perspective(1000px) translateY(70px) rotateX(-40deg) } to { opacity: 1; transform: perspective(1000px) } }
+
+/* Operaciones: franja viva */
+html body .ops-hero { position: relative; grid-column: 1 / -1; height: 168px; overflow: hidden; border-radius: 22px; background: linear-gradient(#0c0d10, #2a0d18); color: #fff; }
+html body .ops-hero-copy { position: relative; z-index: 1; display: grid; align-content: center; gap: 6px; height: 100%; padding: 0 28px; background: linear-gradient(90deg, rgba(10, 11, 13, .82), rgba(10, 11, 13, 0) 62%); }
+html body .ops-hero-copy strong { font-family: var(--display); font-variation-settings: "wdth" 115; font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+html body .ops-hero-copy span { font-size: 15px; color: #d3d6dc; }
+@media (max-width: 760px) { html body .ops-hero { height: 128px; margin-bottom: 8px; } html body .ops-hero-copy { padding: 0 18px; } html body .ops-hero-copy strong { font-size: 25px; } html body .ops-hero-copy span { font-size: 13px; max-width: 60%; } }
+
+/* Profundidad: tarjetas que se inclinan y pantallas que entran con perspectiva */
+html body .operational-kpi { transition: transform .25s ease-out, border-color .2s, box-shadow .25s; }
+html body .operational-kpi:hover { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px) !important; box-shadow: 0 22px 44px rgba(0, 0, 0, .28) !important; }
+@keyframes uiViewIn { from { opacity: 0; transform: perspective(1400px) translateY(26px) rotateX(-5deg) } to { opacity: 1; transform: none } }
+html body #main > .panel-view:not([hidden]) { animation: uiViewIn .5s var(--ui-ease) backwards; transform-origin: top; }
+
+/* En el celular la tarjeta va abajo y el auto arriba; en la compu, la tarjeta al costado */
+@media (max-width: 760px) and (min-height: 600px) {
+  html body #lock-screen { align-items: flex-end !important; padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+  html body #lock3d { bottom: 34%; }
+  html body #lock3d::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 60%, #0c0a0d); }
+}
+@media (min-width: 1000px) { html body #lock-screen { justify-content: flex-end !important; padding-right: 11vw; } html body #lock-box { margin: 0; } }

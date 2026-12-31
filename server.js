@@ -1,6 +1,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
+const zlib = require('node:zlib');
 
 const root = __dirname;
 const port = Number(process.env.PORT || 8080);
@@ -11,6 +12,8 @@ const mime = {
   '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
   '.mp3': 'audio/mpeg',
+  '.mp4': 'video/mp4',
+  '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
 };
@@ -73,6 +76,25 @@ const server = http.createServer((req, res) => {
       headers['Cache-Control'] = 'no-cache, no-store, must-revalidate';
       headers['Pragma'] = 'no-cache';
       headers['Expires'] = '0';
+    }
+    // Librería y videos 3D: la carpeta lleva la versión, quedan guardados en el navegador.
+    if (path.relative(root, file).startsWith(path.join('js', 'vendor') + path.sep)) {
+      headers['Cache-Control'] = 'public, max-age=31536000, immutable';
+      delete headers.Pragma;
+      delete headers.Expires;
+      if (ext === '.js' && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
+        res.writeHead(200, { ...headers, 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' });
+        if (req.method === 'HEAD') return res.end();
+        return fs.createReadStream(file).pipe(zlib.createGzip()).pipe(res);
+      }
+      // Safari pide los videos por partes.
+      const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
+      if (range && Number(range[1]) < stats.size) {
+        const start = Number(range[1]), end = Math.min(range[2] ? Number(range[2]) : stats.size - 1, stats.size - 1);
+        res.writeHead(206, { ...headers, 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${start}-${end}/${stats.size}`, 'Content-Length': Math.max(0, end - start + 1) });
+        if (req.method === 'HEAD') return res.end();
+        return fs.createReadStream(file, { start, end }).pipe(res);
+      }
     }
     res.writeHead(200, headers);
     if (req.method === 'HEAD') return res.end();
