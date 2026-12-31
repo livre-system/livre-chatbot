@@ -1188,7 +1188,7 @@ function renderTravelManagement(data, summary) {
     if (p.status === 'cancelled') p.state = 'CANCELLED';
     const state = pick(p, ['state', 'status', 'travelStatus']);
     const driver = firstNameOnly(p.driverFirstName || p.driverName || p.driver || p.tracking_driver_name) || (p.assigned_driver_user_id ? `ID ${p.assigned_driver_user_id}` : '—');
-    const passenger = p.passengerFirstName || firstNameOnly(p.passengerName || p.passenger) || '—';
+    const passenger = p.passengerFirstName || firstNameOnly(p.passengerName || p.passenger) || p.whatsapp_user || '—';
     const isStreet = p.source === 'street';
     const streetFare = isStreet && p.status === 'completed' && p.original_fare != null ? ` · ${formatHistoryAmount(p.original_fare)}` : '';
     const destinationText = isStreet ? streetTripDestination(p) + streetFare : (shortAddressText(p.destination || p.to) || '—');
@@ -2100,7 +2100,7 @@ function quoteOptionDistance(option) {
   return option?.distance ?? option?.distance_km ?? option?.routeDistance ?? null;
 }
 
-function renderTravelQuotes(options) {
+function renderTravelQuotes(options, totalKm = null) {
   const quoteBox = document.getElementById('travel-quote');
   const available = (options || []).filter(option => {
     const id = quoteOptionId(option);
@@ -2120,7 +2120,9 @@ function renderTravelQuotes(options) {
     };
   });
   travelQuoteOptions = displayOptions.map(item => item.option);
-  quoteBox.innerHTML = displayOptions.map(item => `<label class="travel-quote-option"><input type="radio" name="travel-service" value="${crmEscape(quoteOptionId(item.option))}"${item.selected}><span><strong>${item.icon} ${item.label}</strong><small>${item.id === '2' ? 'Cobro gestionado desde CRM' : 'Pago en efectivo'}</small><small>${crmEscape(item.option.duration || 'Tiempo no informado')} · ${crmEscape(quoteOptionDistance(item.option) != null ? `${quoteOptionDistance(item.option)} km` : 'Distancia no informada')}</small><small>Créditos dentro de la app</small></span><b>$ ${quoteOptionFare(item.option).toLocaleString('es-AR')}</b></label>`).join('');
+  const distance = Number(displayOptions.map(item => quoteOptionDistance(item.option)).find(value => value != null) ?? totalKm);
+  const km = distance > 0 ? `${distance.toLocaleString('es-AR', { maximumFractionDigits: 1 })} km` : '';
+  quoteBox.innerHTML = displayOptions.map(item => `<label class="travel-quote-option"><input type="radio" name="travel-service" value="${crmEscape(quoteOptionId(item.option))}"${item.selected}><span><strong>${item.icon} ${item.label}</strong><small>${item.id === '2' ? 'Cobro gestionado desde CRM' : 'Pago en efectivo'}</small>${[item.option.duration, km].some(Boolean) ? `<small>${crmEscape([item.option.duration, km].filter(Boolean).join(' · '))}</small>` : ''}</span><b>$ ${quoteOptionFare(item.option).toLocaleString('es-AR')}</b></label>`).join('');
   quoteBox.hidden = !available.length;
   return available;
 }
@@ -2244,7 +2246,7 @@ async function createTravelFromForm(event) {
           destination: travelMapPoint(travelLocations.destination),
         };
       }
-      renderTravelQuotes(options);
+      renderTravelQuotes(options, data.distance_km);
       renderTravelMapFromQuote(travelQuoteOptions[0]);
       status.textContent = options.length ? 'Elegí Livre Express o Livre Ahorro y confirmá el viaje.' : result;
       submit.textContent = 'Confirmar y crear viaje';
@@ -3748,14 +3750,14 @@ async function loadTravelHistory() {
     driver.innerHTML = '<option value="">Todos los choferes</option>' + (result.drivers || []).map(item => `<option value="${crmEscape(item.id)}">${crmEscape(item.name)}</option>`).join('');
     driver.value = selected;
     const items = (result.items || []).map(item => item.source !== 'street' ? item : {
-      ...item, whatsapp_user: 'Pasajero de la calle', service_type_name: `${item.service_type_name || 'Express'} · Calle`, destino: streetTripDestination(item),
+      ...item, passengerFirstName: 'Pasajero de la calle', service_type_name: `${item.service_type_name || 'Express'} · Calle`, destino: streetTripDestination(item),
     });
     renderTravelHistory(items, result.summary, result.commission_rule);
     status.textContent = `Histórico actualizado · ${result.total || result.items?.length || 0} viajes`;
   } catch (error) { status.textContent = 'No se pudo cargar el histórico desde Livre Cloud.'; console.error(error); }
 }
 const TRAVEL_HISTORY_COLUMNS = [
-  ['id', 'ID viaje'], ['created_at', 'Fecha'], ['whatsapp_user', 'Pasajero'],
+  ['id', 'ID viaje'], ['created_at', 'Fecha'], ['passengerFirstName', 'Pasajero'],
   ['driverFirstName', 'Chofer'], ['tracking_plate', 'Patente'],
   ['tracking_vehicle_model', 'Vehículo'], ['service_type_name', 'Servicio'],
   ['origen', 'Origen'], ['destino', 'Destino'], ['status', 'Estado'],
@@ -3770,6 +3772,7 @@ function formatHistoryValue(value, key) {
   if (key === 'gross_amount' || key === 'driver_amount' || key === 'commission_amount') return formatHistoryAmount(value);
   if (key === 'commission_percentage') return `${value}%`;
   if (key === 'payment_method') return ({ cash: 'Efectivo', visa: 'Tarjeta Visa', master: 'Tarjeta Mastercard', amex: 'Tarjeta American Express', account_money: 'Mercado Pago' }[String(value)] || String(value));
+  if (key === 'status') return tripStatusLabel(String(value));
   if (key === 'payment_status') return ({ paid: 'Pagado', approved: 'Aprobado', pay_on_trip: 'Pago en el viaje', pending: 'Pendiente', rejected: 'Rechazado' }[String(value)] || String(value));
   if (key === 'created_at' || key === 'updated_at' || key === 'paid_at') {
     const date = new Date(value);
@@ -3916,7 +3919,7 @@ function renderHandieWindow(sessionId, rows) {
     const mine = item.sender_role === 'base';
     const speaker = item.sender_role === 'assistant' ? 'Livi' : mine ? 'Base' : crmEscape(driver);
     const audio = typeof item.media_data === 'string' && item.media_data.startsWith('data:audio/') ? `<audio controls preload="metadata" src="${item.media_data}"></audio>` : crmEscape(item.body || 'Audio del handie');
-    return `<article class="base-driver-message ${mine ? 'is-base' : item.sender_role === 'assistant' ? 'is-livi' : 'is-driver'}"><small>${speaker} · ${crmEscape(item.created_at || '')}</small><p>${audio}</p></article>`;
+    return `<article class="base-driver-message ${mine ? 'is-base' : item.sender_role === 'assistant' ? 'is-livi' : 'is-driver'}"><small>${speaker} · ${crmEscape(chatTimeLabel(item.created_at))}</small><p>${audio}</p></article>`;
   }).join('');
   root.querySelectorAll('.base-driver-window').forEach(node => { if (node.dataset.sessionId !== sessionId) node.remove(); });
   root.insertAdjacentHTML('beforeend', `<section class="base-driver-window" data-session-id="${crmEscape(sessionId)}"><header><strong>${crmEscape(driver)}</strong><button type="button" class="base-driver-window-close" aria-label="Cerrar ventana">×</button></header><div class="base-driver-transcript">${transcript || '<p class="empty-state">Todavía no hay mensajes.</p>'}</div></section>`);
@@ -3984,13 +3987,18 @@ function showPassengerChat() {
   document.querySelector('.crm-toolbar').hidden = true;
   loadPassengerChat();
 }
+const TRIP_STATUS_LABELS = { pending: 'Esperando el pago', searching: 'Buscando chofer', scheduled: 'Programado', assigned: 'Chofer asignado', arriving: 'Chofer afuera', in_progress: 'En viaje', completed: 'Finalizado', cancelled: 'Cancelado', lost: 'Perdido', conflict: 'En conflicto' };
+function tripStatusLabel(status) { return TRIP_STATUS_LABELS[status] || status || ''; }
+function chatTimeLabel(value) {
+  return value ? formatArgentinaDate(value, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) : '';
+}
 const PASSENGER_CHAT_PAGE_SIZE = 10;
 let passengerChatGroups = [];
 let passengerChatPage = 1;
 let passengerChatQuery = '';
 function passengerChatMatches(rows, query) {
   if (!query) return true;
-  const haystack = rows.map(item => [item.passenger_key, item.trip_id, item.trip_status, item.origen, item.destino, item.body, item.driver_name].join(' ')).join(' ').toLowerCase();
+  const haystack = rows.map(item => [item.passenger_key, item.passenger_name, item.trip_id, tripStatusLabel(item.trip_status), item.origen, item.destino, item.body, item.driver_name].join(' ')).join(' ').toLowerCase();
   return query.split(/\s+/).every(term => haystack.includes(term));
 }
 function renderPassengerChatPage() {
@@ -4004,9 +4012,9 @@ function renderPassengerChatPage() {
   const visible = filtered.slice(from, from + PASSENGER_CHAT_PAGE_SIZE);
   list.innerHTML = visible.map(rows => {
     const first = rows[rows.length - 1];
-    const passenger = first.passenger_key || 'Pasajero sin teléfono';
-    const messages = rows.slice().reverse().map(item => `<article class="passenger-chat-message ${item.sender_role === 'passenger' ? 'is-passenger' : 'is-other'}"><small>${crmEscape(item.sender_role === 'passenger' ? passenger : (firstNameOnly(item.driver_name) || item.sender_role))} · ${crmEscape(item.created_at || '')}</small><p>${crmEscape(item.body || 'Audio sin transcripción')}</p></article>`).join('');
-    return `<section class="passenger-chat-card"><header><div><strong>Viaje #${crmEscape(String(first.trip_id))}</strong><small>${crmEscape(passenger)} · ${crmEscape(first.trip_status || '')}</small></div><span>${crmEscape(first.origen || '—')} → ${crmEscape(first.destino || '—')}</span></header><div class="passenger-chat-transcript">${messages}</div></section>`;
+    const passenger = first.passengerFirstName || first.passenger_key || 'Pasajero sin teléfono';
+    const messages = rows.slice().reverse().map(item => `<article class="passenger-chat-message ${item.sender_role === 'passenger' ? 'is-passenger' : 'is-other'}"><small>${crmEscape(item.sender_role === 'passenger' ? passenger : (firstNameOnly(item.driver_name) || item.sender_role))} · ${crmEscape(chatTimeLabel(item.created_at))}</small><p>${crmEscape(item.body || 'Audio sin transcripción')}</p></article>`).join('');
+    return `<section class="passenger-chat-card"><header><div><strong>Viaje #${crmEscape(String(first.trip_id))}</strong><small>${crmEscape(passenger)} · ${crmEscape(tripStatusLabel(first.trip_status))}</small></div><span>${crmEscape(first.origen || '—')} → ${crmEscape(first.destino || '—')}</span></header><div class="passenger-chat-transcript">${messages}</div></section>`;
   }).join('') || '<p class="empty-state">No hay conversaciones de pasajeros.</p>';
   pager.innerHTML = filtered.length > PASSENGER_CHAT_PAGE_SIZE
     ? `<button type="button" id="passenger-chat-prev" ${passengerChatPage <= 1 ? 'disabled' : ''}>Anterior</button><span>Página ${passengerChatPage} de ${pages}</span><button type="button" id="passenger-chat-next" ${passengerChatPage >= pages ? 'disabled' : ''}>Siguiente</button>`
