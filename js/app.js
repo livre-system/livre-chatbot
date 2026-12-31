@@ -162,7 +162,7 @@ function crmValue(value, key = '') {
 function formatArgentinaDate(value, options = {}) {
   const date = value instanceof Date ? value : new Date(value);
   if (Number.isNaN(date.getTime())) return String(value ?? '—');
-  return date.toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', ...options });
+  return date.toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', hourCycle: 'h23', ...options });
 }
 
 function formatArgentinaTime(value = new Date()) {
@@ -2255,9 +2255,9 @@ async function createTravelFromForm(event) {
 
     createdTravelTrackingToken = data.tracking_token || null;
     status.textContent = result || 'Viaje creado correctamente.';
-    const tripCreated = /(Viaje (pedido|registrado|ya registrado|creado correctamente)|Pedido recibido)/i.test(result);
+    const tripCreated = /(Viaje (pedido|programado|registrado|ya registrado|creado correctamente)|Pedido recibido)/i.test(result);
     cancelButton.hidden = !tripCreated;
-    form.reset();
+    form.reset(); toggleTravelSchedule();
     quoteBox.hidden = true;
     quoteBox.textContent = '';
     submit.textContent = 'Cotizar viaje';
@@ -3990,7 +3990,7 @@ function showPassengerChat() {
 const TRIP_STATUS_LABELS = { pending: 'Esperando el pago', searching: 'Buscando chofer', scheduled: 'Programado', assigned: 'Chofer asignado', arriving: 'Chofer afuera', in_progress: 'En viaje', completed: 'Finalizado', cancelled: 'Cancelado', lost: 'Perdido', conflict: 'En conflicto' };
 function tripStatusLabel(status) { return TRIP_STATUS_LABELS[status] || status || ''; }
 function chatTimeLabel(value) {
-  return value ? formatArgentinaDate(value, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) : '';
+  return value ? formatArgentinaDate(value, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
 }
 const PASSENGER_CHAT_PAGE_SIZE = 10;
 let passengerChatGroups = [];
