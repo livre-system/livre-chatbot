@@ -468,3 +468,4 @@ html body #composer #livi-composer-button.is-connecting { opacity: .5; }
   #driver-popups { right: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .driver-popup { animation: none; } }
+html body #driver-chat-view .empty-state { margin: auto; padding: 0; border: 0; background: none !important; color: var(--u-faint) !important; font: 500 15px/1.4 var(--u-font); text-align: center; }
