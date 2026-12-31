@@ -3191,7 +3191,7 @@ async function toggleLiveLiviCall() {
       onError: error => { console.error('Livi call error:', error); paintLiviCall(); setSyncStatus('error', `Error en la llamada con Livi: ${error?.message || error}`); },
     };
     // Primero la voz de OpenAI; si está apagada o falla, la de ElevenLabs.
-    const { tryLive } = await import('./livi-live.js?v=1');
+    const { tryLive } = await import('./livi-live.js?v=2');
     const live = await tryLive({
       url: HASH_CLOUD_URL + '/chat/voice-live', headers: { Authorization: 'Bearer ' + getToken() },
       body: { speed: currentLiviSpeed() }, idleCloseMs: 180000, ...liviOptions,
