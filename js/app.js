@@ -257,7 +257,7 @@ function renderCrmTable(data) {
       ...(item.passenger_id !== undefined ? { passengerId: item.passenger_id } : {}),
       ...(item.driver_id !== undefined ? { driverId: item.driver_id } : {}),
     };
-    return `<tr><td data-label="ID">${crmEscape(item.id ?? item.id, 'id')}</td>${columns.map(key => `<td data-label="${crmEscape(crmFieldLabel(key))}" title="${crmEscape(payload[key], key)}">${renderCrmCell(payload[key], key)}</td>`).join('')}${resource === 'passengers' ? `<td data-label="Acciones"><button type="button" class="vehicle-action" data-client-edit="${crmEscape(item.id)}" aria-label="Editar cliente" title="Editar cliente">✏️</button></td>` : ''}</tr>`;
+    return `<tr><td data-label="ID">${crmEscape(item.id ?? item.id, 'id')}</td>${columns.map(key => `<td data-label="${crmEscape(crmFieldLabel(key))}" title="${crmEscape(payload[key], key)}">${renderCrmCell(payload[key], key)}</td>`).join('')}${resource === 'passengers' ? `<td data-label="Acciones"><button type="button" class="vehicle-action" data-client-edit="${crmEscape(item.id)}" aria-label="Editar cliente" title="Editar cliente"><i class="ic ic-edit"></i></button></td>` : ''}</tr>`;
   });
   const total = Number(data.total) || 0;
   const size = Number(data.size) || crmPageSize;
@@ -499,8 +499,7 @@ function passengerVehicleIcon(item = {}) {
     'FUERA DE SERVICIO': '#e8003d',
     'GPS PERDIDO': '#5b6470',
   }[state] || '#8f98a3';
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#101820" stroke="#fff" stroke-width="2.5"/><g transform="translate(22,22)"><path d="M0,-12 L-7,4 L-5,4 L-5,8 L5,8 L5,4 L7,4 Z" fill="#fff" opacity=".95"/><rect x="-7" y="-13" width="14" height="5" rx="2" fill="${color}"/><rect x="-5" y="4" width="4" height="3" rx="1" fill="#555"/><rect x="1" y="4" width="4" height="3" rx="1" fill="#555"/><rect x="-6" y="-10" width="5" height="3" rx="1" fill="#101820" opacity=".6"/><rect x="1" y="-10" width="5" height="3" rx="1" fill="#101820" opacity=".6"/></g></svg>`;
-  return L.divIcon({ className: 'operational-vehicle-marker', html: svg, iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -22] });
+  return L.divIcon({ className: 'operational-vehicle-marker', html: LivreScene.mapCar({ color: item.vehicle?.color, ring: color }), iconSize: [56, 56], iconAnchor: [28, 28], popupAnchor: [0, -24] });
 }
 
   if (options.fit && spreadPoints.length) {
@@ -664,7 +663,7 @@ function renderDriverManagement(data) {
     const models = details.map(vehicle => vehicle.model).filter(Boolean).join(', ') || p.vehicleModel || p.vehicleType || '—';
     const plates = details.map(vehicle => vehicle.plate).filter(Boolean).join(', ') || (Array.isArray(item.vehicles) && item.vehicles.length ? item.vehicles.join(', ') : (item.vehicle?.plate || '—'));
     const driverImage = crmPhotoUrl(p.driverImage || p.driver_image || p.photo || p.image || p.images);
-    return `<tr><td data-label="Nombre">${crmEscape(name)}</td><td data-label="Vehículo"><strong>${crmEscape(models)}</strong></td><td data-label="Dominio">${crmEscape(plates)}</td><td data-label="Teléfono"><span class="driver-phone"><b>🇦🇷</b>${crmEscape(phone)}</span></td><td data-label="Email">${crmEscape(email)}</td><td data-label="Acciones"><button type="button" class="driver-action driver-photo-action" data-driver-photo="${crmEscape(driverImage || '')}" aria-label="Ver foto del chofer" title="Ver foto del chofer" ${driverImage ? '' : 'disabled'}>◉</button><button type="button" class="driver-action" data-driver-edit="${crmEscape(id)}" aria-label="Editar chofer" title="Editar chofer">✏️</button><button type="button" class="driver-action driver-action-danger" data-driver-delete="${crmEscape(id)}" aria-label="Eliminar chofer" title="Eliminar chofer">🗑️</button></td><td data-label="Código">${crmEscape(id)}</td></tr>`;
+    return `<tr><td data-label="Nombre">${personCell(name)}</td><td data-label="Vehículo"><strong>${crmEscape(models)}</strong></td><td data-label="Dominio">${crmEscape(plates)}</td><td data-label="Teléfono"><span class="driver-phone">${crmEscape(phone)}</span></td><td data-label="Email">${crmEscape(email)}</td><td data-label="Acciones"><button type="button" class="driver-action driver-photo-action" data-driver-photo="${crmEscape(driverImage || '')}" aria-label="Ver foto del chofer" title="Ver foto del chofer" ${driverImage ? '' : 'disabled'}><i class="ic ic-photo"></i></button><button type="button" class="driver-action" data-driver-edit="${crmEscape(id)}" aria-label="Editar chofer" title="Editar chofer"><i class="ic ic-edit"></i></button><button type="button" class="driver-action driver-action-danger" data-driver-delete="${crmEscape(id)}" aria-label="Eliminar chofer" title="Eliminar chofer"><i class="ic ic-trash"></i></button></td><td data-label="Código">${crmEscape(id)}</td></tr>`;
   }).join('');
   const size = Number(data.size) || crmPageSize;
   const page = Number(data.page) || Math.floor(crmOffset / size) + 1;
@@ -782,7 +781,7 @@ function renderVehicleManagement(data) {
     const card = { ...raw, domain: raw.domain || p.domain || item.plate, mark: raw.mark || p.brand || item.brand, model: raw.model || p.model || item.model };
     const owner = item.owner_name || p.ownerTitularDescription || p.ownerName || p.owner || p.proprietor ||
       p.vehicleOwner?.name || p.vehicleOwner?.fullName || p.vehicleOwner?.description || (p.ownerId ? `Propietario ${p.ownerId}` : '—');
-    return `<tr><td data-label="Código">${crmEscape(item.id)}</td><td data-label="Dominio"><span class="vehicle-domain-cell">${photo && /^https?:\/\//i.test(photo) ? `<img src="${crmEscape(photo)}" alt="Vehículo" loading="lazy">` : '<span class="vehicle-image-empty">—</span>'}${crmEscape(card.domain || p.domain || p.plate || p.licensePlate || '—')}</span></td><td data-label="Marca">${crmEscape(card.mark || p.brand || p.make || '—')}</td><td data-label="Modelo">${crmEscape(card.model || p.model || '—')}</td><td data-label="Tipo">${crmEscape(card.transportType?.name || card.typeTraslated || p.type || p.vehicleType || 'Livre Taxi')}</td><td data-label="Propietario" class="vehicle-owner">${crmEscape(owner)}</td><td data-label="Acciones"><button type="button" class="vehicle-action" data-vehicle-detail="${crmEscape(item.id)}" aria-label="Ver vehículo" title="Ver foto del vehículo">▣</button><button type="button" class="vehicle-action" data-vehicle-edit="${crmEscape(item.id)}" aria-label="Editar vehículo" title="Editar vehículo">✏️</button><button type="button" class="vehicle-action vehicle-action-danger" data-vehicle-delete="${crmEscape(item.id)}" aria-label="Eliminar vehículo" title="Eliminar vehículo">🗑️</button></td></tr>`;
+    return `<tr><td data-label="Código">${crmEscape(item.id)}</td><td data-label="Dominio"><span class="vehicle-domain-cell">${photo && /^https?:\/\//i.test(photo) ? `<img src="${crmEscape(photo)}" alt="Vehículo" loading="lazy">` : LivreScene.sideCar(p.color || raw.color || item.color)}${crmEscape(card.domain || p.domain || p.plate || p.licensePlate || '—')}</span></td><td data-label="Marca">${crmEscape(card.mark || p.brand || p.make || '—')}</td><td data-label="Modelo">${crmEscape(card.model || p.model || '—')}</td><td data-label="Tipo">${crmEscape(card.transportType?.name || card.typeTraslated || p.type || p.vehicleType || 'Livre Taxi')}</td><td data-label="Propietario" class="vehicle-owner">${crmEscape(owner)}</td><td data-label="Acciones"><button type="button" class="vehicle-action" data-vehicle-detail="${crmEscape(item.id)}" aria-label="Ver vehículo" title="Ver foto del vehículo"><i class="ic ic-photo"></i></button><button type="button" class="vehicle-action" data-vehicle-edit="${crmEscape(item.id)}" aria-label="Editar vehículo" title="Editar vehículo"><i class="ic ic-edit"></i></button><button type="button" class="vehicle-action vehicle-action-danger" data-vehicle-delete="${crmEscape(item.id)}" aria-label="Eliminar vehículo" title="Eliminar vehículo"><i class="ic ic-trash"></i></button></td></tr>`;
   }).join('');
   const total = Number(data.total) || 0;
   const size = Number(data.size) || crmPageSize;
@@ -868,7 +867,7 @@ async function loadVehicleOwners() {
 
 function renderVehicleOwners(data) {
   const root = document.getElementById('owner-management-table');
-  const rows = (data.items || []).map(item => { const p = item.raw_payload || {}; const name = p.titularDescription || [p.firstName, p.lastName].filter(Boolean).join(' ') || '—';    return `<tr><td data-label="Código">${crmEscape(item.id)}</td><td data-label="Nombre">${crmEscape(name)}</td><td data-label="DNI/CUIT">${crmEscape(p.cuitNumberTitular || p.idNumber || '—')}</td><td data-label="Teléfono">${crmEscape(p.contactPhone || '—')}</td><td data-label="Email">${crmEscape(p.contactEmail || '—')}</td><td data-label="Ciudad">${crmEscape(p.city || '—')}</td><td data-label="Acciones"><button type="button" class="vehicle-action" data-owner-edit="${crmEscape(item.id)}" aria-label="Editar propietario" title="Editar propietario">✏️</button><button type="button" class="vehicle-action vehicle-action-danger" data-owner-delete="${crmEscape(item.id)}" aria-label="Eliminar propietario" title="Eliminar propietario">🗑️</button></td></tr>`; }).join('');
+  const rows = (data.items || []).map(item => { const p = item.raw_payload || {}; const name = p.titularDescription || [p.firstName, p.lastName].filter(Boolean).join(' ') || '—';    return `<tr><td data-label="Código">${crmEscape(item.id)}</td><td data-label="Nombre">${personCell(name)}</td><td data-label="DNI/CUIT">${crmEscape(p.cuitNumberTitular || p.idNumber || '—')}</td><td data-label="Teléfono">${crmEscape(p.contactPhone || '—')}</td><td data-label="Email">${crmEscape(p.contactEmail || '—')}</td><td data-label="Ciudad">${crmEscape(p.city || '—')}</td><td data-label="Acciones"><button type="button" class="vehicle-action" data-owner-edit="${crmEscape(item.id)}" aria-label="Editar propietario" title="Editar propietario"><i class="ic ic-edit"></i></button><button type="button" class="vehicle-action vehicle-action-danger" data-owner-delete="${crmEscape(item.id)}" aria-label="Eliminar propietario" title="Eliminar propietario"><i class="ic ic-trash"></i></button></td></tr>`; }).join('');
   const total = Number(data.total) || 0;
   const totalPages = Math.max(1, Math.ceil(total / ownerPageSize));
   root.innerHTML = `<div class="vehicle-table-scroll"><table><thead><tr><th>Código</th><th>Nombre</th><th>DNI/CUIT</th><th>Teléfono</th><th>Email</th><th>Ciudad</th><th>Acciones</th></tr></thead><tbody>${rows || '<tr><td colspan="7">No hay propietarios registrados.</td></tr>'}</tbody></table></div><div class="vehicle-table-footer"><span>Total: ${total}</span><span>Página ${ownerPage} de ${totalPages}</span><button type="button" data-owner-page="${ownerPage - 1}" ${ownerPage <= 1 ? 'disabled' : ''}>Anterior</button><button type="button" data-owner-page="${ownerPage + 1}" ${ownerPage >= totalPages ? 'disabled' : ''}>Siguiente</button></div>`;
@@ -1140,6 +1139,14 @@ async function deleteManagedVehicle(vehicleId) {
   loadCrmData();
 }
 
+/* Iniciales con color propio: ayuda a reconocer a cada persona en las listas. */
+function personCell(name) {
+  const words = String(name || '').trim().split(/\s+/).filter(w => w !== '—');
+  const initials = (words[0]?.[0] || '·') + (words.length > 1 ? words[words.length - 1][0] : '');
+  const tone = [...String(name)].reduce((sum, c) => sum + c.charCodeAt(0), 0) % 6;
+  return `<span class="person"><i class="person-mark tone-${tone}" aria-hidden="true">${crmEscape(initials.toUpperCase())}</i>${crmEscape(name)}</span>`;
+}
+
 function renderTravelDistribution(distribution = {}) {
   const render = (elementId, points, formatLabel) => {
     const target = document.getElementById(elementId);
@@ -1150,7 +1157,7 @@ function renderTravelDistribution(distribution = {}) {
     target.innerHTML = values.length ? values.map(point => {
       const total = Number(point.total) || 0;
       const label = formatLabel(point.label);
-      return `<div class="distribution-bar" title="${crmEscape(`${label}: ${total} viajes`)}"><span class="distribution-bar-value">${total}</span><i style="height:${Math.max(2, (total / max) * 100)}%"></i><small>${crmEscape(label)}</small></div>`;
+      return `<div class="distribution-bar${total ? '' : ' is-zero'}" title="${crmEscape(`${label}: ${total} viajes`)}"><span class="distribution-bar-value">${total}</span><i style="height:${Math.max(2, (total / max) * 100)}%"></i><small>${crmEscape(label)}</small></div>`;
     }).join('') : '<span>Sin datos de distribución</span>';
   };
   render('travel-distribution-hourly', distribution.hourly, label => String(label || '').slice(11, 16));
@@ -1586,8 +1593,8 @@ async function loadReview() {
     const tabs = Object.entries(REVIEW_LISTS).map(([kind, [label]]) => `<button type="button" role="tab" data-review-kind="${kind}" aria-selected="${kind === reviewKind}" class="${kind === reviewKind ? 'active' : ''}">${label} <small>${data.counts[kind]}</small></button>`).join('');
     const people = data.items.map(item => {
       const name = reviewKind === 'drivers' ? item.name : [item.first_name, item.last_name].filter(part => part && part !== '-').join(' ');
-      const remove = reviewKind === 'repeated' ? `<button type="button" class="vehicle-action vehicle-action-danger" data-review-remove="${crmEscape(item.id)}" aria-label="Quitar ficha repetida" title="Quitar ficha repetida">🗑️</button>` : '';
-      return `<tr><td data-label="Nombre">${crmEscape(name || '—')}</td>${reviewKind === 'drivers' ? '' : `<td data-label="Teléfono">${crmEscape(item.phone || '—')}</td>`}<td data-label="Email">${crmEscape(item.email || '—')}</td><td data-label="Acciones"><button type="button" class="vehicle-action" data-review-edit="${crmEscape(item.id)}" aria-label="Editar" title="Editar">✏️</button>${remove}</td></tr>`;
+      const remove = reviewKind === 'repeated' ? `<button type="button" class="vehicle-action vehicle-action-danger" data-review-remove="${crmEscape(item.id)}" aria-label="Quitar ficha repetida" title="Quitar ficha repetida"><i class="ic ic-trash"></i></button>` : '';
+      return `<tr><td data-label="Nombre">${crmEscape(name || '—')}</td>${reviewKind === 'drivers' ? '' : `<td data-label="Teléfono">${crmEscape(item.phone || '—')}</td>`}<td data-label="Email">${crmEscape(item.email || '—')}</td><td data-label="Acciones"><button type="button" class="vehicle-action" data-review-edit="${crmEscape(item.id)}" aria-label="Editar" title="Editar"><i class="ic ic-edit"></i></button>${remove}</td></tr>`;
     }).join('');
     const pages = Math.max(1, Math.ceil(data.total / data.size));
     root.innerHTML = `<div class="operational-status-filters" role="tablist">${tabs}</div><p class="review-help">${REVIEW_LISTS[reviewKind][1]}</p>
@@ -2923,7 +2930,7 @@ function renderFrontList() {
     rename.type = 'button'; rename.className = 'chat-list-action'; rename.textContent = 'Más opciones'; rename.title = 'Más opciones'; rename.setAttribute('aria-label', 'Más opciones');
     rename.onclick = () => openRenameModal(front);
     const remove = document.createElement('button');
-    remove.type = 'button'; remove.className = 'chat-list-action chat-list-action--danger'; remove.textContent = '🗑'; remove.title = 'Eliminar conversación'; remove.setAttribute('aria-label', 'Eliminar conversación');
+    remove.type = 'button'; remove.className = 'chat-list-action chat-list-action--danger'; remove.innerHTML = '<i class="ic ic-trash"></i>'; remove.title = 'Eliminar conversación'; remove.setAttribute('aria-label', 'Eliminar conversación');
     remove.onclick = async event => { event.preventDefault(); event.stopPropagation(); remove.disabled = true; try { await deleteFront(front.chat_id); } catch (error) { remove.disabled = false; setSyncStatus('error', 'No se pudo eliminar esta conversación.'); console.error('delete chat error:', error); } };
     actions.append(rename, remove);
     row.append(select, actions);
@@ -3977,7 +3984,7 @@ async function loadBaseHandie() {
       document.querySelectorAll('.base-driver-bubble').forEach(node => node.classList.toggle('is-selected', node === button));
       document.getElementById('base-handie-input').focus();
     }));
-    status.textContent = active.length ? `${active.length} conversación${active.length === 1 ? '' : 'es'} activa${active.length === 1 ? '' : 's'}.` : 'No hay conversaciones activas en las últimas 12 horas.';
+    status.textContent = active.length ? `${active.length} ${active.length === 1 ? 'conversación' : 'conversaciones'} activa${active.length === 1 ? '' : 's'}.` : 'No hay conversaciones activas en las últimas 12 horas.';
   } catch (error) {
     status.textContent = error.message === 'Failed to fetch' ? 'No se pudo conectar con Livre Cloud. Revisá la conexión o recargá la sesión.' : error.message;
   }
@@ -4030,7 +4037,7 @@ function renderPassengerChatPage() {
     ? `<button type="button" id="passenger-chat-prev" ${passengerChatPage <= 1 ? 'disabled' : ''}>Anterior</button><span>Página ${passengerChatPage} de ${pages}</span><button type="button" id="passenger-chat-next" ${passengerChatPage >= pages ? 'disabled' : ''}>Siguiente</button>`
     : '';
   const total = filtered.length;
-  status.textContent = `${total} conversación${total === 1 ? '' : 'es'} encontrada${total === 1 ? '' : 's'}. Solo lectura.`;
+  status.textContent = `${total} ${total === 1 ? 'conversación' : 'conversaciones'} encontrada${total === 1 ? '' : 's'}. Solo lectura.`;
 }
 async function loadPassengerChat() {
   const status = document.getElementById('passenger-chat-status');

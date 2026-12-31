@@ -59,3 +59,7 @@ Rama desde `main` → pull request → merge. Railway publica solo al mergear a 
 - Dice "CENTRO DE CONTROL" (sin "en vivo").
 - Pasajeros y choferes se muestran solo con el primer nombre.
 - Sin sonidos de Skype.
+
+## Diseño
+
+El diseño vigente está en `css/livre-ui.css`, que se carga último (tema claro y oscuro con las variables `--u-*`). Los cambios visuales van ahí. Los íconos son `<i class="ic ic-…">`, definidos en ese archivo; no usar emojis. El auto del mapa y el de la lista de vehículos salen de `js/livre-scene.js`.
