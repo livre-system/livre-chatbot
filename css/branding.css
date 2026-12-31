@@ -515,19 +515,6 @@ html body #main-header #header-livi-call {
 html body #main-header #header-livi-call:hover { background: var(--brand-red-dark) !important; color: #fff !important; }
 
 /* Botón flotante de Livi: mismo tamaño y color de marca que el del encabezado */
-html body #livi-floating-button {
-  width: 3.625rem !important;
-  min-width: 3.625rem !important;
-  max-width: 3.625rem !important;
-  height: 3.625rem !important;
-  max-height: 3.625rem !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  background: var(--brand-red) !important;
-  box-shadow: 0 8px 20px rgba(232, 0, 61, .35) !important;
-}
-html body #livi-floating-panel { right: 1.1rem !important; bottom: 1.1rem !important; width: auto !important; }
 
 /* Botón de menú (hamburguesa): sin fondo ni borde de pastilla, líneas visibles en ambos temas */
 html body #main-header #hamburger {
@@ -1115,7 +1102,7 @@ html body #settings-modal-box .settings-close {
 html body #settings-modal-box .settings-close:hover { color: var(--brand-red) !important; }
 
 /* Botón de llamada de Livi: micrófono blanco sobre círculo rojo, igual que pasajeros. */
-html body #livi-floating-button.livi-fab-brand,
+
 html body #header-livi-call.livi-fab-brand {
   width: 3.625rem !important;
   min-width: 3.625rem !important;
@@ -1130,7 +1117,7 @@ html body #header-livi-call.livi-fab-brand {
   display: grid !important;
   place-items: center !important;
 }
-html body #livi-floating-button.livi-fab-brand svg,
+
 html body #header-livi-call.livi-fab-brand svg {
   stroke: #fff !important;
   color: #fff !important;

@@ -4,6 +4,7 @@
     { target: '#main-navigation [data-view="control"]', text: 'Operaciones: el panel del día, con viajes, choferes y alertas en vivo.' },
     { target: '#main-navigation [data-view="map-view"]', text: 'Visor de mapa: ves en el mapa dónde están los choferes.' },
     { target: '#main-navigation [data-view="livi"]', text: 'LIVI IA: hablale o escribile para consultar o cambiar cosas (choferes, viajes, cotizaciones).' },
+    { target: '#main-navigation [data-view="messages"]', text: 'Mensajes: los avisos de los choferes y el chat con cada uno.' },
     { target: '#header-livi-call', text: 'Livi también está arriba a la derecha: tocá el micrófono para hablarle desde cualquier pantalla.' },
     { target: '#main-navigation [data-view="crear-viaje"]', text: 'Crear un viaje: cargá origen, destino y pasajero para crear uno nuevo.' },
     { target: '#main-navigation [data-view="travels"]', text: 'Gestión de viajes: buscá, revisá y cancelá viajes.' },
@@ -11,7 +12,6 @@
     { target: '#main-navigation [data-view="vehicles"]', text: 'Vehículos: patentes, marcas y a quién pertenecen.' },
     { target: '#main-navigation [data-view="vehicle-owners"]', text: 'Propietarios: los dueños de los vehículos y sus datos.' },
     { target: '#main-navigation [data-view="passengers"]', text: 'Clientes: los pasajeros registrados y sus viajes.' },
-    { target: '#main-navigation [data-view="handie"]', text: 'Base / Handie: hablale a los choferes por radio desde la base.' },
     { target: '#main-navigation [data-view="tariff"]', text: 'Tarifa: los precios por kilómetro y los servicios.' },
     { target: '#sidebar-settings', text: 'Ajustes: tema, tamaño de letra y cerrar sesión. Desde acá podés volver a ver este recorrido.' },
   ];

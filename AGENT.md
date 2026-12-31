@@ -67,10 +67,7 @@
 
 - El CRM separa la bandeja de conversaciones de pasajeros de la sección Base / Handie. La bandeja es de sólo lectura y consume el historial agrupado por viaje desde Livre Cloud; no se habilitó responder pasajeros desde el CRM sin un canal autorizado.
 - El backend publicado expone `GET /crm/passenger-messages`; el contrato no agrega un POST de respuesta. El endpoint requiere autenticación CRM.
-- La sección Base / Handie mantiene ventanas por chofer, historial y destinatario explícito antes de responder. Los avisos de mensajes nuevos usan Notification y deduplicación en `localStorage` (`base_handie_notified`).
-- El aviso sonoro del Handie está implementado en `js/app.js` con Web Audio (`AudioContext`) y la clave `base_handie_sound`. Sólo se habilita cuando el operador pulsa “Activar avisos” y concede permiso de notificaciones; así se respeta el bloqueo de autoplay. El sonido no se repite para mensajes ya notificados.
 - Commits publicados: `9896175` (bandeja de pasajeros), `eba7071` (alertas sonoras Handie). El backend correspondiente está en `livre-cloud` commit `71fdf2f`.
-- Validación registrada: 27 tests frontend, `node --check js/app.js` y `git diff --check` correctos. El asset HTTPS publicado contiene `base_handie_sound` y `playHandieAlertSound`.
 - Estado local: `main` está sincronizada con `origin/main`. No agregar `.env.local`, `.vercel/` ni `errores/` al commit.
 
 ### Pendientes actuales
@@ -82,3 +79,8 @@
 ## Viaje de la calle
 
 - Los viajes con `source='street'` se muestran como "Viaje de la calle" en Gestión de viajes y en el Histórico, sin destino hasta que terminan y después con km e importe. Las reglas están en AGENT.md de livre-cloud.
+
+## Mensajes con los choferes (2026-12-31)
+
+- `js/messages.js`: consulta cada 4 segundos en cualquier pantalla; un aviso nuevo abre una ventana, suena y se lee en voz alta (se apaga en Ajustes, Sonidos y Livi). Con la llamada abierta lo dice Livi. Reemplaza a Base / Handie.
+- Operaciones y Visor de mapa arrancan en "Todos". El botón de Livi junto a Enviar abre la misma llamada que el micrófono de arriba.

@@ -1,6 +1,5 @@
 /**
- * app.js — HASH AI
- * Fuente de verdad: HASH Cloud → Google Sheets del usuario.
+ * Livre · centro de control. Los datos salen de Livre Cloud.
  */
 
 const DEFAULT_HASH_CLOUD_URL = 'https://livre-cloud-production.up.railway.app';
@@ -305,11 +304,11 @@ function applyDashboardMapTheme(theme) {
   DASHBOARD_TILE_LAYERS.forEach(({ base, labels }) => { try { base.setUrl(dashboardTileUrl(dark)); labels.setOpacity(dark ? 1 : 0); } catch (_) {} });
 }
 
-let mapViewerFilter = 'EN VIAJE';
+let mapViewerFilter = 'TODOS';
 const FILTER_CHIP_LABELS = { 'EN VIAJE': 'En viaje', 'DISPONIBLE': 'Disponible', 'NO DISPONIBLE': 'No disponible', 'FUERA DE SERVICIO': 'Fuera de servicio', 'GPS PERDIDO': 'GPS perdido', 'TODOS': 'Todos' };
 function filterChipLabel(label) { return FILTER_CHIP_LABELS[label] || label; }
 let mapViewerFitNext = true;
-let operationalStatusFilter = 'EN VIAJE';
+let operationalStatusFilter = 'TODOS';
 
 function isDriverInTravel(item) {
   return ['assigned', 'arriving', 'in_progress'].includes(String(item.tripStatus || '').toLowerCase());
@@ -445,7 +444,7 @@ function renderOperationalDashboard(snapshot) {
   const filters = [['EN VIAJE', items.filter(i => stateLabel(i) === 'EN VIAJE').length], ['DISPONIBLE', items.filter(i => operationalFilterMatches(i, 'DISPONIBLE')).length], ['NO DISPONIBLE', items.filter(i => stateLabel(i) === 'NO DISPONIBLE').length], ['FUERA DE SERVICIO', items.filter(i => stateLabel(i) === 'FUERA DE SERVICIO').length], ['GPS PERDIDO', items.filter(i => operationalFilterMatches(i, 'GPS PERDIDO')).length], ['TODOS', items.length]];
   const filterNode = document.getElementById('operational-status-filters');
   filterNode.innerHTML = filters.map(([label, count]) => `<button type="button" data-filter="${label}" class="${label === activeFilter ? 'active' : ''}">${filterChipLabel(label)}<b>${crmEscape(count)}</b></button>`).join('');
-  filterNode.querySelectorAll('button').forEach(button => button.addEventListener('click', () => { operationalStatusFilter = button.dataset.filter || 'EN VIAJE'; filterNode.querySelectorAll('button').forEach(b => b.classList.remove('active')); button.classList.add('active'); renderOperationalDashboard(operationalSnapshot); }));
+  filterNode.querySelectorAll('button').forEach(button => button.addEventListener('click', () => { operationalStatusFilter = button.dataset.filter || 'TODOS'; filterNode.querySelectorAll('button').forEach(b => b.classList.remove('active')); button.classList.add('active'); renderOperationalDashboard(operationalSnapshot); }));
   // El mapa sigue al filtro elegido: lo que ves en la lista es lo que aparece en el mapa.
   const mapItems = items.filter(item => operationalFilterMatches(item, activeFilter));
   renderOperationalMap(mapItems);
@@ -557,7 +556,7 @@ async function loadMapViewer() {
       ['TODOS', 'TODOS', list.length],
     ];
     const filterNode = document.getElementById('map-view-filters');
-    if (!filters.some(([value]) => value === mapViewerFilter)) mapViewerFilter = 'EN VIAJE';
+    if (!filters.some(([value]) => value === mapViewerFilter)) mapViewerFilter = 'TODOS';
     filterNode.innerHTML = filters.map(([value, label, count]) => `<button type="button" data-filter="${value}" class="${value === mapViewerFilter ? 'active' : ''}">${filterChipLabel(label)}<b>${crmEscape(count)}</b></button>`).join('');
     filterNode.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
       mapViewerFilter = button.dataset.filter || 'TODOS';
@@ -569,7 +568,8 @@ async function loadMapViewer() {
       status.textContent = `Actualizado ${formatArgentinaTime()} · ${filtered.length} vehículo(s)`
     }));
     const filtered = list.filter(item => operationalFilterMatches(item, mapViewerFilter));
-    renderOperationalMap(filtered, 'map-view-map');
+    renderOperationalMap(filtered, 'map-view-map', { fit: mapViewerFitNext });
+    if (filtered.some(isLiveMapLocation)) mapViewerFitNext = false;
     operationalMap?.invalidateSize();
     status.textContent = `Actualizado ${formatArgentinaTime()} · ${filtered.length} vehículo(s)`;
   } catch (error) {
@@ -589,6 +589,8 @@ function ensureLiviEmptyState() {
 }
 
 function setChatWorkspaceVisible(visible) {
+  const driverChat = document.getElementById('driver-chat-view');
+  if (driverChat) driverChat.hidden = true; // toda pantalla pasa por acá al abrirse
   const workspace = document.getElementById('chat-workspace');
   const messageList = document.getElementById('message-list');
   const composer = document.getElementById('composer');
@@ -608,7 +610,7 @@ async function refreshVisibleCrm() {
     } else if (crmMode === 'agency-commissions') await loadAgencyCommissions();
     else if (crmMode === 'owners') await loadVehicleOwners();
     else if (crmMode === 'review') await loadReview();
-    else if (crmMode === 'base-handie') await loadBaseHandie();
+    else if (crmMode === 'messages') return; // los mensajes se actualizan solos (js/messages.js)
     else await loadCrmData();
   } finally {
     crmRefreshInFlight = false;
@@ -636,7 +638,7 @@ function showMapViewer() {
   if (operational) { operational.hidden = true; operational.style.setProperty('display', 'none', 'important'); }
   document.getElementById('crm-title').textContent = 'Visor de mapa';
   document.getElementById('crm-subtitle').textContent = 'Ubicación en tiempo real de la operación.';
-  ['crm-cards', 'travel-management-view', 'driver-management-view', 'vehicle-management-view', 'owner-management-view', 'agency-commissions-view', 'tariff-view', 'operational-view', 'crm-toolbar', 'crm-table-wrap', 'passenger-chat-view', 'base-handie-view'].forEach(id => { const node = document.getElementById(id) || document.querySelector('.' + id); if (node) node.hidden = true; });
+  ['crm-cards', 'travel-management-view', 'driver-management-view', 'vehicle-management-view', 'owner-management-view', 'agency-commissions-view', 'tariff-view', 'operational-view', 'crm-toolbar', 'crm-table-wrap', 'passenger-chat-view', 'driver-chat-view'].forEach(id => { const node = document.getElementById(id) || document.querySelector('.' + id); if (node) node.hidden = true; });
   document.getElementById('map-view').hidden = false;
   document.getElementById('message-list').hidden = true;
   document.getElementById('composer').hidden = true;
@@ -2377,6 +2379,7 @@ async function apiLogin(username, password) {
 
 function logout() {
   clearToken();
+  driverMessages.reset();
   renderLoginScreen();
 }
 
@@ -2438,25 +2441,14 @@ async function apiDeleteAllChats() {
 
 async function askHash(messages, onChunk) {
   const token = getToken();
-  const last = messages[messages.length - 1];
-  const query = String(last?.content || '');
-  const isYesterday = /\bayer\b/i.test(query) && !/\b(conductor|conductores|chofer|choferes|veh[ií]culo|vehiculos|pasajero|cliente|viaje|viajes|tarifa|precio|whatsapp)\b/i.test(query);
-  if (isYesterday || /ultim|cliente|chofer|conductor|veh[ií]culo|modelo|fabio|perez|hoy|datos de la empresa|podes crear|pod[eé]s crear|cu[aá]nto|cuanto|cotiza|cotizar|tarifa|precio|qu[ié]en|quien|historial|viajes? hizo|hizo viajes?/i.test(query)) {
-    const verified = await fetch(HASH_CLOUD_URL + '/chat/verified?query=' + encodeURIComponent(query), { headers: { 'Authorization': 'Bearer ' + token } });
-    if (verified.ok) {
-      const result = await verified.json();
-      if (result.reply) { onChunk(result.reply); return result.reply; }
-    }
-  }
   const res = await fetch(HASH_CLOUD_URL + '/chat/stream', {
     method: 'POST',
     headers: {
       'Authorization': 'Bearer ' + token,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ messages, provider: activeProvider, chat_id: activeChatId || null, mode: activeMode }),
+    body: JSON.stringify({ messages, chat_id: activeChatId || null }),
   });
-  if (res.status === 403) { showUpgradeModal(); return ''; }
   if (!res.ok) throw new Error('Error ' + res.status);
 
   const reader = res.body.getReader();
@@ -2512,21 +2504,6 @@ let activeChatId = getSavedChatId();
 let activeFrontId = activeChatId; // alias para compatibilidad con render
 let messages = [];       // [{id, role, content/message, created_at}]
 const chatCache = {};    // {chat_id: [messages]} — caché en memoria
-let activeProvider = localStorage.getItem('hash_provider') || 'gemini';
-let activeMode = localStorage.getItem('hash_mode') || 'conspiranoico';
-let activeVoiceId = localStorage.getItem('hash_voice_id') || '2KrcT8wE5IyKnWz2nknz';
-
-const PROVIDERS = [
-  { id: 'gemini', label: 'Gemini' },
-  { id: 'groq',   label: 'Groq'   },
-];
-
-const VOICES = [
-  { id: '2KrcT8wE5IyKnWz2nknz', label: 'Livi' },
-  { id: 'dfcda842af714d7ab87960f87a2b8deb', label: 'Javier Milei' },
-  { id: '7294b76a7e4f4f3090f1c91cdcefe359', label: 'Cristina Kirchner' },
-];
-
 // ── Lógica ─────────────────────────────────────────────────────────────────
 
 async function loadFronts() {
@@ -2626,37 +2603,6 @@ async function apiDeleteMemoryDoc(key) {
   return await res.json();
 }
 
-async function prepareLiviAction(reply) {
-  const marker = reply.match(/LIVI_ACTION_PROPOSAL\s+(\{[^\n]*\})/);
-  if (!marker) return reply;
-  try {
-    const proposal = JSON.parse(marker[1]);
-    const res = await fetch(HASH_CLOUD_URL + '/chat/actions/preview', { method: 'POST', headers: { 'Authorization': 'Bearer ' + getToken(), 'Content-Type': 'application/json' }, body: JSON.stringify({ action_type: proposal.action_type, payload: proposal.payload, chat_id: activeChatId || null }) });
-    if (!res.ok) throw new Error('No se pudo preparar la acción');
-    const prepared = await res.json();
-    localStorage.setItem('livi_pending_action', JSON.stringify({ proposal: prepared.action_id, chat_id: activeChatId, summary: prepared.summary }));
-    return reply.replace(marker[0], `\n\n**Confirmación requerida**\n${prepared.summary}\n\nEscribí **confirmo** para ejecutarlo o **cancelar** para descartarlo.`);
-  } catch (error) {
-    return reply.replace(marker[0], `\n\nNo pude preparar la acción: ${error.message}`);
-  }
-}
-
-async function confirmPendingLiviAction() {
-  const raw = localStorage.getItem('livi_pending_action');
-  if (!raw) return null;
-  const pending = JSON.parse(raw);
-  const res = await fetch(HASH_CLOUD_URL + '/chat/actions/confirm', { method: 'POST', headers: { 'Authorization': 'Bearer ' + getToken(), 'Content-Type': 'application/json' }, body: JSON.stringify({ proposal: pending.proposal, chat_id: pending.chat_id || null }) });
-  const data = await res.json();
-  localStorage.removeItem('livi_pending_action');
-  if (!res.ok) throw new Error(data.detail || 'No se pudo ejecutar la acción');
-  return `Acción ejecutada correctamente. Viaje #${data.trip.trip_id || data.trip.id} creado y enviado a los conductores.`;
-}
-
-function updatePendingLiviMessage(text) {
-  const pending = [...messages].reverse().find(message => message.loading);
-  if (pending) { pending.message = text; pending.loading = false; renderMessages(); }
-}
-
 async function saveMessage(texto, attachedFile) {
   if (isSending) return;
   // Mostrar mensaje del usuario de inmediato
@@ -2684,17 +2630,6 @@ async function saveMessage(texto, attachedFile) {
 
   isSending = true;
   try {
-    const pending = localStorage.getItem('livi_pending_action');
-    if (pending && /^(confirmo|confirmar|sí|si|acepto|ejecuta|cancelar|cancelo|no)$/i.test(texto.trim())) {
-      if (/^(cancelar|cancelo|no)$/i.test(texto.trim())) {
-        localStorage.removeItem('livi_pending_action');
-        updatePendingLiviMessage('Acción cancelada. No se modificó ningún dato.');
-      } else {
-        const result = await confirmPendingLiviAction();
-        updatePendingLiviMessage(result || 'Acción ejecutada.');
-      }
-      return;
-    }
     // Construir historial para el back (sin el tempMsg)
     const contextMessages = messages
       .filter(m => !m.loading && m.message && m.message.trim())
@@ -2714,14 +2649,13 @@ async function saveMessage(texto, attachedFile) {
     const reply = await askHash(contextMessages, (partial) => {
       updateTempMessage(partial, false);
     });
-    const visibleReply = await prepareLiviAction(reply);
 
     const tempIndex = messages.findIndex(m => m.id === tempMsg.id);
     if (tempIndex < 0) return;
-    messages[tempIndex].message = visibleReply;
+    messages[tempIndex].message = reply;
     messages[tempIndex].loading = false;
     // Si la respuesta es vacía (ej: límite alcanzado), quitamos la burbuja
-    if (!visibleReply) {
+    if (!reply) {
       messages = messages.filter(m => m.id !== tempMsg.id);
       renderMessages();
       return;
@@ -3161,60 +3095,6 @@ function escapeHtml(str) {
 
 // ── Init ───────────────────────────────────────────────────────────────────
 
-// ── Modal upgrade ─────────────────────────────────────────────────────────
-
-function showUpgradeModal() {
-  let modal = document.getElementById('upgrade-modal');
-  if (!modal) {
-    modal = document.createElement('div');
-    modal.id = 'upgrade-modal';
-    modal.innerHTML = `
-      <div id="upgrade-modal-box">
-        <button type="button" id="upgrade-modal-close">✕</button>
-        <div id="upgrade-modal-icon"><img src="images/favicon.png" alt="HASH" style="width:48px;height:48px;"></div>
-        <h3 style="text-transform:uppercase;">Alcanzaste el límite del plan free</h3>
-        <p style="font-size:0.78rem;color:#aaa;margin:0 0 10px;">Tus mensajes se restablecen en 24 hs. O pasate a Pro y chateá sin límites.</p>
-        <ul>
-          <li>✓ Mensajes ilimitados</li>
-          <li>✓ Hasta 20 documentos en memoria</li>
-          <li>✓ Búsqueda semántica avanzada</li>
-        </ul>
-        <p class="upgrade-price">$5 USD / mes</p>
-        <div class="upgrade-pay-btns">
-          <button type="button" class="upgrade-pay-btn" id="upgrade-btn-mp">
-            <img class="pay-logo" src="images/mercado_pago.svg" alt="Mercado Pago">
-          </button>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(modal);
-    modal.addEventListener('click', (e) => { if (e.target === modal) modal.setAttribute('hidden', ''); });
-    document.getElementById('upgrade-modal-close')?.addEventListener('click', () => modal.setAttribute('hidden', ''));
-
-    // Mercado Pago
-    document.getElementById('upgrade-btn-mp')?.addEventListener('click', async () => {
-      const btn = document.getElementById('upgrade-btn-mp');
-      btn.disabled = true;
-      btn.querySelector('span:last-child').textContent = '...';
-      const token = getToken();
-      try {
-        const res = await fetch(HASH_CLOUD_URL + '/payments/mercadopago/create', {
-          method: 'POST',
-          headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ amount: 5, description: "HASH Pro" }),
-        });
-        const data = await res.json();
-        if (data.init_point) window.open(data.init_point, '_blank');
-      } catch { }
-      btn.disabled = false;
-      btn.querySelector('span:last-child').textContent = 'Mercado Pago';
-    });
-
-  }
-  modal.removeAttribute('hidden');
-}
-
-
 let liveLiviConversation = null;
 let liveLiviConnecting = false;
 
@@ -3284,26 +3164,31 @@ function liviDashboardClientTools() {
   };
 }
 
+function paintLiviCall(state) {
+  document.querySelectorAll('#header-livi-call, #livi-composer-button').forEach(button => {
+    button.classList.toggle('is-active', state === 'active');
+    button.classList.toggle('is-connecting', state === 'connecting');
+    button.setAttribute('aria-label', { active: 'Finalizar llamada con Livi', connecting: 'Conectando con Livi' }[state] || 'Llamar a Livi');
+  });
+}
+
 async function toggleLiveLiviCall() {
-  const button = document.getElementById('header-livi-call');
-  if (!button || liveLiviConnecting) return;
+  if (liveLiviConnecting) return;
   if (liveLiviConversation) {
     try { await liveLiviConversation.endSession(); } catch (error) { console.error('Livi call end failed:', error); }
     liveLiviConversation = null;
-    button.classList.remove('is-active', 'is-connecting');
-    button.setAttribute('aria-label', 'Llamar a Livi');
+    paintLiviCall();
     return;
   }
   liveLiviConnecting = true;
-  button.classList.add('is-connecting');
-  button.setAttribute('aria-label', 'Conectando con Livi');
+  paintLiviCall('connecting');
   try {
     const liviOptions = {
       clientTools: liviDashboardClientTools(),
       dynamicVariables: { livi_voice_speed: currentLiviSpeed() },
-      onConnect: () => { button.classList.remove('is-connecting'); button.classList.add('is-active'); button.setAttribute('aria-label', 'Finalizar llamada con Livi'); },
-      onDisconnect: details => { console.info('Livi call disconnected', details); liveLiviConversation = null; button.classList.remove('is-active', 'is-connecting'); button.setAttribute('aria-label', 'Llamar a Livi'); if (details?.reason === 'silencio') { setSyncStatus('ok', 'Livi cortó la llamada porque no hablaba nadie.'); return; } const reason = details?.reason ? `${details.reason}${details.message ? ': ' + details.message : ''}` : 'sin motivo informado'; setSyncStatus('error', `La llamada con Livi se cortó (${reason}).`); },
-      onError: error => { console.error('Livi call error:', error); button.classList.remove('is-active', 'is-connecting'); setSyncStatus('error', `Error en la llamada con Livi: ${error?.message || error}`); },
+      onConnect: () => { paintLiviCall('active'); },
+      onDisconnect: details => { console.info('Livi call disconnected', details); liveLiviConversation = null; paintLiviCall(); if (details?.reason === 'silencio') { setSyncStatus('ok', 'Livi cortó la llamada porque no hablaba nadie.'); return; } const reason = details?.reason ? `${details.reason}${details.message ? ': ' + details.message : ''}` : 'sin motivo informado'; setSyncStatus('error', `La llamada con Livi se cortó (${reason}).`); },
+      onError: error => { console.error('Livi call error:', error); paintLiviCall(); setSyncStatus('error', `Error en la llamada con Livi: ${error?.message || error}`); },
     };
     // Primero la voz de OpenAI; si está apagada o falla, la de ElevenLabs.
     const { tryLive } = await import('./livi-live.js?v=1');
@@ -3329,8 +3214,7 @@ async function toggleLiveLiviCall() {
     liveLiviConversation = session;
   } catch (error) {
     console.error('Livi call start failed:', error);
-    button.classList.remove('is-connecting', 'is-active');
-    button.setAttribute('aria-label', 'Llamar a Livi');
+    paintLiviCall();
     setSyncStatus('error', error.message || 'No se pudo iniciar la llamada');
   } finally {
     liveLiviConnecting = false;
@@ -3342,45 +3226,8 @@ function initApp() {
   initVoiceChat();
   if (!document.documentElement.dataset.liviCallDelegated) {
     document.documentElement.dataset.liviCallDelegated = '1';
-    document.addEventListener('click', event => { if (event.target.closest('#header-livi-call')) toggleLiveLiviCall(); });
+    document.addEventListener('click', event => { if (event.target.closest('#header-livi-call, #livi-composer-button')) toggleLiveLiviCall(); });
   }
-  const liviFloatingButton = document.getElementById('livi-floating-button');
-  function openLiviWorkspace() {
-    const panel = document.getElementById('livi-floating-panel');
-    if (panel) panel.classList.remove('is-open');
-    setChatWorkspaceVisible(true);
-    const dashboard = document.getElementById('crm-dashboard');
-    if (dashboard) dashboard.hidden = true;
-  }
-
-  if (liviFloatingButton) liviFloatingButton.addEventListener('click', async () => {
-    openLiviWorkspace();
-    const state = document.getElementById('livi-floating-state');
-    if (state) state.textContent = 'Conectando…';
-    if (!isRecording) await startRecording();
-  });
-
-  const composerLiviButton = document.getElementById('livi-composer-button');
-  if (composerLiviButton) composerLiviButton.addEventListener('click', async event => {
-    event.preventDefault();
-    if (isRecording) { stopRecording(); return; }
-    openLiviWorkspace();
-    const state = document.getElementById('livi-floating-state');
-    if (state) state.textContent = 'Conectando…';
-    await startRecording();
-  });
-
-  document.querySelectorAll('.mode-btn').forEach(btn => {
-    if (btn.dataset.mode === activeMode) btn.classList.add('mode-btn--active');
-    btn.addEventListener('click', () => {
-      activeMode = btn.dataset.mode;
-      localStorage.setItem('hash_mode', activeMode);
-      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('mode-btn--active'));
-      btn.classList.add('mode-btn--active');
-    });
-  });
-
-
   const syncBtn = document.getElementById('sync-button');
   if (syncBtn) syncBtn.addEventListener('click', () => syncFront(activeFrontId));
 
@@ -3894,108 +3741,13 @@ function initThemeToggle() {
   });
 }
 
-const HANDIE_SEEN_KEY = 'base_handie_seen';
-const HANDIE_NOTIFIED_KEY = 'base_handie_notified';
-const HANDIE_SOUND_KEY = 'base_handie_sound';
-let handieAudioContext;
-function playHandieAlertSound() {
-  try {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return;
-    handieAudioContext ||= new AudioContextClass();
-    const oscillator = handieAudioContext.createOscillator();
-    const gain = handieAudioContext.createGain();
-    oscillator.type = 'sine'; oscillator.frequency.value = 880;
-    gain.gain.setValueAtTime(0.0001, handieAudioContext.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.12, handieAudioContext.currentTime + 0.01);
-    gain.gain.exponentialRampToValueAtTime(0.0001, handieAudioContext.currentTime + 0.18);
-    oscillator.connect(gain).connect(handieAudioContext.destination); oscillator.start(); oscillator.stop(handieAudioContext.currentTime + 0.2);
-  } catch {}
-}
-function handieSoundEnabled() { return localStorage.getItem(HANDIE_SOUND_KEY) === '1'; }
-function handieSeen() { try { return JSON.parse(localStorage.getItem(HANDIE_SEEN_KEY) || '{}'); } catch { return {}; } }
-function markHandieSeen(sessionId, rows) {
-  const seen = handieSeen();
-  seen[sessionId] = rows.reduce((latest, item) => Math.max(latest, new Date(item.created_at || 0).getTime()), 0);
-  localStorage.setItem(HANDIE_SEEN_KEY, JSON.stringify(seen));
-}
-function notifyNewHandie(sessionId, driver, row) {
-  if (!row || row.sender_role !== 'driver' || !('Notification' in window) || Notification.permission !== 'granted') return;
-  const notified = JSON.parse(localStorage.getItem(HANDIE_NOTIFIED_KEY) || '{}');
-  const key = `${sessionId}:${row.id}`;
-  if (notified[key]) return;
-  notified[key] = Date.now();
-  localStorage.setItem(HANDIE_NOTIFIED_KEY, JSON.stringify(notified));
-  if (handieSoundEnabled()) playHandieAlertSound();
-  new Notification(`Mensaje de ${driver}`, { body: row.body || 'Audio del handie', tag: key });
-}
-function renderHandieWindow(sessionId, rows) {
-  const root = document.getElementById('base-handie-windows');
-  const driver = firstNameOnly(rows[0]?.driver_name) || `Chofer ${rows[0]?.driver_user_id || ''}`;
-  const transcript = rows.slice().reverse().map(item => {
-    const mine = item.sender_role === 'base';
-    const speaker = item.sender_role === 'assistant' ? 'Livi' : mine ? 'Base' : crmEscape(driver);
-    const audio = typeof item.media_data === 'string' && item.media_data.startsWith('data:audio/') ? `<audio controls preload="metadata" src="${item.media_data}"></audio>` : crmEscape(item.body || 'Audio del handie');
-    return `<article class="base-driver-message ${mine ? 'is-base' : item.sender_role === 'assistant' ? 'is-livi' : 'is-driver'}"><small>${speaker} · ${crmEscape(chatTimeLabel(item.created_at))}</small><p>${audio}</p></article>`;
-  }).join('');
-  root.querySelectorAll('.base-driver-window').forEach(node => { if (node.dataset.sessionId !== sessionId) node.remove(); });
-  root.insertAdjacentHTML('beforeend', `<section class="base-driver-window" data-session-id="${crmEscape(sessionId)}"><header><strong>${crmEscape(driver)}</strong><button type="button" class="base-driver-window-close" aria-label="Cerrar ventana">×</button></header><div class="base-driver-transcript">${transcript || '<p class="empty-state">Todavía no hay mensajes.</p>'}</div></section>`);
-  root.querySelector(`[data-session-id="${CSS.escape(sessionId)}"] .base-driver-window-close`).addEventListener('click', event => event.currentTarget.closest('.base-driver-window').remove());
-}
-
-async function loadBaseHandie() {
-  const status = document.getElementById('base-handie-status');
-  const list = document.getElementById('base-handie-list');
-  const windows = document.getElementById('base-handie-windows');
-  try {
-    const response = await fetch(HASH_CLOUD_URL + '/mobility/base/messages', { headers: { Authorization: 'Bearer ' + getToken() }, cache: 'no-store' });
-    if (!response.ok) throw Error(response.status === 401 ? 'Sesión vencida. Volvé a iniciar sesión.' : `No se pudo cargar la bandeja (${response.status})`);
-    const items = await response.json();
-    const groups = new Map();
-    items.forEach(item => {
-      const key = item.session_id || 'base';
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push(item);
-    });
-    const cutoff = Date.now() - 12 * 60 * 60 * 1000;
-    const active = [...groups.entries()].filter(([, rows]) => new Date(rows[0]?.created_at || 0).getTime() >= cutoff && rows[0]?.session_id);
-    const archived = [...groups.entries()].filter(([key, rows]) => key === 'base' || new Date(rows[0]?.created_at || 0).getTime() < cutoff || !rows[0]?.session_id);
-    const seen = handieSeen();
-    windows.innerHTML = active.map(([sessionId, rows]) => {
-      const driver = firstNameOnly(rows[0].driver_name) || `Chofer ${rows[0].driver_user_id || ''}`;
-      const last = rows[0];
-      const unread = rows.filter(item => item.sender_role === 'driver' && new Date(item.created_at || 0).getTime() > (seen[sessionId] || 0)).length;
-      notifyNewHandie(sessionId, driver, last);
-      return `<button type="button" class="base-driver-bubble ${unread ? 'has-unread' : ''}" data-session-id="${crmEscape(sessionId)}" title="Abrir conversación con ${crmEscape(driver)}"><span class="base-driver-avatar">${crmEscape(driver.slice(0, 1).toUpperCase())}</span><span><strong>${crmEscape(driver)}${unread ? ` <em class="base-driver-unread">${unread}</em>` : ''}</strong><small>${crmEscape(last.body || 'Audio del handie')}</small></span></button>`;
-    }).join('');
-    list.innerHTML = `<section class="base-archive"><header><strong>Base Barrajandi</strong><small>Historial de más de 12 horas</small></header>${archived.flatMap(([, rows]) => rows).map(item => {
-      const safeAudio = typeof item.media_data === 'string' && item.media_data.startsWith('data:audio/') && /^[A-Za-z0-9+/=]+$/.test(item.media_data.split(',')[1] || '') ? item.media_data : '';
-      const driver = firstNameOnly(item.driver_name) || (item.sender_role === 'driver' ? `Chofer ${item.driver_user_id || ''}` : item.sender_role === 'assistant' ? 'Livi' : 'Base');
-      return `<article class="base-handie-item"><header><strong>${crmEscape(driver)}</strong><small>${crmEscape(item.created_at || '')}</small></header><p>${safeAudio ? `<audio controls preload="metadata" src="${safeAudio}"></audio>` : crmEscape(item.body)}</p></article>`;
-    }).join('') || '<p>No hay mensajes archivados.</p>'}</section>`;
-    windows.querySelectorAll('[data-session-id]').forEach(button => button.addEventListener('click', () => {
-      document.getElementById('base-handie-session').value = button.dataset.sessionId;
-      const rows = groups.get(button.dataset.sessionId) || [];
-      markHandieSeen(button.dataset.sessionId, rows);
-      renderHandieWindow(button.dataset.sessionId, rows);
-      button.classList.remove('has-unread');
-      button.querySelector('.base-driver-unread')?.remove();
-      document.getElementById('base-handie-input').placeholder = `Responder a ${button.querySelector('strong')?.textContent || 'chofer'}…`;
-      document.querySelectorAll('.base-driver-bubble').forEach(node => node.classList.toggle('is-selected', node === button));
-      document.getElementById('base-handie-input').focus();
-    }));
-    status.textContent = active.length ? `${active.length} ${active.length === 1 ? 'conversación' : 'conversaciones'} activa${active.length === 1 ? '' : 's'}.` : 'No hay conversaciones activas en las últimas 12 horas.';
-  } catch (error) {
-    status.textContent = error.message === 'Failed to fetch' ? 'No se pudo conectar con Livre Cloud. Revisá la conexión o recargá la sesión.' : error.message;
-  }
-}
 function showPassengerChat() {
   setChatWorkspaceVisible(false);
   document.getElementById('travel-form-view').hidden = true;
   document.getElementById('travel-history-view').hidden = true;
   document.getElementById('crm-dashboard').hidden = false;
   document.getElementById('crm-cards').hidden = true;
-  ['driver-management-view', 'vehicle-management-view', 'owner-management-view', 'agency-commissions-view', 'tariff-view', 'travel-management-view', 'operational-view', 'map-view', 'base-handie-view', 'passenger-chat-view'].forEach(id => { const node = document.getElementById(id); if (node) node.hidden = true; });
+  ['driver-management-view', 'vehicle-management-view', 'owner-management-view', 'agency-commissions-view', 'tariff-view', 'travel-management-view', 'operational-view', 'map-view', 'driver-chat-view', 'passenger-chat-view'].forEach(id => { const node = document.getElementById(id); if (node) node.hidden = true; });
   document.getElementById('passenger-chat-view').hidden = false;
   document.getElementById('active-front-name').textContent = 'Conversaciones';
   document.getElementById('active-front-description').textContent = 'Chats de los viajes con pasajeros y conductores.';
@@ -4063,31 +3815,6 @@ document.addEventListener('input', event => {
     renderPassengerChatPage();
   }
 });
-function showBaseHandie() {
-  setChatWorkspaceVisible(false);
-  document.getElementById('travel-form-view').hidden = true;
-  document.getElementById('travel-history-view').hidden = true;
-  document.getElementById('crm-dashboard').hidden = false;
-  document.getElementById('crm-cards').hidden = true;
-  document.getElementById('driver-management-view').hidden = true;
-  document.getElementById('vehicle-management-view').hidden = true;
-  document.getElementById('owner-management-view').hidden = true;
-  document.getElementById('agency-commissions-view').hidden = true;
-  document.getElementById('passenger-chat-view').hidden = true;
-  document.getElementById('tariff-view').hidden = true;
-  document.getElementById('travel-management-view').hidden = true;
-  document.getElementById('operational-view').hidden = true;
-  document.getElementById('map-view').hidden = true;
-  document.getElementById('base-handie-view').hidden = false;
-  document.getElementById('passenger-chat-view').hidden = true;
-  document.getElementById('active-front-name').textContent = 'Base / Handie';
-  document.getElementById('active-front-description').textContent = 'Mensajes y audios de conductores';
-  document.getElementById('active-front-name').hidden = false;
-  document.getElementById('active-front-description').hidden = false;
-  document.querySelector('.crm-toolbar').hidden = true;
-  loadBaseHandie();
-}
-
 document.addEventListener('DOMContentLoaded', () => {
 
   initThemeToggle();
@@ -4152,12 +3879,12 @@ document.addEventListener('DOMContentLoaded', () => {
         showChat();
         document.getElementById('active-front-name').textContent = 'LIVI IA';
         document.getElementById('active-front-description').textContent = 'Asistente inteligente del dashboard.';
-        document.getElementById('livi-floating-panel')?.setAttribute('hidden', '');
-        document.getElementById('livi-floating-panel')?.classList.remove('is-open');
       } else if (view === 'travels' || view === 'drivers' || view === 'vehicles' || view === 'passengers') {
         showCrm(view);
       } else if (view === 'agency-commissions') {
         showAgencyCommissions();
+      } else if (view === 'messages') {
+        driverMessages.show();
       } else if (view === 'passenger-chat') {
         showPassengerChat();
       } else if (view === 'tariff') {
@@ -4184,27 +3911,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('history-state')?.addEventListener('change', loadTravelHistory);
   document.getElementById('history-search')?.addEventListener('keydown', event => { if (event.key === 'Enter') loadTravelHistory(); });
 
-  document.getElementById('base-handie-refresh')?.addEventListener('click', loadBaseHandie);
   document.getElementById('passenger-chat-refresh')?.addEventListener('click', loadPassengerChat);
-  document.getElementById('base-handie-notifications')?.addEventListener('click', async event => {
-    if (!('Notification' in window)) { event.currentTarget.textContent = 'Avisos no disponibles'; return; }
-    const permission = await Notification.requestPermission();
-    if (permission === 'granted') { localStorage.setItem(HANDIE_SOUND_KEY, '1'); playHandieAlertSound(); }
-    event.currentTarget.textContent = permission === 'granted' ? 'Avisos activos' : 'Avisos bloqueados';
-  });
-  document.getElementById('base-handie-form')?.addEventListener('submit', async event => {
-    event.preventDefault();
-    const input = document.getElementById('base-handie-input');
-    const sessionId = document.getElementById('base-handie-session').value;
-    const body = input.value.trim();
-    if (!body) return;
-    if (!sessionId) { document.getElementById('base-handie-status').textContent = 'Elegí primero la ventana del chofer al que querés responder.'; return; }
-    try {
-      const response = await fetch(HASH_CLOUD_URL + '/mobility/base/messages', { method: 'POST', headers: { Authorization: 'Bearer ' + getToken(), 'Content-Type': 'application/json' }, body: JSON.stringify({ body, session_id: sessionId, client_message_id: crypto.randomUUID?.() || `${Date.now()}-${Math.random()}` }) });
-      if (!response.ok) throw Error('No hay un handie abierto');
-      input.value = ''; await loadBaseHandie();
-    } catch (error) { document.getElementById('base-handie-status').textContent = error.message; }
-  });
   document.getElementById('driver-new-button')?.addEventListener('click', openNewDriverModal);
   document.getElementById('owner-new-button')?.addEventListener('click', () => openOwnerModal());
   document.getElementById('new-owner-form')?.addEventListener('submit', saveVehicleOwner);
@@ -4304,370 +4011,11 @@ document.addEventListener('DOMContentLoaded', () => {
   bindCrmLifecycleRefresh();
   setInterval(() => {
     if (document.visibilityState === 'visible') void refreshVisibleCrm();
-    const handieVisible = crmMode === 'base-handie';
-    if (handieVisible && document.visibilityState === 'visible') loadBaseHandie();
   }, 8000);
 });
 
-// ── Red Neural ────────────────────────────────────────────────────────────────
-(function () {
-  const LIME = "#b4ff00";
+// ── Llamada con Livi ────────────────────────────────────────────────────────────
 
-  // Datos por defecto — se reemplazarán con datos del back
-  const DEFAULT_NODES = [
-    { id: "cerebro",          label: "Cerebro",          main: true },
-    { id: "salud",            label: "Salud" },
-    { id: "proyectos",        label: "Proyectos" },
-    { id: "disciplina",       label: "Disciplina" },
-    { id: "vulnerabilidades", label: "Vulnerabilidades" },
-    { id: "vinculos",         label: "Vínculos" },
-    { id: "mente",            label: "Mente" },
-  ];
-  const DEFAULT_EDGES = [
-    ["cerebro","salud"],["cerebro","proyectos"],["cerebro","disciplina"],
-    ["cerebro","vulnerabilidades"],["cerebro","vinculos"],["cerebro","mente"],
-    ["salud","mente"],["salud","disciplina"],
-    ["mente","vulnerabilidades"],["mente","disciplina"],
-    ["proyectos","disciplina"],["proyectos","salud"],
-    ["vinculos","vulnerabilidades"],
-  ];
-
-  let nodes = [], edges = [], raf = null;
-
-  function initPhysics(nodeData, edgeData, W, H) {
-    const cx = W / 2, cy = H / 2;
-    const R = Math.min(W, H) * 0.28;
-    const outerNodes = nodeData.filter(n => !n.main && !n.sub);
-    const subNodes = nodeData.filter(n => n.sub);
-
-    nodes = nodeData.map((n) => {
-      if (n.main) return { ...n, x: cx, y: cy, vx: 0, vy: 0, r: 36, pinned: true };
-      if (n.sub) {
-        const subIdx = subNodes.indexOf(n);
-        const subTotal = subNodes.length;
-        const subAngle = (subIdx / subTotal) * Math.PI * 2 - Math.PI / 2;
-        const subR = R * 2.1;
-        const words2 = n.label.split(" ");
-        const longest2 = Math.max(...words2.map(w => w.length));
-        const dynR = words2.length > 1 ? Math.max(14, longest2 * 2.8) : Math.max(12, n.label.length * 2.4);
-        return {
-          ...n,
-          x: cx + subR * Math.cos(subAngle) + (Math.random() - 0.5) * 15,
-          y: cy + subR * Math.sin(subAngle) + (Math.random() - 0.5) * 15,
-          vx: 0, vy: 0, r: dynR, pinned: false
-        };
-      }
-      const idx = outerNodes.indexOf(n);
-      const angle = (idx / outerNodes.length) * Math.PI * 2 - Math.PI / 2;
-      return {
-        ...n,
-        x: cx + R * Math.cos(angle) + (Math.random() - 0.5) * 10,
-        y: cy + R * Math.sin(angle) + (Math.random() - 0.5) * 10,
-        vx: 0, vy: 0, r: 26, pinned: false
-      };
-    });
-    edges = edgeData;
-  }
-
-  let mouse = { x: -1000, y: -1000 };
-
-  function stepPhysics(W, H) {
-    const cx = W / 2, cy = H / 2;
-    const SPRING = 0.012, DAMP = 0.82;
-
-    // Repulsión entre nodos
-    for (let i = 0; i < nodes.length; i++) {
-      for (let j = i + 1; j < nodes.length; j++) {
-        const a = nodes[i], b = nodes[j];
-        if (a.pinned && b.pinned) continue;
-        const dx = b.x - a.x, dy = b.y - a.y;
-        const dist = Math.sqrt(dx*dx + dy*dy) || 1;
-        const isSubPair = a.sub || b.sub;
-        const force = (isSubPair ? 1800 : 4500) / (dist * dist);
-        const fx = (dx / dist) * force, fy = (dy / dist) * force;
-        if (!a.pinned) { a.vx -= fx; a.vy -= fy; }
-        if (!b.pinned) { b.vx += fx; b.vy += fy; }
-      }
-    }
-
-    // Atracción por aristas
-    edges.forEach(([aid, bid]) => {
-      const a = nodes.find(n => n.id === aid);
-      const b = nodes.find(n => n.id === bid);
-      if (!a || !b) return;
-      const dx = b.x - a.x, dy = b.y - a.y;
-      const dist = Math.sqrt(dx*dx + dy*dy) || 1;
-      const isSub = (a.sub || b.sub);
-      const target = a.main || b.main ? (b.sub || a.sub ? 120 : 85) : isSub ? 55 : 65;
-      const force = (dist - target) * SPRING;
-      const fx = (dx / dist) * force, fy = (dy / dist) * force;
-      if (!a.pinned) { a.vx += fx; a.vy += fy; }
-      if (!b.pinned) { b.vx -= fx; b.vy -= fy; }
-    });
-
-    nodes.forEach(n => {
-      if (n.pinned) return;
-
-      // Mouse repel — igual que METHOD
-      const mdx = n.x - mouse.x, mdy = n.y - mouse.y;
-      const md = Math.sqrt(mdx*mdx + mdy*mdy);
-      if (md < 220 && md > 30) {
-        const force = (220 - md) / 220 * 5.0;
-        n.vx += (mdx / md) * force;
-        n.vy += (mdy / md) * force;
-      } else if (md <= 30 && md > 0) {
-        n.vx += (mdx / md) * 2.0;
-        n.vy += (mdy / md) * 2.0;
-      }
-
-      const gravityStrength = n.sub ? 0.004 : 0.006;
-      n.vx += (cx - n.x) * gravityStrength;
-      n.vy += (cy - n.y) * gravityStrength;
-
-      n.vx *= DAMP; n.vy *= DAMP;
-      n.x += n.vx; n.y += n.vy;
-
-      // Rebote suave en bordes
-      if (n.x < n.r + 4)     { n.x = n.r + 4;     n.vx *= -0.4; }
-      if (n.x > W - n.r - 4) { n.x = W - n.r - 4; n.vx *= -0.4; }
-      if (n.y < n.r + 4)     { n.y = n.r + 4;     n.vy *= -0.4; }
-      if (n.y > H - n.r - 4) { n.y = H - n.r - 4; n.vy *= -0.4; }
-    });
-  }
-
-  function drawFrame(ctx, W, H) {
-    ctx.clearRect(0, 0, W, H);
-
-    // Aristas
-    edges.forEach(([aid, bid]) => {
-      const a = nodes.find(n => n.id === aid);
-      const b = nodes.find(n => n.id === bid);
-      if (!a || !b) return;
-      ctx.beginPath();
-      ctx.moveTo(a.x, a.y);
-      ctx.lineTo(b.x, b.y);
-      const isCentral = a.main || b.main;
-      ctx.strokeStyle = isCentral ? "rgba(180,255,0,0.3)" : "rgba(180,255,0,0.1)";
-      ctx.lineWidth = isCentral ? 1.5 : 1;
-      ctx.stroke();
-    });
-
-    // Nodos
-    nodes.forEach(n => {
-      // Glow
-      const grd = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r * 2.2);
-      grd.addColorStop(0, n.main ? "rgba(180,255,0,0.2)" : "rgba(180,255,0,0.08)");
-      grd.addColorStop(1, "transparent");
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, n.r * 2.2, 0, Math.PI * 2);
-      ctx.fillStyle = grd;
-      ctx.fill();
-
-      // Círculo
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      ctx.fillStyle = n.main ? "rgba(180,255,0,0.13)" : "#0e0e0e";
-      ctx.strokeStyle = LIME;
-      ctx.lineWidth = n.main ? 2 : 1;
-      ctx.fill();
-      ctx.stroke();
-
-      // Label
-      ctx.fillStyle = LIME;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      const words = n.label.split(" ");
-      if (words.length > 1 && !n.main) {
-        const longest = Math.max(...words.map(w => w.length));
-        const fs = longest > 6 ? 7 : 8;
-        ctx.font = `500 ${fs}px Inter, sans-serif`;
-        ctx.fillText(words[0], n.x, n.y - 5);
-        ctx.fillText(words.slice(1).join(" "), n.x, n.y + 6);
-      } else {
-        const fs = n.main ? 11 : n.label.length > 7 ? 8 : 9.5;
-        ctx.font = `${n.main ? 600 : 500} ${fs}px Inter, sans-serif`;
-        ctx.fillText(n.label, n.x, n.y);
-      }
-    });
-  }
-
-  function stopLoop() {
-    if (raf) { cancelAnimationFrame(raf); raf = null; }
-  }
-
-  async function openGraph(canvas) {
-    canvas.width  = canvas.offsetWidth;
-    canvas.height = canvas.offsetHeight;
-
-    // Mostrar nodos default mientras carga
-    initPhysics(DEFAULT_NODES, DEFAULT_EDGES, canvas.width, canvas.height);
-    startLoop(canvas);
-
-    // Pedir grafo al back
-    try {
-      const token = getToken();
-      const res = await fetch(HASH_CLOUD_URL + "/memory/graph", {
-        headers: { "Authorization": "Bearer " + token }
-      });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (!data.nodes || data.nodes.length === 0) return;
-
-      // Convertir formato del back al formato interno
-      const newNodes = data.nodes.map(n => ({
-        id: n.id,
-        label: n.label,
-        main: !!n.main,
-        sub: !!n.sub,
-      }));
-      const newEdges = data.edges.map(e => [e.from, e.to]);
-
-      stopLoop();
-      initPhysics(newNodes, newEdges, canvas.width, canvas.height);
-      startLoop(canvas);
-    } catch (e) {
-      // Si falla el back, dejamos los nodos default
-      console.warn("No se pudo cargar el grafo:", e);
-    }
-  }
-
-  let hoveredNode = null;
-
-  function getNodeAt(canvas, mx, my) {
-    const rect = canvas.getBoundingClientRect();
-    const x = mx - rect.left, y = my - rect.top;
-    return nodes.find(n => Math.hypot(n.x - x, n.y - y) < n.r + 8) || null;
-  }
-
-  function drawFrameWithHover(ctx, W, H) {
-    ctx.clearRect(0, 0, W, H);
-
-    edges.forEach(([aid, bid]) => {
-      const a = nodes.find(n => n.id === aid);
-      const b = nodes.find(n => n.id === bid);
-      if (!a || !b) return;
-      const isHovered = hoveredNode && (hoveredNode.id === aid || hoveredNode.id === bid);
-      ctx.beginPath();
-      ctx.moveTo(a.x, a.y);
-      ctx.lineTo(b.x, b.y);
-      const isCentral = a.main || b.main;
-      ctx.strokeStyle = isHovered
-        ? "rgba(180,255,0,0.7)"
-        : isCentral ? "rgba(180,255,0,0.3)" : "rgba(180,255,0,0.1)";
-      ctx.lineWidth = isHovered ? 2 : isCentral ? 1.5 : 1;
-      ctx.stroke();
-    });
-
-    nodes.forEach(n => {
-      const isHov = hoveredNode && hoveredNode.id === n.id;
-      const scale = isHov ? 1.25 : 1;
-      const r = n.r * scale;
-
-      const grd = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r * 2.4);
-      grd.addColorStop(0, isHov ? "rgba(180,255,0,0.4)" : n.main ? "rgba(180,255,0,0.2)" : "rgba(180,255,0,0.08)");
-      grd.addColorStop(1, "transparent");
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, r * 2.4, 0, Math.PI * 2);
-      ctx.fillStyle = grd;
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
-      ctx.fillStyle = isHov ? "rgba(180,255,0,0.2)" : n.main ? "rgba(180,255,0,0.13)" : "#0e0e0e";
-      ctx.strokeStyle = "#b4ff00";
-      ctx.lineWidth = isHov ? 2.5 : n.main ? 2 : 1;
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = "#b4ff00";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      const words = n.label.split(" ");
-      if (words.length > 1 && !n.main) {
-        const longest = Math.max(...words.map(w => w.length));
-        const fs = isHov ? (longest > 6 ? 8 : 9) : (longest > 6 ? 7 : 8);
-        ctx.font = `500 ${fs}px Inter, sans-serif`;
-        ctx.fillText(words[0], n.x, n.y - 5);
-        ctx.fillText(words.slice(1).join(" "), n.x, n.y + 6);
-      } else {
-        const fs = n.main ? (isHov ? 13 : 11) : isHov ? 10 : n.label.length > 7 ? 8 : 9.5;
-        ctx.font = `${n.main ? 600 : 500} ${fs}px Inter, sans-serif`;
-        ctx.fillText(n.label, n.x, n.y);
-      }
-    });
-  }
-
-  function startLoop(canvas) {
-    const ctx = canvas.getContext("2d");
-    function loop() {
-      const W = canvas.width, H = canvas.height;
-      stepPhysics(W, H);
-      drawFrameWithHover(ctx, W, H);
-      raf = requestAnimationFrame(loop);
-    }
-    raf = requestAnimationFrame(loop);
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const btn    = document.getElementById("neural-btn");
-    const modal  = document.getElementById("neural-modal");
-    const close  = document.getElementById("neural-close");
-    const canvas = document.getElementById("neural-canvas");
-    if (!btn) return;
-
-    btn.addEventListener("click", () => {
-      modal.hidden = false;
-      requestAnimationFrame(() => openGraph(canvas));
-    });
-    close.addEventListener("click", () => { modal.hidden = true; stopLoop(); });
-    modal.addEventListener("click", e => { if (e.target === modal) { modal.hidden = true; stopLoop(); } });
-
-    canvas.addEventListener("mousemove", e => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-      hoveredNode = getNodeAt(canvas, e.clientX, e.clientY);
-      canvas.style.cursor = hoveredNode ? "pointer" : "default";
-    });
-    canvas.addEventListener("mouseleave", () => {
-      mouse.x = -1000; mouse.y = -1000;
-      hoveredNode = null;
-      canvas.style.cursor = "default";
-    });
-    canvas.addEventListener("touchmove", e => {
-      e.preventDefault();
-      e.stopPropagation();
-      const rect = canvas.getBoundingClientRect();
-      const t = e.touches[0];
-      mouse.x = t.clientX - rect.left;
-      mouse.y = t.clientY - rect.top;
-      hoveredNode = getNodeAt(canvas, t.clientX, t.clientY);
-    }, { passive: false });
-    canvas.addEventListener("touchstart", e => {
-      e.stopPropagation();
-    }, { passive: false });
-    canvas.addEventListener("touchend", e => {
-      e.stopPropagation();
-      mouse.x = -1000; mouse.y = -1000;
-      hoveredNode = null;
-    });
-
-    window.addEventListener("resize", () => {
-      if (!modal.hidden) {
-        canvas.width  = canvas.offsetWidth;
-        canvas.height = canvas.offsetHeight;
-        const c = nodes.find(n => n.main);
-        if (c) { c.x = canvas.width/2; c.y = canvas.height/2; }
-      }
-    });
-  });
-})();
-
-// ── Chat de voz ────────────────────────────────────────────────────────────
-
-let mediaRecorder = null;
-let audioChunks = [];
-let isRecording = false;
 const LIVI_SPEED_KEY = 'livre_dashboard_livi_speed';
 function currentLiviSpeed() { return localStorage.getItem(LIVI_SPEED_KEY) || '1'; }
 
@@ -4684,128 +4032,6 @@ function initVoiceChat() {
         await toggleLiveLiviCall();
       }
     });
-  }
-  const btn = document.getElementById('voice-btn');
-  if (!btn) return;
-  btn.addEventListener('click', () => {
-    if (isRecording) stopRecording();
-    else startRecording();
-  });
-}
-
-async function startRecording() {
-  const state = document.getElementById('livi-floating-state');
-  const setState = text => { if (state) state.textContent = text; };
-  try {
-    if (!navigator.mediaDevices?.getUserMedia) throw new Error('Este navegador no permite usar el micrófono.');
-    setState('Solicitando micrófono…');
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    audioChunks = [];
-    const supportedMime = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm'].find(type => MediaRecorder.isTypeSupported?.(type));
-    mediaRecorder = supportedMime ? new MediaRecorder(stream, { mimeType: supportedMime }) : new MediaRecorder(stream);
-    mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) audioChunks.push(e.data); };
-    mediaRecorder.onstop = () => { stream.getTracks().forEach(t => t.stop()); sendVoiceMessage(); };
-    mediaRecorder.start();
-    isRecording = true;
-    setState('Livi escuchando');
-    const btn = document.getElementById('voice-btn');
-    const composerBtn = document.getElementById('livi-composer-button');
-    if (btn) { btn.textContent = '⏹'; btn.style.color = '#b4ff00'; }
-    if (composerBtn) composerBtn.setAttribute('aria-label', 'Detener Livi');
-  } catch (error) {
-    setState('Micrófono bloqueado');
-    setSyncStatus('error', error?.message || 'No se pudo acceder al micrófono.');
-    console.error('Livi microphone start failed:', error);
-  }
-}
-
-function stopRecording() {
-  if (mediaRecorder && isRecording) {
-    mediaRecorder.stop();
-    isRecording = false;
-    const btn = document.getElementById('voice-btn');
-    const composerBtn = document.getElementById('livi-composer-button');
-    if (btn) { btn.textContent = '🎤'; btn.style.color = ''; }
-    if (composerBtn) composerBtn.setAttribute('aria-label', 'Hablar con Livi');
-  }
-}
-
-async function sendVoiceMessage() {
-  if (!audioChunks.length) return;
-  const mimeType = mediaRecorder?.mimeType || 'audio/webm';
-  const extension = mimeType.includes('mp4') ? 'm4a' : 'webm';
-  const blob = new Blob(audioChunks, { type: mimeType });
-  const formData = new FormData();
-  formData.append('audio', blob, `audio.${extension}`);
-  if (activeChatId) formData.append('chat_id', activeChatId);
-
-  const tempUser = { id: crypto.randomUUID(), role: 'user', message: '🎤 Procesando...', created_at: new Date().toISOString() };
-  const tempHash = { id: crypto.randomUUID(), role: 'hash', message: '', created_at: new Date().toISOString(), loading: true };
-  messages = [...messages, tempUser, tempHash];
-  renderMessages();
-  setSyncStatus('loading', 'Hash está escuchando...');
-
-  try {
-    const token = getToken();
-    const res = await fetch(HASH_CLOUD_URL + '/chat/voice', {
-      method: 'POST',
-      headers: { 'Authorization': 'Bearer ' + token },
-      body: formData,
-    });
-    if (res.status === 401) { setSyncStatus('error', 'Sesión vencida: iniciá sesión nuevamente para usar Livi.'); return; }
-    if (res.status === 403) { showUpgradeModal(); return; }
-    if (!res.ok) throw new Error('Error ' + res.status);
-
-    const data = await res.json();
-    const transcript = data.transcript || '🎤 Mensaje de voz';
-    const reply = data.reply || '';
-    const chatId = data.chat_id;
-
-    if (chatId && !activeChatId) {
-      activeChatId = chatId;
-      activeFrontId = chatId;
-      localStorage.setItem('hash_active_chat', chatId);
-    }
-
-    tempUser.message = transcript;
-    tempHash.message = reply;
-    tempHash.loading = false;
-    if (activeChatId) chatCache[activeChatId] = messages;
-    renderMessages();
-
-    if (chatId && !FRONTS.find(f => f.chat_id === chatId)) {
-      FRONTS = [{ id: chatId, chat_id: chatId, name: transcript.slice(0, 50) }, ...FRONTS];
-      activeFrontId = chatId;
-      renderFrontList();
-      renderHeader();
-    }
-
-    // Respuesta por voz con el mismo proveedor configurado para Livi
-    try {
-      const voiceResponse = await fetch(HASH_CLOUD_URL + '/chat/synthesize', {
-        method: 'POST',
-        headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: reply, voice_id: activeVoiceId }),
-      });
-      if (voiceResponse.ok) {
-        const audio = new Audio(URL.createObjectURL(await voiceResponse.blob()));
-        audio.onended = () => URL.revokeObjectURL(audio.src);
-        await audio.play();
-      } else {
-        const utterance = new SpeechSynthesisUtterance(reply);
-        utterance.lang = 'es-AR';
-        speechSynthesis.speak(utterance);
-      }
-    } catch {
-      const utterance = new SpeechSynthesisUtterance(reply);
-      utterance.lang = 'es-AR';
-      speechSynthesis.speak(utterance);
-    }
-    setSyncStatus('success', '');
-  } catch (err) {
-    messages = messages.filter(m => !m.loading);
-    renderMessages();
-    setSyncStatus('error', err?.message || 'No se pudo enviar el audio.');
   }
 }
 
