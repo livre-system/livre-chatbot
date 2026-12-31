@@ -86,6 +86,8 @@ html body #operational-status-filters button.active,
 html body #map-view-filters button.active {
   background: var(--text) !important; border-color: var(--text) !important; color: var(--graphite) !important;
 }
+html body #operational-status-filters button.active b,
+html body #map-view-filters button.active b { color: var(--graphite) !important; }
 
 /* ── Pestañas de viajes: control segmentado ─────────────────── */
 html body #travel-management-view .travel-status-tabs {
